@@ -1,0 +1,37 @@
+filename = 'handson_fishing-forge-1.20.1-1.2.0.jar'
+name = 'Hands-On Fishing'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'Hands-On Fishing 1.2.0+1.20.1 (Forge)'
+
+[download]
+hash = 'c46370ce0e9ec80571919bbc24403ec2443f0007'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 10542833
+project-id = 1845118
+
+[[x-prismlauncher-dependencies]]
+addonId = '1790227'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '60028'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1035887'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = '884685'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1357603'
+type = 'OPTIONAL'

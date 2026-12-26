@@ -1,0 +1,10 @@
+{
+  "type": "cdmoveset:yamato",
+  "attributes": {
+    "yamato": {
+      "impact": 2.5,
+      "max_strikes": 5,
+      "armor_negation": 75.0
+    }
+  }
+}

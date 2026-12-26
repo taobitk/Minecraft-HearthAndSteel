@@ -1,0 +1,237 @@
+#Cooldown, in seconds, before a mob's signature weapon skill can trigger again.
+#Independent of comboRestSeconds -- the skill always takes priority over the
+#auto-combo whenever it's off cooldown.
+#Range: 1.0 ~ 120.0
+skillCooldownSeconds = 30.0
+#Brief pause, in seconds, after a 5-hit auto-combo cycle finishes before the
+#mob can start another one. Deliberately independent of skillCooldownSeconds.
+#Range: 0.0 ~ 30.0
+comboRestSeconds = 0.0
+#If the target steps out of range mid-combo, how long (seconds) the mob holds
+#onto its combo progress before giving up and resetting to hit 1 -- coming back
+#into range within this window resumes the combo instead of restarting it.
+#Resetting via this timeout never costs a cooldown.
+#Range: 0.0 ~ 30.0
+comboGraceSeconds = 0.0
+
+[distance]
+
+	#How close (in blocks) a target needs to be for a weapon's combo/skill to be
+	#selectable. Needs a restart to fully re-apply (baked into the moveset the first
+	#time it's built), same as comboRestSeconds/comboGraceSeconds above.
+	[distance.fist]
+		#Range: 0.0 ~ 30.0
+		combo = 2.0
+		#Range: 0.0 ~ 30.0
+		skill = 4.0
+
+	[distance.greatsword]
+		#Range: 0.0 ~ 30.0
+		combo = 3.2
+		#Range: 0.0 ~ 30.0
+		skill = 5.0
+
+	[distance.tachi]
+		#Range: 0.0 ~ 30.0
+		combo = 2.8
+		#Range: 0.0 ~ 30.0
+		skill = 5.0
+
+	[distance.longsword]
+		#Range: 0.0 ~ 30.0
+		combo = 2.8
+		#Range: 0.0 ~ 30.0
+		skill = 4.0
+
+	[distance.dagger]
+		#Range: 0.0 ~ 30.0
+		combo = 2.0
+		#Range: 0.0 ~ 30.0
+		skill = 3.0
+
+	[distance.spear]
+		#Range: 0.0 ~ 30.0
+		combo = 3.2
+		#Range: 0.0 ~ 30.0
+		skill = 7.0
+
+	[distance.uchigatana]
+		#Range: 0.0 ~ 30.0
+		combo = 2.8
+		#Range: 0.0 ~ 30.0
+		skill = 5.0
+
+	[distance.sword]
+		#Range: 0.0 ~ 30.0
+		combo = 2.5
+		#Range: 0.0 ~ 30.0
+		skill = 5.0
+
+	[distance.axe]
+		#Range: 0.0 ~ 30.0
+		combo = 2.5
+		#Boundary between axe's two skill payoffs: at or under this distance, the
+		#close-range finisher plays; beyond it (up to skillFar), the long-range lunge does.
+		#Range: 0.0 ~ 30.0
+		skillNear = 5.0
+		#Outer edge of axe's long-range skill lunge.
+		#Range: 0.0 ~ 30.0
+		skillFar = 8.0
+
+[attackSpeed]
+
+	#Per-weapon-category playback speed multiplier -- applies live, no restart
+	#needed. Each weapon has an independent combo speed and skill speed.
+	[attackSpeed.fist]
+		#Range: 0.1 ~ 2.0
+		combo = 0.35
+		#Range: 0.1 ~ 2.0
+		skill = 0.4
+
+	[attackSpeed.greatsword]
+		#Range: 0.1 ~ 2.0
+		combo = 0.55
+		#Range: 0.1 ~ 2.0
+		skill = 0.55
+
+	[attackSpeed.tachi]
+		#Range: 0.1 ~ 2.0
+		combo = 0.55
+		#Range: 0.1 ~ 2.0
+		skill = 0.55
+
+	[attackSpeed.longsword]
+		#Range: 0.1 ~ 2.0
+		combo = 0.4
+		#Range: 0.1 ~ 2.0
+		skill = 0.4
+
+	[attackSpeed.dagger]
+		#Range: 0.1 ~ 2.0
+		combo = 0.5
+		#Range: 0.1 ~ 2.0
+		skill = 0.5
+
+	[attackSpeed.spear]
+		#Range: 0.1 ~ 2.0
+		combo = 0.55
+		#Range: 0.1 ~ 2.0
+		skill = 0.55
+
+	[attackSpeed.uchigatana]
+		#Range: 0.1 ~ 2.0
+		combo = 0.45
+		#Range: 0.1 ~ 2.0
+		skill = 0.45
+
+	[attackSpeed.sword]
+		#Range: 0.1 ~ 2.0
+		combo = 0.17
+		#Sword's skill speed isn't its own flat number -- it's always combo speed
+		#(above) plus this offset, so it stays a fixed amount faster/slower than combo
+		#even if combo speed itself gets retuned later.
+		#Range: -2.0 ~ 2.0
+		skillSpeedOffsetOverCombo = 1.46
+
+	[attackSpeed.axe]
+		#Range: 0.1 ~ 2.0
+		combo = 0.55
+		#Range: 0.1 ~ 2.0
+		skill = 0.55
+
+[skills]
+	#Master + per-weapon toggles for this mod's own signature-skill system.
+	#Turning a weapon off here just means its skill's BehaviorSeries never gets
+	#selected -- the weapon falls back to using only its regular auto-combo.
+	#Master switch -- false disables every weapon's skill regardless of the
+	#per-weapon toggles below.
+	enableSkills = false
+	fist = true
+	greatsword = true
+	tachi = true
+	longsword = true
+	dagger = true
+	spear = true
+	uchigatana = true
+	sword = true
+	axe = true
+
+[friendlyFire]
+	#Stops mobs wielding one of this mod's own 9 supported weapon categories
+	#(fist, greatsword, tachi, longsword, dagger, spear, uchigatana, sword, axe) from
+	#damaging each other -- Epic Fight's own same-Faction invulnerability check
+	#doesn't help here since it only protects mobs within the SAME faction, and a
+	#combo's jump/dash substitution hits can shove a mob into a crowded neighbor.
+	#Master switch.
+	enabled = true
+	#true -- only protects mobs of the SAME entity type from each other (e.g. a
+	#longsword zombie and a greatsword zombie can't hurt each other, but a longsword
+	#zombie and a longsword skeleton still can).
+	#false -- protects ANY two mobs both wielding one of our supported categories,
+	#regardless of entity type.
+	sameMobTypeOnly = true
+
+[piglin]
+	#Piglins only ever get handed a gold-tier weapon (matching their vanilla gold
+	#obsession) -- any other tier they'd otherwise be equipped with (by Awakened Mobs
+	#or anything else) is swapped for its golden equivalent of the same weapon type
+	#on spawn. Set to false to let piglins use whatever tier they're actually given.
+	goldWeaponsOnly = true
+
+[debug]
+	#Log every custom-moveset skill use and combo hit (which animation, whether a
+	#jump/dash substitution fired, why a hit was skipped) at INFO level, tagged
+	#"[mobs_epicfied]". Noisy -- fires for every mob running a custom moveset on
+	#every hit -- turn on only while diagnosing a moveset issue.
+	combatLog = false
+
+[defense]
+	#Master switch for this mod's own mob guard/parry/dodge (ported from Awakened
+	#Mobs). FORCED OFF AND SAVED AS false the moment Awakened Mobs is detected in this
+	#install (checked once, at startup) -- its own guard/parry/dodge takes over instead,
+	#so the two never fight over the same hit. If you see this as false and don't know
+	#why, that's why -- it isn't something you need to (or can usefully) turn back on
+	#while Awakened Mobs is present. This toggle only does anything when Awakened Mobs
+	#is absent.
+	enableFallbackDefense = false
+	#Only let a mob answer hits that come from the front it's facing.
+	directionalDefense = true
+	#Width of that front arc in degrees (120 = 60 degrees either side of facing).
+	#360 covers every direction, same as switching directionalDefense off.
+	#Range: 0.0 ~ 360.0
+	defenseArcDegrees = 120.0
+	#A hit landing on a guarding mob from outside its arc shatters the guard
+	#outright (full damage, guard-break lockout) instead of merely bypassing it.
+	flankBreaksGuard = true
+	#Chance a melee hit is parried: damage fully negated, attacker knocked back and briefly stunned.
+	#Range: 0.0 ~ 1.0
+	parryChance = 0.25
+	#Chance a melee hit is dodged: the mob rolls or steps out of the way, fully negating the hit.
+	#Range: 0.0 ~ 1.0
+	dodgeChance = 0.35
+	#Chance that, just after being hit, a mob raises a guard stance.
+	#Range: 0.0 ~ 1.0
+	guardChance = 0.4
+	#How long the guard stance is held once raised (20 = 1 second).
+	#Range: 1 ~ 1200
+	guardDurationTicks = 60
+	#Fraction of damage removed while guarding (0.5 = half damage, 1.0 = full block).
+	#Range: 0.0 ~ 1.0
+	guardReduction = 0.5
+	#Total raw damage a single guard stance can absorb before it breaks.
+	#Range: 0.0 ~ 10000.0
+	guardStability = 12.0
+	#Ticks a mob cannot raise a new guard after its guard is broken (20 = 1 second).
+	#Range: 0 ~ 1200
+	guardBreakCooldownTicks = 100
+	#Ticks before the same mob can guard/parry/dodge again (20 = 1 second).
+	#Range: 0 ~ 1200
+	defenseCooldownTicks = 30
+	#Every successful guard/parry/dodge multiplies all three of the mob's defense
+	#chances by this for a while, so mobs can't chain evasions. Stacks up to 4 times.
+	#Range: 0.0 ~ 1.0
+	defenseFalloff = 0.25
+	#Ticks a mob must go without defending to shed one step of the defenseFalloff penalty.
+	#Range: 1 ~ 12000
+	defenseRecoveryTicks = 100
+

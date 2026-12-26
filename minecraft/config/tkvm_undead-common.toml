@@ -1,0 +1,73 @@
+
+#Natural spawning for each mob. Spawn eggs, spawners and commands are not affected.
+#Changes apply the next time a world or server is started.
+[spawning]
+	#Whether the Brigandine Zombie spawns naturally
+	brigandine_zombie = true
+	#Whether the Ironclad Zombie spawns naturally
+	ironclad_zombie = true
+	#Whether the Mercenary Zombie spawns naturally
+	mercenary_zombie = true
+	#Whether the Engarde Skeleton spawns naturally
+	engarde_skeleton = true
+	#Whether the Reaper spawns naturally
+	reaper = true
+	#Whether the Sprinter spawns naturally
+	sprinter = true
+	#Whether the Crawler spawns naturally
+	crawler = true
+	#Whether Horde Zombie clusters spawn naturally
+	horde_zombie = true
+	#Whether Horde Skeleton clusters spawn naturally
+	horde_skeleton = true
+	#Whether the Mercenary Skeleton spawns naturally
+	mercenary_skeleton = true
+	#Whether the Landsknecht Skeleton spawns naturally
+	landsknecht_skeleton = true
+	#Whether the Brute Skeleton spawns naturally
+	brute_skeleton = true
+
+#Clusters: Horde Zombies and Horde Skeletons always spawn as one large group, never alone, with other mobs mixed in.
+#Each cluster rolls a size between its minimum and maximum, however the mob is spawned (naturally, spawn egg, spawner or command).
+#How often clusters appear is set by the spawn weight in the mod's biome modifier files.
+[clusters]
+	#Smallest Horde Zombie cluster
+	#Range: 2 ~ 64
+	zombieClusterMinSize = 6
+	#Largest Horde Zombie cluster
+	#Range: 2 ~ 64
+	zombieClusterMaxSize = 12
+	#Smallest Horde Skeleton cluster
+	#Range: 2 ~ 64
+	skeletonClusterMinSize = 4
+	#Largest Horde Skeleton cluster
+	#Range: 2 ~ 64
+	skeletonClusterMaxSize = 7
+	#Other mobs mixed into Horde Zombie clusters, by entity id. Leave empty for Horde Zombies only.
+	#Mobs from this mod whose natural spawning is switched off above are left out.
+	zombieClusterExtras = ["tkvm_undead:horde_skeleton", "tkvm_undead:sprinter", "tkvm_undead:crawler", "tkvm_undead:brigandine_zombie", "tkvm_undead:mercenary_zombie"]
+	#Chance for each member of a Horde Zombie cluster to be one of the other mobs instead, from 0.0 (never) to 1.0 (always)
+	#Range: 0.0 ~ 1.0
+	zombieClusterExtraShare = 0.3
+	#Other mobs mixed into Horde Skeleton clusters, by entity id. Leave empty for Horde Skeletons only.
+	#Mobs from this mod whose natural spawning is switched off above are left out.
+	skeletonClusterExtras = ["tkvm_undead:horde_zombie", "tkvm_undead:crawler", "tkvm_undead:engarde_skeleton", "tkvm_undead:mercenary_skeleton", "tkvm_undead:mercenary_zombie"]
+	#Chance for each member of a Horde Skeleton cluster to be one of the other mobs instead, from 0.0 (never) to 1.0 (always)
+	#Range: 0.0 ~ 1.0
+	skeletonClusterExtraShare = 0.3
+
+#Horde Zombie equipment
+[horde_zombie]
+	#Weapons a Horde Zombie can spawn holding, by item id. One is picked at random.
+	#Items from mods that are not installed are skipped.
+	weapons = ["minecraft:iron_sword", "tkvm_weapons:iron_flanged_mace"]
+	#Chance for each Horde Zombie to spawn holding one of those weapons, from 0.0 (never) to 1.0 (always)
+	#Range: 0.0 ~ 1.0
+	weaponChance = 0.25
+
+#Horde Skeleton equipment
+[horde_skeleton]
+	#Weapons a Horde Skeleton spawns holding, by item id. One is picked at random; a Horde Skeleton is never unarmed.
+	#Items from mods that are not installed are skipped. If none are left, it holds an iron sword.
+	weapons = ["minecraft:iron_sword", "minecraft:iron_axe", "tkvm_weapons:iron_flanged_mace", "tkvm_undead:iron_morningstar"]
+

@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise:foundry",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:keep_kayra",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:shiraz_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 88371665,
+    "spacing": 195,
+    "separation": 105,
+    "type": "minecraft:random_spread"
+  }
+}

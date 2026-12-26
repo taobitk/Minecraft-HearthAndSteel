@@ -1,0 +1,10 @@
+{
+  "type": "wom:antitheus",
+  "attributes": {
+    "common": {
+      "impact": 2.1,
+      "max_strikes": 20,
+      "armor_negation": 100.0
+    }
+  }
+}

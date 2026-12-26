@@ -1,0 +1,756 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fishing"
+	group: ""
+	icon: {
+		Count: 1
+		id: "aquaculture:neptunium_fishing_rod"
+		tag: {
+			Damage: 0
+		}
+	}
+	id: "6F25947A21459438"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&bMuốn tìm chỗ bán cá, mua mồi hoặc ngồi câu thư giãn?&r"
+				""
+				"- Bấm hoàn thành nhiệm vụ này để nhận &aHải Đồ Bến Cá&r."
+				"- Cầm cuộn trên tay rồi &eChuột phải (ở Overworld)&r để nhận ngay tọa độ &bBến Cá (Lão Ngư Ông)&r gần nhất cùng khoảng cách!"
+				"- &aLão Ngư Ông&r bất tử, không bị quái đánh, không despawn và giao dịch gần như vô hạn (tự reset mỗi phút)."
+				"- Mọi món rác biển, cá thường, cá trung và cá hiếm đều có thể đổi lấy nguyên liệu, sắt nén, sách phù phép, cuộn vũ khí và Tinh Chất Chỉ Số!"
+			]
+			icon: "minecraft:lantern"
+			id: "7A91C0B4E2D35810"
+			rewards: [{
+				id: "7A91C0B4E2D35811"
+				item: {
+					Count: 1
+					id: "kubejs:fishing_biome_locator"
+					tag: {
+						biome_group: "pier"
+						display: {
+							Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Bến Cá (Lão Ngư Ông) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+							Name: "{\"text\": \"Hải Đồ: Bến Cá (Lão Ngư Ông)\", \"color\": \"aqua\", \"italic\": false}"
+						}
+					}
+				}
+				type: "item"
+			}]
+			shape: "gear"
+			subtitle: "Nhận Hải Đồ báo tọa độ Bến Cá gần nhất"
+			tasks: [{
+				id: "7A91C0B4E2D35812"
+				type: "checkmark"
+			}]
+			title: "0. Tìm Bến Cá & Lão Ngư Ông"
+			x: -1.8d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&bQuái quá mạnh? Đổi hướng đi câu để mạnh dần lên!"
+				""
+				"&eCách lắp cần (Hands-On Fishing):"
+				"- Chế tạo phôi cần (Wooden/Iron/Gold/Diamond/Neptunium Blank)."
+				"- Cầm phôi cần trên tay → &fShift + Chuột phải&r để mở giao diện 3D lắp &aMáy câu, Dây, Phao, Lưỡi câu và Mồi&r."
+				""
+				"&eLưu ý quan trọng:"
+				"- Đổi &bBiome&r khác nhau để câu cá hiếm riêng của từng vùng."
+				"- Muốn câu ra &6Lockbox / Treasure Chest / Neptune's Bounty&r cần vùng &bnước mở 5×4×5&r quanh phao."
+				"- Cá bị &cgiết trực tiếp bằng kiếm&r (không câu) luôn chỉ rơi &f1× minecraft:cod&r."
+				"- Nhiệm vụ dưới đây &aKHÔNG thu hồi cá&r — cứ giữ hoặc cất rương sau khi cầm qua là tính!"
+			]
+			icon: "handson_fishing:angler_journal"
+			id: "44405A72B56F7F10"
+			rewards: [
+				{
+					id: "1151AA88212D2A98"
+					item: "aquaculture:tackle_box"
+					type: "item"
+				}
+				{
+					id: "04C9741463BCF2C4"
+					item: "aquaculture:worm_farm"
+					type: "item"
+				}
+				{
+					id: "7C02B46E8F6D1FD6"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "freshwater"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Nước Ngọt (Freshwater) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Nước Ngọt (Freshwater)\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Lắp cần 3D Hands-On Fishing & mẹo câu"
+			tasks: [{
+				id: "3F6DDC7B9DE4C315"
+				type: "checkmark"
+			}]
+			title: "1. Nhập Môn Cần Thủ"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r Sông (&fRiver&r), Đồng bằng (&fPlains&r), Rừng (&fForest&r)."
+				"&7Dùng Hải Đồ Nước Ngọt được tặng ở nhiệm vụ trước để lấy tọa độ gần nhất."
+				""
+				"&eGhi chú độ hiếm:"
+				"- Phổ biến: Bluegill, Perch, Minnow."
+				"- Trung bình: Carp, Smallmouth Bass, Brown Trout, Gar."
+				"- Hiếm (&c~0.5%–1%&r): &6Muskellunge, Catfish&r."
+			]
+			icon: "aquaculture:catfish"
+			id: "00F2F01EEE3DD522"
+			rewards: [
+				{
+					id: "1712086EC9A537D0"
+					item: "kubejs:common_scroll"
+					type: "item"
+				}
+				{
+					id: "5338F03A28D1F48A"
+					item: "kubejs:compressed_iron_ingot"
+					type: "item"
+				}
+				{
+					id: "281802E5BFC5C587"
+					item: "handson_fishing:iron_reel"
+					type: "item"
+				}
+				{
+					id: "6C8FFA0567003B21"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "arid"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Sa Mạc / Badlands gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Sa Mạc / Badlands\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Sông, Đồng bằng, Rừng thường (9 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "09509DDE7948CB7D"
+					item: "aquaculture:bluegill"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2A55C0044057A4B5"
+					item: "aquaculture:perch"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6A986BDDD569CCB3"
+					item: {
+						Count: 1
+						id: "aquaculture:minnow"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "084E991E1C2EE7F0"
+					item: "aquaculture:carp"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6475A66A5B3127E9"
+					item: "aquaculture:smallmouth_bass"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "587DC777C2955FC6"
+					item: "aquaculture:brown_trout"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "7D8C011648350D31"
+					item: "aquaculture:gar"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6970ABA2F3C44E30"
+					item: "aquaculture:muskellunge"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "28B20FCF5CD1DB10"
+					item: "aquaculture:catfish"
+					type: "item"
+				}
+			]
+			title: "2. Bộ Cá Nước Ngọt"
+			x: -3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r Hồ nước/ốc đảo trong &fDesert&r hoặc &fBadlands&r."
+				"&7Chuột phải Hải Đồ Sa Mạc để nhận tọa độ (X, Y, Z) gần nhất."
+				""
+				"&eGhi chú độ hiếm:"
+				"- Dễ câu: Synodontis, Boulti, Bayad."
+				"- Hiếm (&c~0.5%&r): &6Capitaine&r."
+			]
+			icon: "aquaculture:capitaine"
+			id: "4CEA10C9B5809583"
+			rewards: [
+				{
+					id: "54C1FF875794037B"
+					item: "kubejs:common_scroll"
+					type: "item"
+				}
+				{
+					id: "33E7A93F723662BB"
+					item: {
+						Count: 1
+						id: "kubejs:stat_essence"
+						tag: {
+							display: {
+								Lore: ["{\"text\": \"Tăng vĩnh viễn +1.0 Máu Tối Đa\", \"color\": \"green\", \"italic\": false}"]
+								Name: "{\"text\": \"Tinh Chất Bậc 3: +1.0 Máu Tối Đa\", \"color\": \"aqua\", \"italic\": false}"
+							}
+							stat_amount: 1.0d
+							stat_tier: 3
+							stat_type: "max_health"
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "2CF9CB4839B6B6B2"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "arctic"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Biển Lạnh / Băng Giá gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Biển Lạnh / Băng Giá\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Desert / Badlands (4 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "56278D1A997D9A93"
+					item: "aquaculture:boulti"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "71E79741845CF99C"
+					item: "aquaculture:bayad"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "12FFEB2B091FF8FC"
+					item: "aquaculture:synodontis"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "3C30958ADEC6E29C"
+					item: "aquaculture:capitaine"
+					type: "item"
+				}
+			]
+			title: "3. Bộ Cá Sa Mạc"
+			x: -1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r &fFrozen Ocean, Cold Ocean, Frozen River, Snowy Taiga&r."
+				"&7Đục lỗ nước mở 5×4×5 hoặc câu ở bờ biển băng."
+				""
+				"&eGhi chú độ hiếm:"
+				"- Dễ câu: Atlantic Herring, Blackfish, Pollock, Pink Salmon, Rainbow Trout, Atlantic Cod."
+				"- Hiếm (&c~0.8%–1%&r): &6Atlantic Halibut, Pacific Halibut&r."
+			]
+			icon: "aquaculture:atlantic_halibut"
+			id: "1BAC78C66A990831"
+			rewards: [
+				{
+					id: "568B2E94AA570E07"
+					item: "kubejs:ancient_scroll"
+					type: "item"
+				}
+				{
+					id: "0EA102DBC2AAC1B5"
+					item: {
+						Count: 1
+						id: "kubejs:stat_essence"
+						tag: {
+							display: {
+								Lore: ["{\"text\": \"Tăng vĩnh viễn +0.2 Sát Thương\", \"color\": \"green\", \"italic\": false}"]
+								Name: "{\"text\": \"Tinh Chất Bậc 3: +0.2 Sát Thương\", \"color\": \"aqua\", \"italic\": false}"
+							}
+							stat_amount: 0.2d
+							stat_tier: 3
+							stat_type: "attack_damage"
+						}
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6196EE83CBE058A0"
+					item: "kubejs:compressed_gold_ingot"
+					type: "item"
+				}
+				{
+					id: "61D754350ED6526B"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "saltwater"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Biển Thường (Ocean) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Biển Thường (Ocean)\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Frozen Ocean / Cold Ocean / Snowy Taiga (8 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "69239627A05895CB"
+					item: "aquaculture:atlantic_cod"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "59ACF660EA368443"
+					item: "aquaculture:blackfish"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6472A047F7C167CF"
+					item: "aquaculture:atlantic_herring"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6A0B6ACD99B10412"
+					item: "aquaculture:pollock"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "21C677BF201C505B"
+					item: "aquaculture:pink_salmon"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "75592BB3DBEB6005"
+					item: "aquaculture:rainbow_trout"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "402AD547BD2853E4"
+					item: "aquaculture:atlantic_halibut"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2C7B3C07A29EF038"
+					item: "aquaculture:pacific_halibut"
+					type: "item"
+				}
+			]
+			title: "4. Bộ Cá Biển Lạnh"
+			x: 1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r &fOcean, Deep Ocean, Lukewarm / Warm Ocean&r."
+				"&7Sẵn tiện ở ngoài khơi để câu thêm &6Neptune's Bounty&r!"
+				""
+				"&eGhi chú độ hiếm:"
+				"- Dễ/trung bình: Red Grouper, Jellyfish."
+				"- Hiếm (&c~0.5%&r): &6Tuna&r."
+			]
+			icon: "aquaculture:tuna"
+			id: "4C4EA3B5E2F4B9AE"
+			rewards: [
+				{
+					id: "5670CC42A37B87CC"
+					item: "kubejs:ancient_scroll"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "348BA7DDDBF212F8"
+					item: "aquaculture:neptunium_ingot"
+					type: "item"
+				}
+				{
+					id: "3ED09E93CC940D0E"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "jungle"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Rừng Rậm (Jungle) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Rừng Rậm (Jungle)\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Ocean / Deep Ocean / Warm Ocean (3 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "11DA81BC3329133A"
+					item: "aquaculture:red_grouper"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "52DC2986A065856A"
+					item: "aquaculture:jellyfish"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "7ED4ED9CFD969591"
+					item: "aquaculture:tuna"
+					type: "item"
+				}
+			]
+			title: "5. Bộ Cá Biển Thường"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r Sông/hồ bên trong &fJungle&r hoặc &fBamboo Jungle&r."
+				""
+				"&eGhi chú độ hiếm:"
+				"- Dễ/trung bình: Piranha, Tambaqui."
+				"- Hiếm (&c~0.5%&r): &6Arapaima, Arrau Turtle&r."
+			]
+			icon: "aquaculture:arapaima"
+			id: "0A76BDDDD11378CB"
+			rewards: [
+				{
+					id: "1C04FCC1D4D7631F"
+					item: "kubejs:ancient_scroll"
+					type: "item"
+				}
+				{
+					id: "5734316ACD2A5FBF"
+					item: {
+						Count: 1
+						id: "kubejs:stat_essence"
+						tag: {
+							display: {
+								Lore: ["{\"text\": \"Tăng vĩnh viễn +2.0 Máu Tối Đa\", \"color\": \"green\", \"italic\": false}"]
+								Name: "{\"text\": \"Tinh Chất Bậc 4: +2.0 Máu Tối Đa\", \"color\": \"gold\", \"italic\": false}"
+							}
+							stat_amount: 2.0d
+							stat_tier: 4
+							stat_type: "max_health"
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "777992AB5519AF9F"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "swamp"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Đầm Lầy (Swamp) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Đầm Lầy (Swamp)\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Jungle / Bamboo Jungle (4 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "7CC922ACFA6A9273"
+					item: "aquaculture:piranha"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "7CD3CAC4EDD46867"
+					item: "aquaculture:tambaqui"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "793D65DEEDCE538D"
+					item: "aquaculture:arapaima"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "32528D780BBD86B7"
+					item: "aquaculture:arrau_turtle"
+					type: "item"
+				}
+			]
+			title: "6. Bộ Cá Rừng Rậm"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&bNơi câu:&r"
+				"- &aĐầm lầy (Swamp / Mangrove Swamp)&r: Leech, Box Turtle (&c~0.5%&r)."
+				"- &dĐảo nấm (Mushroom Fields)&r: Red Shrooma, Brown Shrooma."
+				"&7Dùng cả Hải Đồ Đầm Lầy & Đảo Nấm để tìm nhanh 2 vùng này."
+			]
+			icon: "aquaculture:red_shrooma"
+			id: "7981B312B994771F"
+			rewards: [
+				{
+					id: "0F8DFF661EBBC312"
+					item: "kubejs:compressed_gold_ingot"
+					type: "item"
+				}
+				{
+					id: "7303579AB9B05B2C"
+					item: {
+						Count: 1
+						id: "kubejs:stat_essence"
+						tag: {
+							display: {
+								Lore: ["{\"text\": \"Tăng vĩnh viễn +1.0 Máu Tối Đa\", \"color\": \"green\", \"italic\": false}"]
+								Name: "{\"text\": \"Tinh Chất Bậc 3: +1.0 Máu Tối Đa\", \"color\": \"aqua\", \"italic\": false}"
+							}
+							stat_amount: 1.0d
+							stat_tier: 3
+							stat_type: "max_health"
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "3355B0C929506FA0"
+					item: {
+						Count: 1
+						id: "kubejs:fishing_biome_locator"
+						tag: {
+							biome_group: "mushroom"
+							display: {
+								Lore: ["{\"text\": \"Chuột phải (Overworld) để báo tọa độ Đảo Nấm (Mushroom Fields) gần nhất!\", \"color\": \"yellow\", \"italic\": false}"]
+								Name: "{\"text\": \"Hải Đồ Dò Biome: Đảo Nấm (Mushroom Fields)\", \"color\": \"aqua\", \"italic\": false}"
+							}
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Swamp & Mushroom Fields (4 loài)"
+			tasks: [
+				{
+					consume_items: false
+					id: "24AA088C676A4952"
+					item: {
+						Count: 1
+						id: "aquaculture:leech"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5F75BAE3EB9B2D0C"
+					item: "aquaculture:box_turtle"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4E7B7B17512CDEE2"
+					item: "aquaculture:red_shrooma"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "23E36F0F834FE205"
+					item: "aquaculture:brown_shrooma"
+					type: "item"
+				}
+			]
+			title: "7. Đầm Lầy & Đảo Nấm"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["44405A72B56F7F10"]
+			description: [
+				"&cNơi câu:&r Hồ Lava trong &fNether&r hoặc hang sâu Overworld."
+				"&7Hands-On Fishing tự mở bảng loot riêng cho câu Lava:"
+				"- Gold Ingot (34.7%), Blaze Rod (27.8%), Fire Charge (20.8%)"
+				"- Ghast Tear (13.9%), &dAncient Debris (2.8%)&r!"
+			]
+			icon: "minecraft:ancient_debris"
+			id: "75F73C59DDDE5474"
+			rewards: [
+				{
+					id: "52FBD1DFEDF022F2"
+					item: "kubejs:ancient_scroll"
+					type: "item"
+				}
+				{
+					id: "4CA89A23B6F46F21"
+					item: "minecraft:netherite_ingot"
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Kho báu hồ nham thạch (Hands-On Fishing)"
+			tasks: [
+				{
+					consume_items: false
+					id: "6AE88C11E1821F90"
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "18A3E1C4E62083C5"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "69600B733F69D45B"
+					item: "minecraft:ghast_tear"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "1F34399F9AC37DD6"
+					item: "minecraft:ancient_debris"
+					type: "item"
+				}
+			]
+			title: "8. Thử Thách Câu Lava"
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: [
+				"4C4EA3B5E2F4B9AE"
+				"0A76BDDDD11378CB"
+			]
+			description: [
+				"&6Đỉnh cao của nhánh câu cá — phá đảo theo cách rất riêng!"
+				""
+				"- Hoàn thành đủ 6 bộ cá theo biome (32 loài)."
+				"- Câu thêm &dStarshell Turtle&r (rất hiếm ~0.5%) để hoàn tất &e33/33 loài Aquaculture 2&r."
+				""
+				"&aPhần thưởng xứng đáng:&r Tinh Chất Bậc 5 (+4.0 Máu Tối Đa), Cổ Thư Rèn Đúc và Máy Câu Neptunium!"
+			]
+			icon: "aquaculture:starshell_turtle"
+			id: "1325C4E8B7E84687"
+			rewards: [
+				{
+					id: "63F74561EDDB7C3B"
+					item: {
+						Count: 1
+						id: "kubejs:stat_essence"
+						tag: {
+							display: {
+								Lore: ["{\"text\": \"Tăng vĩnh viễn +4.0 Máu Tối Đa\", \"color\": \"green\", \"italic\": false}"]
+								Name: "{\"text\": \"Tinh Chất Bậc 5: +4.0 Máu Tối Đa\", \"color\": \"light_purple\", \"italic\": false}"
+							}
+							stat_amount: 4.0d
+							stat_tier: 5
+							stat_type: "max_health"
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "5CC7BB6E14226C7B"
+					item: "kubejs:ancient_scroll"
+					type: "item"
+				}
+				{
+					id: "5AF302DC848B6D40"
+					item: "handson_fishing:neptunium_reel"
+					type: "item"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Hoàn thành cả 6 bộ biome + Starshell Turtle"
+			tasks: [{
+				consume_items: false
+				id: "1CE278563A7F551A"
+				item: "aquaculture:starshell_turtle"
+				type: "item"
+			}]
+			title: "★ Đại Bách Khoa Thủy Sản"
+			x: 0.0d
+			y: 5.5d
+		}
+	]
+	title: "Câu Cá & Thủy Sản"
+}

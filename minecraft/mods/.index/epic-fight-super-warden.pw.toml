@@ -1,0 +1,18 @@
+filename = 'super_warden-20.13.0.jar'
+name = 'Epic Fight - Super Warden'
+side = 'server'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'super_warden-20.13.0.jar'
+
+[download]
+hash = '17eb8c043e7bcb0c84804d226ff7ff8a711299e6'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 7144759
+project-id = 1272352

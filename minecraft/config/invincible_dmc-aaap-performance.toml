@@ -1,0 +1,114 @@
+
+#AAAParticles client performance limits
+[aaaparticles]
+	#Master switch for all Invincible DMC AAAParticles optimizations.
+	enabled = true
+	#Reuse the restored OpenGL state within one DMC bloom operation; preserves all effect passes and visual settings.
+	reuse_bloom_render_state = true
+	#Experimental: skip identical Effekseer layer assignments within one VIX draw; preserves all particle draws, simulation and post-processing passes.
+	#Disabled by default: fewer JNI calls have not shown a stable whole-draw speedup in the fixed-scene benchmark.
+	deduplicate_native_layer_writes = false
+	#Drop new anonymous one-shot effects when the configured emitter limit is reached.
+	limit_emitter_count = true
+	#Drop new anonymous one-shot effects when the configured native instance limit is reached.
+	limit_instance_count = true
+	#Reserve estimated instance capacity immediately for same-frame emitter bursts.
+	reserve_burst_instances = true
+	#Use soft emitter and instance thresholds before applying per-frame burst throttles.
+	enable_soft_budgets = true
+	#After a soft threshold is crossed, limit accepted emitter starts and estimated new instances per frame.
+	limit_frame_additions = true
+	#Normalize collision, Spark and burst budgets to a 60 Hz reference rate instead of resetting full capacity every rendered frame.
+	normalize_time_budgets = true
+	#Decouple Effekseer simulation updates from rendering and cap simulation frequency while continuing to draw every frame.
+	limit_simulation_rate = true
+	#Limit AAAP collision raycasts per rendered world frame.
+	limit_collision_raycasts = true
+	#Use a stricter world emitter limit during Judgement Cut End bursts.
+	limit_jce_bursts = true
+	#Apply dedicated concurrency and per-frame start limits to Spark effects.
+	limit_spark_effects = true
+	#Use one original AAAP draw during Judgement Cut End bursts.
+	disable_vix_post_processing_during_jce = false
+	#Draw AAAP effects once when the native instance count is high instead of running repeated VIX post-processing passes.
+	adaptive_vix_single_pass = true
+	#Render the Judgement Cut End sphere with a static mesh instead of a skinned mesh.
+	use_static_yamato_last_sphere = true
+	#Hard maximum concurrent AAAP world emitters before new anonymous one-shot effects are dropped.
+	#Named emitters are not dropped because they are generally lifecycle-controlled effects.
+	#Range: 1 ~ 1024
+	max_world_emitters = 112
+	#Hard maximum native Effekseer world instances before new one-shot effects are dropped.
+	#Range: 1000 ~ 200000
+	max_world_instances = 48000
+	#World emitter count that activates per-frame burst throttling before the hard limit.
+	#Range: 1 ~ 1024
+	soft_world_emitters = 72
+	#World instance count that activates per-frame burst throttling before the hard limit.
+	#Range: 1000 ~ 200000
+	soft_world_instances = 28000
+	#Estimated native instance cost reserved immediately for each accepted world emitter.
+	#This prevents same-frame effect bursts from passing the instance limit before Effekseer expands them.
+	#Range: 0 ~ 10000
+	world_instance_reservation_per_emitter = 192
+	#Hard world emitter limit used while Judgement Cut End is active.
+	#Range: 1 ~ 1024
+	max_jce_world_emitters = 64
+	#Hard native Effekseer world instance limit while Judgement Cut End is active.
+	#Range: 1000 ~ 200000
+	max_jce_world_instances = 28000
+	#Judgement Cut End emitter count that activates per-frame burst throttling.
+	#Range: 1 ~ 1024
+	soft_jce_world_emitters = 48
+	#Judgement Cut End instance count that activates per-frame burst throttling.
+	#Range: 1000 ~ 200000
+	soft_jce_world_instances = 20000
+	#Maximum world emitter starts accepted in one rendered frame after a soft threshold is crossed.
+	#Range: 1 ~ 256
+	max_world_emitter_starts_per_frame = 12
+	#Maximum estimated new world instances accepted in one rendered frame after a soft threshold is crossed.
+	#Range: 0 ~ 100000
+	max_world_new_instances_per_frame = 6000
+	#Native world instance count that activates the VIX single-pass fallback.
+	#Range: 1000 ~ 200000
+	vix_single_pass_instance_threshold = 28000
+	#Maximum concurrent regular Spark emitters.
+	#Range: 0 ~ 128
+	max_spark_emitters = 24
+	#Maximum concurrent SDT Spark emitters.
+	#Range: 0 ~ 128
+	max_sdt_spark_emitters = 16
+	#Maximum combined Spark emitter starts per rendered world frame.
+	#Range: 0 ~ 64
+	max_spark_starts_per_frame = 8
+	#Hard maximum concurrent first-person emitters per hand context.
+	#Range: 1 ~ 128
+	max_hand_emitters = 24
+	#Hard maximum native Effekseer instances per first-person hand context.
+	#Range: 100 ~ 50000
+	max_hand_instances = 6000
+	#First-person emitter count per hand that activates per-frame burst throttling.
+	#Range: 1 ~ 128
+	soft_hand_emitters = 18
+	#First-person instance count per hand that activates per-frame burst throttling.
+	#Range: 100 ~ 50000
+	soft_hand_instances = 4500
+	#Estimated native instance cost reserved immediately for each accepted first-person emitter.
+	#Range: 0 ~ 5000
+	hand_instance_reservation_per_emitter = 64
+	#Maximum first-person emitter starts per hand context in one frame after a soft threshold is crossed.
+	#Range: 1 ~ 128
+	max_hand_emitter_starts_per_frame = 6
+	#Maximum estimated new first-person instances per hand context in one frame after a soft threshold is crossed.
+	#Range: 0 ~ 50000
+	max_hand_new_instances_per_frame = 1500
+	#Maximum AAAP particle collision raycasts per 60 Hz reference slice when time normalization is enabled.
+	#Extra collision requests are treated as misses. Set to 0 to disable AAAP collision raycasts.
+	#Range: 0 ~ 4096
+	collision_raycasts_per_frame = 256
+	#Maximum Effekseer simulation update frequency. Rendering can continue above this rate.
+	#Range: 20 ~ 60
+	simulation_rate_limit_hz = 60
+	#Log AAAP emitter, native instance, collision and dropped-effect statistics every five seconds.
+	log_statistics = false
+

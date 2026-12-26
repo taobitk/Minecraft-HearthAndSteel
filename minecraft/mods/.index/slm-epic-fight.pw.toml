@@ -1,0 +1,25 @@
+filename = 'SLM-EpicFight-1.3.1-1.20.1+[Forge].jar'
+name = 'SLM: Epic Fight'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'SLM-EpicFight-1.3.1-1.20.1+[Forge].jar'
+
+[download]
+hash = 'c5c974bb97caebc7795309790cb9aaa6c44afad5'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8510928
+project-id = 1499933
+
+[[x-prismlauncher-dependencies]]
+addonId = '1497274'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'

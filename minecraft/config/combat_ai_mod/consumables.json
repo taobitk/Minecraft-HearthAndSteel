@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "type": "food",
+      "item": "minecraft:bread",
+      "healAmount": 4.0,
+      "channelTicks": 40
+    },
+    {
+      "type": "food",
+      "item": "minecraft:cooked_beef",
+      "healAmount": 7.0,
+      "channelTicks": 36
+    },
+    {
+      "type": "food",
+      "item": "minecraft:golden_carrot",
+      "healAmount": 10.0,
+      "channelTicks": 32
+    },
+    {
+      "type": "food",
+      "item": "minecraft:golden_apple",
+      "healAmount": 14.0,
+      "channelTicks": 28
+    },
+    {
+      "type": "drink",
+      "item": "minecraft:potion",
+      "healAmount": 8.0,
+      "channelTicks": 24
+    },
+    {
+      "type": "drink",
+      "item": "minecraft:honey_bottle",
+      "healAmount": 5.0,
+      "channelTicks": 28
+    },
+    {
+      "type": "splash",
+      "item": "minecraft:splash_potion",
+      "healAmount": 8.0,
+      "channelTicks": 0
+    }
+  ]
+}

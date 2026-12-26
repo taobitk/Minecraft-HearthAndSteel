@@ -1,0 +1,27 @@
+// server_scripts/kubejs/loot_tables/debug_loot_logger.js
+// Script debug: In ra chính xác Table ID và Danh sách Item khi bất kỳ rương nào được mở
+
+LootJS.modifiers(event => {
+    // 1. Bật log chi tiết của LootJS vào log hệ thống
+    event.enableLogging();
+
+    // 2. Bắt mọi loot table khi sinh ra
+    event.addLootTableModifier(/.*/).apply(ctx => {
+        let tableId = ctx.getLootTableId();
+        let tableStr = tableId ? tableId.toString() : 'unknown';
+
+        // Lọc rương hoặc các công trình
+        if (tableStr.includes('chest') || tableStr.includes('archaeology') || tableStr.includes('village')) {
+            let lootList = ctx.getLoot();
+            let items = [];
+            for (let i = 0; i < lootList.size(); i++) {
+                let stack = lootList.get(i);
+                items.push(stack.getId() + ' x' + stack.getCount());
+            }
+            console.log('----------------------------------------------------');
+            console.log('[LOOT-DEBUG] 📦 Table ID: ' + tableStr);
+            console.log('[LOOT-DEBUG] 🎁 Items (' + items.length + ' món): ' + (items.length > 0 ? items.join(', ') : '(TRỐNG)'));
+            console.log('----------------------------------------------------');
+        }
+    });
+});

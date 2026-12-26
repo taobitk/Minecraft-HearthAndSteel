@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "item": "minecraft:bow",
+      "animations": [
+        "p1nero_bow:biped/bow_auto1",
+        "p1nero_bow:biped/bow_auto2",
+        "p1nero_bow:biped/bow_auto3"
+      ],
+      "range": 18.0,
+      "preferredMinDist": 6.0,
+      "attackCdTicks": 20,
+      "arrowDamage": 5.5,
+      "arrowVelocity": 2.2
+    },
+    {
+      "item": "aquaculture:neptunium_bow",
+      "animations": [
+        "p1nero_bow:biped/bow_auto1",
+        "p1nero_bow:biped/bow_auto2",
+        "p1nero_bow:biped/bow_dash_attack"
+      ],
+      "range": 22.0,
+      "preferredMinDist": 7.0,
+      "attackCdTicks": 16,
+      "arrowDamage": 8.0,
+      "arrowVelocity": 2.6
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "epicfight:TrueIncrision",
+  "attributes": {
+    "common": {
+      "armor_negation": 100.0,
+      "impact": 2.3,
+      "max_strikes": 5
+    }
+  }
+}

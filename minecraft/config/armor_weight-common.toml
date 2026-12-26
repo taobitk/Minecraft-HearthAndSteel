@@ -1,0 +1,26 @@
+
+[weight_rework]
+	#Weight value where penalties start applying. Default: 40.0
+	#Range: 0.0 ~ 500.0
+	weightThreshold = 40.0
+	#If true, armor weight never increases stamina consumption per action.
+	removeStaminaConsumePenalty = true
+	#Movement speed reduction per +10 weight above threshold (0.03 = -3%).
+	#Range: 0.0 ~ 0.5
+	moveSpeedPenaltyPer10 = 0.03
+	#Maximum movement speed reduction cap (0.15 = -15%).
+	#Range: 0.0 ~ 0.8
+	maxMoveSpeedPenalty = 0.15
+	#Stamina regen rate reduction per +10 weight above threshold (0.06 = -6%).
+	#Range: 0.0 ~ 0.5
+	staminaRegenPenaltyPer10 = 0.06
+	#Maximum stamina regen rate reduction cap (0.30 = -30%).
+	#Range: 0.0 ~ 0.9
+	maxStaminaRegenPenalty = 0.3
+	#Extra stamina regen await ticks per +10 weight above threshold (2 ticks = 0.1s).
+	#Range: 0 ~ 40
+	regenDelayTicksPer10 = 2
+	#Maximum extra stamina regen await ticks cap (10 ticks = 0.5s).
+	#Range: 0 ~ 100
+	maxRegenDelayTicks = 10
+

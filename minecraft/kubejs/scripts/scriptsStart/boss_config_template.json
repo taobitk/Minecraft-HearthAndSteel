@@ -1,0 +1,118 @@
+{
+  "output_path": "startup_scripts/minecraft/modifications/entity_attributes/modify_epic_mobs_boss_attributes.js",
+  "description": "Điều chỉnh chỉ số Top 10 Boss & 4 Miniboss mod Epic Mobs",
+  "groups": [
+    {
+      "note": "Top 1: Frost Knight Reborn (1,000 HP, Giáp 50)",
+      "mobs": ["epic_mobs:frost_knight_reborn"],
+      "stats": {
+        "hp": 1000,
+        "armor": 50,
+        "atk": 25,
+        "kb_res": 0.8
+      }
+    },
+    {
+      "note": "Top 2: Dragon Huntress: Infernal (750 HP, Giáp 40)",
+      "mobs": ["epic_mobs:infernal_fight"],
+      "stats": {
+        "hp": 750,
+        "armor": 40,
+        "atk": 20
+      }
+    },
+    {
+      "note": "Top 3: Frost Marshal: Orion (600 HP, Giáp 40)",
+      "mobs": ["epic_mobs:frost_marshall_fight"],
+      "stats": {
+        "hp": 600,
+        "armor": 40,
+        "atk": 23
+      }
+    },
+    {
+      "note": "Top 4: Tech Knight (560 HP, Giáp 30)",
+      "mobs": ["epic_mobs:tech_knight"],
+      "stats": {
+        "hp": 560,
+        "armor": 30,
+        "atk": 25
+      }
+    },
+    {
+      "note": "Top 5: Hunter Corvus (550 HP, Giáp 20)",
+      "mobs": ["epic_mobs:black_hat"],
+      "stats": {
+        "hp": 550,
+        "armor": 20,
+        "atk": 15
+      }
+    },
+    {
+      "note": "Top 6: General Phoenix (Nâng HP lên 600, Giáp 30)",
+      "mobs": ["epic_mobs:phoenix_fight"],
+      "stats": {
+        "hp": 600,
+        "armor": 30,
+        "atk": 18
+      }
+    },
+    {
+      "note": "Top 7: Karin (Nâng HP lên 550, Giáp 20)",
+      "mobs": ["epic_mobs:karin"],
+      "stats": {
+        "hp": 550,
+        "armor": 20,
+        "atk": 14
+      }
+    },
+    {
+      "note": "Top 8: Bronze Champion / Bronzer (Nâng HP lên 650, Giáp 36)",
+      "mobs": ["epic_mobs:bronzer"],
+      "stats": {
+        "hp": 650,
+        "armor": 36,
+        "atk": 30
+      }
+    },
+    {
+      "note": "Top 9: Frost Knight P1 (Nâng HP lên 600, Giáp 30)",
+      "mobs": ["epic_mobs:frost_knight"],
+      "stats": {
+        "hp": 600,
+        "armor": 30,
+        "atk": 15
+      }
+    },
+    {
+      "note": "Top 10: The Knight (Nâng HP lên 500, Giáp 35)",
+      "mobs": ["epic_mobs:the_knight"],
+      "stats": {
+        "hp": 500,
+        "armor": 35,
+        "atk": 22
+      }
+    },
+    {
+      "note": "Minibosses 250 HP, 30 Giáp (Mutant, Hypo, Frost General)",
+      "mobs": [
+        "epic_mobs:mutant",
+        "epic_mobs:hypo_fight",
+        "epic_mobs:frostgeneral"
+      ],
+      "stats": {
+        "hp": 250,
+        "armor": 30
+      }
+    },
+    {
+      "note": "Miniboss Frostsentinel (200 HP, Giáp 40)",
+      "mobs": ["epic_mobs:frostsentinel"],
+      "stats": {
+        "hp": 200,
+        "armor": 40,
+        "atk": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "baseMaxSoldiers": 2,
+  "reviveCooldownSeconds": 180,
+  "offlineRegenHpPerTick": 0.02,
+  "baseMaxHp": 24.0,
+  "baseDamage": 5.0,
+  "baseMoveSpeed": 0.34,
+  "slotUnlockRules": [
+    {
+      "type": "tag",
+      "value": "squad_rank_1",
+      "bonusSlots": 1
+    },
+    {
+      "type": "tag",
+      "value": "squad_rank_2",
+      "bonusSlots": 2
+    },
+    {
+      "type": "xp_level",
+      "value": "30",
+      "bonusSlots": 1
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "guide"
+	group: ""
+	icon: "recipe_codex:recipe_codex"
+	id: "6495978AA8AA3376"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&bNhận sẵn 1 cuốn khi vào game&r (hoặc ghép &e1 sách + 1 kiếm gỗ&r)."
+				"- Xem đầy đủ chỉ số kể cả món &cchưa mở khoá&r."
+				"- Đồ chưa mở sẽ &cẩn hẳn khỏi JEI&r cho đỡ rối mắt."
+			]
+			icon: "recipe_codex:recipe_codex"
+			id: "1545A8A0942E4F78"
+			subtitle: "Tra cứu toàn bộ vũ khí & giáp"
+			tasks: [{
+				id: "0DB9490A92E41D27"
+				type: "checkmark"
+			}]
+			title: "Sổ Công Thức (Recipe Codex)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"- &bThanh Khiên Ảo (`shield_mod`):&r tỉ lệ theo &eGiáp × Độ cứng giáp&r; tốc độ hồi tăng mạnh theo &aMáu tối đa (15%)&r."
+				"- &eMọi đòn đỡ/parry thành công&r đều trả lại &a1.25 Stamina&r và xoá kiệt sức!"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:shield"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "63FD550725F4F117"
+			subtitle: "Hồi stamina & thanh khiên ảo"
+			tasks: [{
+				id: "13FD24D800D25952"
+				type: "checkmark"
+			}]
+			title: "Khiên & Đỡ Đòn (Parry)"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"- Rương công trình &cchưa mở lần đầu&r sẽ bị khoá nếu còn quái sống trong bán kính &e10 block&r."
+				"- Rương bạn tự đặt hoặc đã mở rồi thì không bao giờ bị khoá."
+			]
+			icon: "minecraft:chest"
+			id: "14EC4139C874A235"
+			subtitle: "Dọn sạch quái rồi mới mở"
+			tasks: [{
+				id: "3585242585079765"
+				type: "checkmark"
+			}]
+			title: "Khoá Rương 10 Block"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			description: ["- Đặt các cuộn mở công thức dư (kể cả &bmythic_scroll&r) lên &eLửa Trại&r để đốt lấy nguyên liệu (&fnetherite_scrap&r...)."]
+			icon: "minecraft:campfire"
+			id: "63AFF6CBC149C5F9"
+			subtitle: "Tái chế cuộn công thức thừa"
+			tasks: [{
+				id: "39C78142E6758500"
+				type: "checkmark"
+			}]
+			title: "Đốt Cuộn Dư Trên Lửa Trại"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"- Đặt &e1 mảnh giáp sắt&r vào bàn chế tạo → bấm nút &bPolymorph&r để đổi sang bất kỳ bộ nào trong &a30 bộ Souls/Elden Ring&r."
+				"- Nâng &e+0 → +5&r giữ nguyên model 3D, hiệu ứng gốc và &aEnchant / Tool Leveling&r!"
+			]
+			icon: "fantasy_armor:chess_board_knight_chestplate"
+			id: "12148C2C6BFD0161"
+			subtitle: "Polymorph từ giáp sắt"
+			tasks: [{
+				id: "1F414E6FFAC9863F"
+				type: "checkmark"
+			}]
+			title: "Giáp Thời Trang (+0 → +5)"
+			x: 2.0d
+			y: 1.8d
+		}
+		{
+			description: ["- Toàn bộ 2 chuỗi nâng cấp giáp (&eTanker / WoM&r) và &b30 bộ Fantasy Armor&r đều &agiữ nguyên toàn bộ Enchant&r (kể cả cấp XI+), RepairCost và XP Tool Leveling!"]
+			icon: "minecraft:enchanted_book"
+			id: "2B41CC6CBB52DD1C"
+			subtitle: "Không bị mất cấp Tool Leveling"
+			tasks: [{
+				id: "224341585FCD9311"
+				type: "checkmark"
+			}]
+			title: "Giữ Nguyên Enchant Khi Nâng Cấp"
+			x: 4.0d
+			y: 1.8d
+		}
+		{
+			description: ["- Ghép &eTim Warden + Trứng Rồng + Nether Star&r → nhận &6Boss Atlas&r (dùng vô hạn, mở GUI định vị mọi Boss)."]
+			icon: "boss_compass:boss_atlas"
+			id: "42A1922FB3837230"
+			subtitle: "Ghép từ 3 lõi Boss Vanilla"
+			tasks: [{
+				id: "7780A30531EB8A9E"
+				type: "checkmark"
+			}]
+			title: "Bản Đồ Boss Cuối (Đường Tắt)"
+			x: 6.0d
+			y: 1.8d
+		}
+	]
+	title: "1. Khởi Đầu & Cơ Chế"
+}

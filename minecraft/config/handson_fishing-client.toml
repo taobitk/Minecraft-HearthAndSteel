@@ -1,0 +1,38 @@
+#Darken the world behind the rod while it is built in the hands (Shift + use). Off: the world stays as it is, for packs whose other mods hide the rod behind the dark backdrop in first person.
+rod_backdrop = true
+
+#Fishing with tracked hands (VR, standing). Read while playing: a change in this file shows in the hand at once.
+[vr]
+	#Degrees the rod is raised over the way the hand points.
+	#Range: -45.0 ~ 90.0
+	rod_tilt = 30.0
+	#Centimetres the rod's handle sits back from the controller's pointing tip: where your fist is.
+	#Range: -20.0 ~ 30.0
+	rod_back = 7.5
+	#Centimetres the rod's handle sits under it.
+	#Range: -20.0 ~ 20.0
+	rod_down = 2.8
+	#Centimetres the rod's handle sits to the side of your other hand (below 0: away from it).
+	#Range: -20.0 ~ 20.0
+	rod_aside = 0.0
+	#The rod's size in the hand; 1 is a model pixel of a sixteenth of a block.
+	#Range: 0.3 ~ 1.2
+	rod_size = 0.62
+	#How much harder than it is a swing of the rod counts: bigger casts, and casts further, with less effort.
+	#Range: 0.5 ~ 3.0
+	cast_ease = 1.0
+	#How much harder than it is a lift of the rod counts: bigger sets the hook with less effort.
+	#Range: 0.5 ~ 3.0
+	strike_ease = 1.0
+	#How much faster than it is a turn of the reel's crank counts: bigger reels as fast with slower turns.
+	#Range: 0.5 ~ 3.0
+	crank_ease = 1.0
+	#How strongly the controllers let the hands feel the rod, the line and the fish; 0 for nothing.
+	#Range: 0.0 ~ 2.0
+	haptics = 1.0
+	#Write a line about every cast by hand into the log (how the swing was read), to find out why one flew wrong.
+	cast_log = false
+	#The open Angler's Journal's size in the air; pulling it with both hands sets this.
+	#Range: 0.699999988079071 ~ 1.600000023841858
+	journal_size = 1.0
+

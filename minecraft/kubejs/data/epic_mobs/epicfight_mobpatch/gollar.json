@@ -1,0 +1,1300 @@
+{
+  "default_livingmotions": {
+    "chase": "epicfight:biped/living/run",
+    "death": "epicfight:biped/living/death",
+    "mount": "epicfight:biped/living/sleep",
+    "idle": "epicfight:biped/living/idle",
+    "fall": "epicfight:biped/living/fall",
+    "walk": "epicfight:biped/living/walk"
+  },
+  "renderer": "player",
+  "stun_animations": {
+    "short": "epicfight:biped/combat/hit_short",
+    "knockdown": "wom:biped/living/biped_blackout",
+    "neutralize": "cdmoveset:biped/hit/parry_guard_break3",
+    "long": "epicfight:biped/skill/roll_backward",
+    "fall": "epicfight:biped/living/landing"
+  },
+  "attributes": {
+    "stun_armor": 25.8,
+    "impact": 2.8,
+    "scale": 1.0,
+    "chasing_speed": 0.8,
+    "max_strikes": 5
+  },
+  "swing_sound": "epicfight:entity.weapon.whoosh_hard",
+  "armature": "epicfight:entity/biped",
+  "model": "epicfight:entity/biped",
+  "combat_behavior": [
+    {
+      "behavior_series": [
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_4",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.85
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.65
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 0,
+          "weight": 90.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "efn:biped/ng_greatsword/ng_great_auto2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/great_tachi_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/great_tachi_auto4",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.75
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 100.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_right",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 40,
+          "weight": 110.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "efn:biped/ng_greatsword/ng_great_auto1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/tachi_twohand_auto_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/tachi_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/tachi_twohand_auto_4",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.1
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 120.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_4",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/great_tachi_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_left",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/combat/greatsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 110.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_left",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_right",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.5
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/combat/longsword_liechtenauer_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 80,
+          "weight": 115.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_right",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_left",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.9
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.8
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.7
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/uchigatana_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 120,
+          "weight": 200.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.5,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.7
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "weight": 140.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.5,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height",
+                  "min": 0.0
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.7
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 145.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.5,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/uchigatana_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 80,
+          "weight": 150.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.5,
+                  "max": 5.5
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/spear/spear_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.7
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 150.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/skill/napoleon_reload_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 9.0,
+                  "max": 13.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 200,
+          "weight": 500.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "efn:biped/nf_claw_n/nf_claw_beastroar",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                }
+              ]
+            },
+            {
+              "animation": "efn:biped/nf_skill/biped_stomp",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 3000,
+          "weight": 500.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "efn:biped/nf_claw_n/nf_claw_beastroar",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 7.4
+                }
+              ]
+            },
+            {
+              "animation": "efn:biped/scythe/skill/scythe_scarlet_end",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 2000,
+          "weight": 400.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/combat/ruine_auto_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/agony_buster_release",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.6
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 80,
+          "weight": 135.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.4
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/solar_buster_release",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/herrscher_buster_release",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.6
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 100,
+          "weight": 145.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.4
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "efn:biped/ng_greatsword/ng_great_charge1max",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.6
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 80,
+          "weight": 145.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.4
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/ruine_expiation_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.3
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 7.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/ruine_expiation_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.3
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/ruine_expiation_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.3
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/step_forward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.3
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/skill/herrscher_buster_release",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.55
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 130.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/skill/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 9.0
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 100,
+          "weight": 200.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_liechtenauer_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.6,
+                  "max": 5.8
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.7
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 60,
+          "weight": 170.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_liechtenauer_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.6,
+                  "max": 5.8
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dual_tachi/uchigatana_dash",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.65
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 70,
+          "weight": 170.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "epicfight:biped/combat/longsword_liechtenauer_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 4.6,
+                  "max": 5.8
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/combat/longsword_liechtenauer_auto3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.75
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.45
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "weight": 165.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/combat/ruine_auto_4",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                },
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.6
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 70,
+          "weight": 170.0,
+          "canBeInterrupted": 0
+        },
+        {
+          "behaviors": [
+            {
+              "animation": "wom:biped/combat/ruine_auto_1",
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.4
+                }
+              ]
+            },
+            {
+              "animation": "wom:biped/combat/ruine_auto_2",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_distance",
+                  "min": 0.0,
+                  "max": 4.3
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            },
+            {
+              "animation": "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+              "conditions": [
+                {
+                  "predicate": "epicfight:random_chance",
+                  "chance": 0.75
+                }
+              ]
+            },
+            {
+              "animation": "epicfight:biped/skill/roll_backward",
+              "conditions": [
+                {
+                  "predicate": "epicfight:within_eye_height"
+                }
+              ]
+            }
+          ],
+          "looping": 0,
+          "cooldown": 20,
+          "weight": 125.0,
+          "canBeInterrupted": 0
+        }
+      ],
+      "style": "common",
+      "weapon_categories": [
+        "greatsword",
+        "sword",
+        "tachi",
+        "uchigatana",
+        "longsword",
+        "uchigatana"
+      ]
+    }
+  ],
+  "humanoid_weapon_motions": [
+    {
+      "style": "common",
+      "weapon_categories": [
+        "greatsword",
+        "tachi",
+        "sword",
+        "longsword"
+      ],
+      "livingmotions": {
+        "chase": "epicfight:biped/living/walk_liechtenauer",
+        "death": "cdmoveset:biped/hit/parry_guard_break3",
+        "idle": "efn:biped/yamato/dmcyamato_idle",
+        "walk": "efn:biped/yamato/dmcyamato_walk"
+      }
+    }
+  ],
+  "faction": "villager",
+  "isHumanoid": true
+}

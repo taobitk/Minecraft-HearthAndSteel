@@ -1,0 +1,25 @@
+filename = 'EpicfightDawnDay-20.15.1.22.0.jar'
+name = 'Epic Fight: Dawn Day'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'Epicfight DawnDay: 20.15.1.22.0'
+
+[download]
+hash = '9785bb32e50f9c0b88d0f93d493fb9dfb0b52307'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 10286306
+project-id = 1463482
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1377795'
+type = 'OPTIONAL'

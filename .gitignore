@@ -1,0 +1,34 @@
+# Ignore everything at root by default (strict whitelist)
+/*
+
+# Root project files & documentation
+!.gitignore
+!README.md
+!readme/
+
+# Allow traversing into minecraft/ then ignore everything inside except whitelisted dirs
+!minecraft/
+/minecraft/*
+
+# Whitelisted modpack directories
+!minecraft/mods/
+!minecraft/config/
+!minecraft/kubejs/
+!minecraft/easy_npc/
+!minecraft/CustomSkinLoader/
+
+# Exclude runtime backups/caches inside easy_npc (custom skins live in minecraft/config/easy_npc/skin/)
+/minecraft/easy_npc/backup/
+/minecraft/easy_npc/cache/
+
+# Inside CustomSkinLoader, track ONLY config + LocalSkin (exclude caches, logs, client ID, core jar)
+/minecraft/CustomSkinLoader/*
+!/minecraft/CustomSkinLoader/CustomSkinLoader.json
+!/minecraft/CustomSkinLoader/LocalSkin/
+
+# Safety ignores anywhere inside tracked folders
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
