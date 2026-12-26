@@ -1,0 +1,399 @@
+#Resets dodge/parry success window duration
+#How long after successful dodge/parry before auto-resetting basic attack combo.
+#Range: > 0
+effect_tick = 20
+#Combo reset time
+#How long after action ends before auto-resetting basic attack combo.
+#Range: > 0
+reset_tick = 16
+#Pre-input window duration (ticks)
+#Key presses retry sending during this time when skill slot unavailable.
+#~8 ticks = 0.4s. Overridable in ComboBasicAttack.Builder.
+#Range: > 0
+input_buffer_duration_ticks = 8
+#Pre-input buffer max capacity
+#Max key entries in ring buffer.
+#Range: > 1
+input_buffer_capacity = 16
+#Long-press threshold (ticks)
+#When held duration reaches this, treated as long-press.
+#~4 ticks = 0.2s.
+#Range: 1 ~ 20
+long_press_threshold = 4
+#Controller long-press threshold (ticks)
+#Separate from keyboard.
+#Default 6 ticks (0.3s).
+#Range: 1 ~ 30
+controller_long_press_threshold = 6
+#Short-press window (ticks)
+#Release within this time forces short-press.
+#Range: 0 ~ 10
+short_press_window = 1
+#Direction sequence match window (ticks)
+#Max interval between two direction keys for a valid sequence.
+#Range: 1 ~ 30
+direction_sequence_match_window = 5
+#Direction sequence activation window (ticks)
+#After sequence formed, attack key still valid within this time.
+#Range: 1 ~ 60
+direction_sequence_activation_window = 9
+#Flash point scale factor.(*)
+#Range: 1.0E-8 ~ 9999999.0
+flash_point_scale_point = 0.3
+#Enable Yamato bloom trail
+yamato_bloom_trail = false
+#Enable EpicFight air trail
+air_trail = true
+#Enable EpicFight flowing trail
+flowing_trail = true
+
+[style]
+	#Enable server-authoritative DMC-style combat ranking.
+	enabled = true
+	#Allow creative players to use combat style for training.
+	creative = true
+	#Allow Invincible and MmmMmmMmmMmm target dummies to earn training style.
+	training_dummies = true
+	#Give conservative style to real basic melee/projectile hits without a DMC move profile.
+	basic_attacks = true
+	#Award style for passive creatures too. Allies, owned pets and auxiliary entities never count.
+	passive_targets = false
+	#Award style in valid non-allied player combat when server PvP is enabled.
+	pvp = false
+	#Ticks without combat contact before battle end, unless a tracked threat remains nearby.
+	#Range: 40 ~ 300
+	combat_timeout_ticks = 100
+
+[doppel]
+	#Enable mirrored direction input for Doppelganger positioning. Disabled by default.
+	mirror_control_enabled = false
+
+[log]
+	#Combo engine: input sampling, intent resolution
+	combo_engine = false
+	#Combo execution: dispatch, reserve, netsend
+	combo_execute = false
+	#Server combo: condition matching, node execution
+	combo_server = false
+	#Doppel input dispatch
+	doppel_input = false
+	#Doppel combo executor and state
+	doppel_combo = false
+	#Doppel/player CC state machine
+	doppel_cc = false
+	#Doppel patch, script, manager
+	doppel_general = false
+	#Doppel network: CPDoppelganger*
+	doppel_net = false
+	#Judgement Cut controller
+	jc = false
+	#Summoned Sword controller
+	sword = false
+	#Yamato skill, animations, SDT
+	yamato = false
+	#Generic network packets
+	network = false
+	#Screen shaders, bloom, particles
+	render = false
+	#Compat: Waystones, Xaero, Oculus, etc
+	compat = false
+	#Directional sequence conditions
+	direction = false
+	#Capability events
+	capability = false
+	#Custom stun pipeline: resolve, apply, interrupt, cleanup
+	stun = false
+	#Exclusive dodge equipment switching and restoration
+	dodge_switch = false
+	#Exclusive dodge container synchronization and lifecycle
+	dodge_sync = false
+	#Dodge request creation and server payload decoding
+	dodge_input = false
+	#Weapon switch client input and request handling
+	weapon_input = false
+	#Weapon switch transactions, locks, barriers, and commits
+	weapon_switch = false
+	#Weapon switch server snapshots and client mirror application
+	weapon_sync = false
+
+[space_broken]
+	#Enable JCE space-to-close effect.
+	shrink_enabled = false
+	#start point.(%)
+	#Range: 0.0 ~ 1.0
+	shrink_start = 0.74
+	#end point,(%)
+	#Range: 0.0 ~ 1.0
+	shrink_end = 1.0
+
+[sdt]
+	#Enable SDT weapon mesh/texture replacement via SdtWeaponRenderer.
+	weapon_renderer = true
+	#Enable SDT player mesh/texture replacement via PSdtPlayerRenderer.
+	player_renderer = true
+	#Enable devil sword weapon skin swap after SDT first charge completes (via RenderYamato, not SdtWeaponRenderer).
+	charge_weapon_swap = true
+	#Enable the SDT preview and transformation afterimage transitions.
+	afterimage = true
+
+[torso_storage]
+	#When enabled, Yamato weapons in the hotbar (not in hand) are displayed on the player's torso.
+	enabled = true
+
+[meteor_shower]
+	#Void meteor shower: max meteors per wave (random 1~max).
+	#Range: 1 ~ 200
+	count = 4
+	#Void meteor shower: interval between waves in ticks (20 = 1s).
+	#Range: 20 ~ 72000
+	interval = 200
+	#Void meteor shower: minimum meteor scale.
+	#Range: 0.1 ~ 10.0
+	min_scale = 0.75
+	#Void meteor shower: maximum meteor scale.
+	#Range: 0.1 ~ 10.0
+	max_scale = 1.25
+
+[effeks]
+	#Global visual-effect preset.
+	#Selecting NONE/LOW/MEDIUM/EXTREME writes all registered effect toggles.
+	#The current registered toggle combination shows its matching preset, or CUSTOM if none matches.
+	#Allowed Values: NONE, LOW, MEDIUM, EXTREME, CUSTOM
+	preset = "CUSTOM"
+	#Apply VIX bloom post-processing to supported AAA particle effects.
+	bloom_post_processing = true
+	#Apply VIX bloom post-processing to regular Spark effects.
+	spark_bloom_post_processing = false
+	#Apply VIX bloom post-processing to SDT Spark effects.
+	sdt_spark_bloom_post_processing = false
+	#Apply VIX chromatic-aberration post-processing to supported AAA particle effects.
+	chromatic_aberration_post_processing = true
+	#Effek particle toggles - each key controls one visual effect.
+	#Selecting a global preset writes all registered toggles.
+	#The current toggle combination is labeled with its matching preset, or CUSTOM if none matches.
+	dirt_2 = true
+	stone_2 = true
+	tier0_slash = true
+	door = true
+	flash = true
+	flash_small = true
+	sheath = true
+	ground = true
+	power_floor = true
+	spark = true
+	jce_fire = true
+	judgement_cut = true
+	jce_disorder = true
+	light_slash = true
+	light_ring = true
+	tier1plus_slash = true
+	rush = true
+	rush_disorder = true
+	dance_b = true
+	dance_b_disorder = true
+	parry = true
+	sdt1_done = true
+	sdt1_charge = true
+	sdt2_done = true
+	sdt_fire1 = true
+	sdt_fire2 = true
+	sdt_spark = true
+	sdt = true
+	sdt_mini = true
+	sdt_out = true
+	shock_wave = true
+	void_slash = true
+	meteor = true
+	attack = true
+	execute = true
+	flash_point = false
+	demonic_domain = true
+
+	[effeks.custom_preset]
+		#Whether a restorable custom visual-effect preset has been saved.
+		saved = true
+
+		[effeks.custom_preset.values]
+			#Saved custom value for air_trail.
+			air_trail = true
+			#Saved custom value for flowing_trail.
+			flowing_trail = true
+			#Saved custom value for bloom_post_processing.
+			bloom_post_processing = true
+			#Saved custom value for chromatic_aberration_post_processing.
+			chromatic_aberration_post_processing = true
+			#Saved custom value for dirt_2.
+			dirt_2 = true
+			#Saved custom value for stone_2.
+			stone_2 = true
+			#Saved custom value for tier0_slash.
+			tier0_slash = true
+			#Saved custom value for door.
+			door = true
+			#Saved custom value for flash.
+			flash = true
+			#Saved custom value for flash_small.
+			flash_small = true
+			#Saved custom value for sheath.
+			sheath = true
+			#Saved custom value for ground.
+			ground = true
+			#Saved custom value for power_floor.
+			power_floor = true
+			#Saved custom value for spark.
+			spark = true
+			#Saved custom value for jce_fire.
+			jce_fire = true
+			#Saved custom value for judgement_cut.
+			judgement_cut = true
+			#Saved custom value for jce_disorder.
+			jce_disorder = true
+			#Saved custom value for light_slash.
+			light_slash = true
+			#Saved custom value for light_ring.
+			light_ring = true
+			#Saved custom value for tier1plus_slash.
+			tier1plus_slash = true
+			#Saved custom value for rush.
+			rush = true
+			#Saved custom value for rush_disorder.
+			rush_disorder = true
+			#Saved custom value for dance_b.
+			dance_b = true
+			#Saved custom value for dance_b_disorder.
+			dance_b_disorder = true
+			#Saved custom value for parry.
+			parry = true
+			#Saved custom value for sdt1_done.
+			sdt1_done = true
+			#Saved custom value for sdt1_charge.
+			sdt1_charge = true
+			#Saved custom value for sdt2_done.
+			sdt2_done = true
+			#Saved custom value for sdt_fire1.
+			sdt_fire1 = true
+			#Saved custom value for sdt_fire2.
+			sdt_fire2 = true
+			#Saved custom value for sdt_spark.
+			sdt_spark = true
+			#Saved custom value for sdt.
+			sdt = true
+			#Saved custom value for sdt_mini.
+			sdt_mini = true
+			#Saved custom value for sdt_out.
+			sdt_out = true
+			#Saved custom value for shock_wave.
+			shock_wave = true
+			#Saved custom value for void_slash.
+			void_slash = true
+			#Saved custom value for meteor.
+			meteor = true
+			#Saved custom value for attack.
+			attack = true
+			#Saved custom value for execute.
+			execute = true
+			#Saved custom value for flash_point.
+			flash_point = false
+			#Saved custom value for demonic_domain.
+			demonic_domain = true
+
+			[effeks.custom_preset.values.render]
+				#Saved custom value for render.yamato_dmc5_bd_pbr.
+				yamato_dmc5_bd_pbr = true
+				#Saved custom value for render.summoned_sword_shader.
+				summoned_sword_shader = true
+
+				[effeks.custom_preset.values.render.vix]
+					#Saved custom value for render.vix.black_white_flash.
+					black_white_flash = true
+					#Saved custom value for render.vix.cold_gray.
+					cold_gray = true
+					#Saved custom value for render.vix.color_radial_blur.
+					color_radial_blur = true
+					#Saved custom value for render.vix.impact_blur.
+					impact_blur = true
+					#Saved custom value for render.vix.pure_chromatic_aberration.
+					pure_chromatic_aberration = true
+					#Saved custom value for render.vix.screen_distortion.
+					screen_distortion = true
+					#Saved custom value for render.vix.screen_flash.
+					screen_flash = true
+					#Saved custom value for render.vix.screen_vignette.
+					screen_vignette = true
+					#Saved custom value for render.vix.particle_bloom.
+					particle_bloom = true
+					#Saved custom value for render.vix.particle_chromatic_aberration.
+					particle_chromatic_aberration = true
+					#Saved custom value for render.vix.particle_chromatic_aberration_enhanced.
+					particle_chromatic_aberration_enhanced = true
+					#Saved custom value for render.vix.particle_edge_glow.
+					particle_edge_glow = true
+					#Saved custom value for render.vix.space_broken.
+					space_broken = true
+
+[render]
+	#Enable back-face culling for entity models. When ON, only front-facing surfaces are rendered, improving GPU performance.
+	model_face_culling = true
+	#Enable the Yamato model outline render pass.
+	yamato_model_outline = true
+	#Hide the HUD while Judgement Cut End animations are playing. Restores the previous HUD state afterward and is not changed by visual-effect presets.
+	hide_ui_during_jce = true
+	#Enable cinematic letterbox bars used by supported skills and visual effects.
+	cinematic_bars_enabled = true
+	#Enable the Yamato DMC5 BD packed PBR material. With an active Oculus/Iris shader pack, the shader-pack PBR pipeline is used. The MER texture uses red for metallic, green for emissive, and blue for roughness.
+	yamato_dmc5_bd_pbr = true
+	#Enable the built-in PBR shader for Yamato DMC5 BD when no Oculus/Iris shader pack is active. Requires render.yamato_dmc5_bd_pbr. Disabled by default and not changed by visual-effect presets.
+	yamato_dmc5_bd_pbr_without_shader_pack = false
+	#Enable the turbulence and UV distortion shader for Vergil Summoned Swords.
+	summoned_sword_shader = true
+	#Render Doppelganger as a solid-color silhouette (sky-blue outline) instead of showing the player's skin texture.
+	doppel_silhouette = true
+	#When silhouette mode is ON: enable self-illumination (emissive, unaffected by lighting). Turn OFF for standard lighting.
+	doppel_silhouette_emissive = true
+	#Doppelganger model: ALWAYS_SDT = always Sin Devil Trigger model, PLAYER = always player model, AUTO = SDT model only when owner is in SDT form.
+	#Allowed Values: ALWAYS_SDT, PLAYER, AUTO
+	doppel_model = "ALWAYS_SDT"
+	#Doppelganger weapon strategy: FIXED_DMC5 always uses Yamato DMC5 while copying the owner's Yamato NBT; LEGACY_OWNER_COPY copies the owner's main-hand item and uses the dedicated SDT weapon renderer with the SDT model.
+	#Allowed Values: FIXED_DMC5, LEGACY_OWNER_COPY
+	doppel_weapon_strategy = "FIXED_DMC5"
+
+	[render.vix]
+		#Enable the VIX black-and-white impact-frame screen effect.
+		black_white_flash = true
+		#Enable the VIX cold-gray full-screen effect.
+		cold_gray = true
+		#Enable the VIX colored radial-blur screen effect.
+		color_radial_blur = true
+		#Enable the VIX impact-blur screen effect.
+		impact_blur = true
+		#Enable the VIX pure chromatic-aberration screen effect.
+		pure_chromatic_aberration = true
+		#Enable the VIX full-screen distortion effect.
+		screen_distortion = true
+		#Enable the VIX full-screen flash effect.
+		screen_flash = true
+		#Enable the VIX full-screen vignette effect.
+		screen_vignette = true
+		#Enable the built-in VIX bloom pipeline for DMC particles and trails. Does not control AAA/Effekseer bloom or particle visibility.
+		particle_bloom = true
+		#Enable the standard VIX chromatic-aberration pipeline for DMC particles. Does not control AAA/Effekseer chromatic aberration.
+		particle_chromatic_aberration = true
+		#Enable the enhanced VIX chromatic-aberration pipeline for DMC particles.
+		particle_chromatic_aberration_enhanced = true
+		#Enable the VIX edge-glow pipeline for DMC particles.
+		particle_edge_glow = true
+		#Enable VIX post-processing for space-broken particles. The existing shrink option only controls their closing animation.
+		space_broken = true
+
+[camera_shake]
+	#Enable the camera shake during the Judgement Cut End startup effect.
+	yamato_judgement_cut_prev = true
+	#Enable the camera shake during the alternate Judgement Cut End startup effect.
+	yamato_judgement_cut_prev2 = true
+	#Enable the camera shake during the Judgement Cut execution impact.
+	yamato_judgement_cut_execution = true
+	#Enable the camera shake when entering Yamato SDT.
+	yamato_sdt_enter = true
+	#Enable the short camera shake when the player hits an entity with an Epic Fight attack.
+	hit_entity = true
+

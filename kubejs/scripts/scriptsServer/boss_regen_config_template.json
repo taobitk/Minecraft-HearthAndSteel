@@ -1,0 +1,38 @@
+{
+  "output_path": "server_scripts/minecraft/mechanics/mobs/mech_boss_regeneration.js",
+  "description": "Hiệu ứng Hồi Phục (Regeneration) vĩnh viễn cho Top 10 Boss & 4 Miniboss",
+  "groups": [
+    {
+      "note": "Top 1 - 5 Boss: Nhận Hồi Phục 2 (Regen II)",
+      "mobs": [
+        "epic_mobs:frost_knight_reborn",
+        "epic_mobs:infernal_fight",
+        "epic_mobs:frost_marshall_fight",
+        "epic_mobs:tech_knight",
+        "epic_mobs:black_hat"
+      ],
+      "tags": ["epic_boss_tier_2"],
+      "effects": {
+        "regen": 2
+      }
+    },
+    {
+      "note": "Top 6 - 10 Boss & 4 Miniboss: Nhận Hồi Phục 1 (Regen I)",
+      "mobs": [
+        "epic_mobs:phoenix_fight",
+        "epic_mobs:karin",
+        "epic_mobs:bronzer",
+        "epic_mobs:frost_knight",
+        "epic_mobs:the_knight",
+        "epic_mobs:mutant",
+        "epic_mobs:frostsentinel",
+        "epic_mobs:hypo_fight",
+        "epic_mobs:frostgeneral"
+      ],
+      "tags": ["epic_boss_tier_1"],
+      "effects": {
+        "regen": 1
+      }
+    }
+  ]
+}

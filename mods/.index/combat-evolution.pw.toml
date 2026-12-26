@@ -1,0 +1,21 @@
+filename = 'CombatEvolution-2.3.8.1-Forge-1.20.1.jar'
+name = 'Combat Evolution'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'CombatEvolution-2.3.8.1-Forge-1.20.1.jar'
+
+[download]
+hash = '280b53200185deaa094f10acb7e1eb0a371de072'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 10130990
+project-id = 1377795
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'

@@ -1,0 +1,25 @@
+filename = 'efr_patch-1.4.1.jar'
+name = 'EpicFight-Resurrection Crash Fix'
+side = ''
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'efr_patch-1.4.1.jar'
+
+[download]
+hash = '05a713e003c7f18363f29a64367de0d6f46743d3'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8086417
+project-id = 1520550
+
+[[x-prismlauncher-dependencies]]
+addonId = '1151542'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'

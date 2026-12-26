@@ -1,0 +1,543 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "boss"
+	group: ""
+	icon: "minecraft:nether_star"
+	id: "48C0A41B63F3BBA7"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "1621F31CCB6D353F"
+			rewards: [
+				{
+					id: "4F53A87B8CBB45FC"
+					item: "kubejs:common_scroll"
+					type: "item"
+				}
+				{
+					id: "14825D7711B6494D"
+					item: {
+						Count: 1
+						id: "minecraft:leather_helmet"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "3C8C6AD30F5BB4FB"
+					item: {
+						Count: 1
+						id: "minecraft:leather_chestplate"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "2B790940AC15038E"
+					item: {
+						Count: 1
+						id: "minecraft:leather_leggings"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "777482960615C27D"
+					item: {
+						Count: 1
+						id: "minecraft:leather_boots"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Nhận bộ giáp Da + 1 Common Scroll khởi đầu"
+			tasks: [{
+				id: "679DC29481EAD27B"
+				type: "checkmark"
+			}]
+			title: "Quà Khởi Đầu Thợ Săn"
+			x: 0.0d
+			y: -1.8d
+		}
+		{
+			description: [
+				"&eRơi 100% Tim Warden&r"
+				"&7Hạ gục &fminecraft:warden&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "efn:deepdark_heart"
+			id: "75E41759ED9EBDAE"
+			subtitle: "Rơi 100% Tim Warden"
+			tasks: [{
+				entity: "minecraft:warden"
+				id: "3F9F8359D133F52A"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Warden (1,500 HP)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eRơi Nether Star&r"
+				"&7Hạ gục &fminecraft:wither&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "minecraft:nether_star"
+			id: "24368F14F1926DA8"
+			subtitle: "Rơi Nether Star"
+			tasks: [{
+				entity: "minecraft:wither"
+				id: "55382370E44100E0"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Wither (1,800 HP)"
+			x: 0.0d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&eTrứng Rồng (The End)&r"
+				"&7Hạ gục &fminecraft:ender_dragon&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "minecraft:dragon_egg"
+			id: "4C7CA1F8DFC80B44"
+			subtitle: "Trứng Rồng (The End)"
+			tasks: [{
+				entity: "minecraft:ender_dragon"
+				id: "67C00215DD125743"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Ender Dragon (2,000 HP)"
+			x: 0.0d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&e1,000 HP • Tượng 1-click&r"
+				"&7Hạ gục &fessence:enlightened_one&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "essence:enlightened_staff"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "321BF440346C9937"
+			subtitle: "1,000 HP • Tượng 1-click"
+			tasks: [{
+				entity: "essence:enlightened_one"
+				id: "470B34FBA4283151"
+				type: "kill"
+				value: 1L
+			}]
+			title: "The Enlightened One"
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&e1,000 HP • Nether&r"
+				"&7Hạ gục &fessence:withered_slave_knight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "essence:withered_greataxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "5C8A49D6EAA9630D"
+			subtitle: "1,000 HP • Nether"
+			tasks: [{
+				entity: "essence:withered_slave_knight"
+				id: "4FD2203FCAA1131E"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Withered Slave Knight"
+			x: 2.2d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&eBoss Arena&r"
+				"&7Hạ gục &fepicfight_arachne:arachne&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epicfight_arachne:arachne_harp"
+			id: "44EE344B2B783452"
+			subtitle: "Boss Arena"
+			tasks: [{
+				entity: "epicfight_arachne:arachne"
+				id: "4DBBFCB1D171FB39"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Arachne (1,600 HP)"
+			x: 2.2d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&eBoss Arena&r"
+				"&7Hạ gục &fepicfight_leonidas:leonidas&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epicfight_leonidas:the_lost_helmet"
+			id: "682D134AF518FA39"
+			subtitle: "Boss Arena"
+			tasks: [{
+				entity: "epicfight_leonidas:leonidas"
+				id: "085FA21F2792D346"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Leonidas (1,500 HP)"
+			x: 2.2d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&e1,800 HP • Đỉnh&r"
+				"&7Hạ gục &fepic_mobs:frost_knight_reborn&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epic_mobs:frost_reaver"
+			id: "640FF00D14E6FD2A"
+			subtitle: "1,800 HP • Đỉnh"
+			tasks: [{
+				entity: "epic_mobs:frost_knight_reborn"
+				id: "307A046ECCA5E67E"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Frost Knight: Reborn"
+			x: 4.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&e1,300 HP • Trung&r"
+				"&7Hạ gục &fepic_mobs:black_hat&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epic_mobs:the_gun"
+			id: "01741E81D911ABDA"
+			subtitle: "1,300 HP • Trung"
+			tasks: [{
+				entity: "epic_mobs:black_hat"
+				id: "7823A7C820065A97"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Black Hat / Corvus"
+			x: 4.4d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&e1,200 HP • Trung&r"
+				"&7Hạ gục &fepic_mobs:infernal_fight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epic_mobs:trailblaze"
+			id: "654AD852447E574B"
+			subtitle: "1,200 HP • Trung"
+			tasks: [{
+				entity: "epic_mobs:infernal_fight"
+				id: "7F52B4D2F5F9370A"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Dragon Huntress: Infernal"
+			x: 4.4d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&e1,200 HP • Trung&r"
+				"&7Hạ gục &fepic_mobs:frost_marshall_fight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:frost_trident"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "6FE71BA77E3C211F"
+			subtitle: "1,200 HP • Trung"
+			tasks: [{
+				entity: "epic_mobs:frost_marshall_fight"
+				id: "22FBA678F54A5089"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Frost Marshal: Orion"
+			x: 4.4d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&e1,200 HP • Trung&r"
+				"&7Hạ gục &fepic_mobs:tech_knight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "efn:exsiliumgladius"
+			id: "6F873895E749E401"
+			subtitle: "1,200 HP • Trung"
+			tasks: [{
+				entity: "epic_mobs:tech_knight"
+				id: "1DABB9FD4D924320"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Tech Knight"
+			x: 4.4d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&e850 HP • Nhẹ&r"
+				"&7Hạ gục &fepic_mobs:karin&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:karapier"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "12EF4BABEF02A9C7"
+			subtitle: "850 HP • Nhẹ"
+			tasks: [{
+				entity: "epic_mobs:karin"
+				id: "608B316197B97406"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Karin"
+			x: 6.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&e800 HP • Nhẹ&r"
+				"&7Hạ gục &fepic_mobs:phoenix_fight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "epic_mobs:emerald_machete"
+			id: "4D24604E4486805C"
+			subtitle: "800 HP • Nhẹ"
+			tasks: [{
+				entity: "epic_mobs:phoenix_fight"
+				id: "658389CCFC930822"
+				type: "kill"
+				value: 1L
+			}]
+			title: "General Phoenix"
+			x: 6.4d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&e800 HP • Nhẹ&r"
+				"&7Hạ gục &fepic_mobs:bronzer&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:bronzeaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "34C92144DA465EE7"
+			subtitle: "800 HP • Nhẹ"
+			tasks: [{
+				entity: "epic_mobs:bronzer"
+				id: "680C916DF659D4C4"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Bronze Champion"
+			x: 6.4d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&e800 HP • Nhẹ&r"
+				"&7Hạ gục &fepic_mobs:frost_knight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:froststabber"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "003A39B2A5857E81"
+			subtitle: "800 HP • Nhẹ"
+			tasks: [{
+				entity: "epic_mobs:frost_knight"
+				id: "58613F19C73F3AF5"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Frost Knight (P1)"
+			x: 6.4d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&e800 HP • Nhẹ&r"
+				"&7Hạ gục &fepic_mobs:the_knight&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:knightsword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B1F99FE282D3CA8"
+			subtitle: "800 HP • Nhẹ"
+			tasks: [{
+				entity: "epic_mobs:the_knight"
+				id: "7F5E5118AB237947"
+				type: "kill"
+				value: 1L
+			}]
+			title: "The Knight"
+			x: 6.4d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&e1,400 HP • Tượng 1-click&r"
+				"&7Hạ gục &fefnbossesvjakr:vergil_la&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "efn:yamato_dmc_in_sheath"
+			id: "1437257478DD2771"
+			subtitle: "1,400 HP • Tượng 1-click"
+			tasks: [{
+				entity: "efnbossesvjakr:vergil_la"
+				id: "73BB8E37434DCEE0"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Vergil (LA)"
+			x: 8.8d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&e1,600 HP • Tượng 1-click&r"
+				"&7Hạ gục &fefnbossesvjakr:raidenphase_3la&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "efn:hf_murasama"
+			id: "4F2B6CF308768E2A"
+			subtitle: "1,600 HP • Tượng 1-click"
+			tasks: [{
+				entity: "efnbossesvjakr:raidenphase_3la"
+				id: "416973421FDFE490"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Raiden (LA)"
+			x: 8.8d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&e1,600 HP • Tượng 1-click&r"
+				"&7Hạ gục &fefnbossesvjakr:jetstream_samla&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:netherite_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7DA16865FD6E773B"
+			subtitle: "1,600 HP • Tượng 1-click"
+			tasks: [{
+				entity: "efnbossesvjakr:jetstream_samla"
+				id: "6AB2A2E12AB31540"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Jetstream Sam (LA)"
+			x: 8.8d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&e1,800 HP • Tượng 1-click&r"
+				"&7Hạ gục &fefnbossesvjakr:sung_jinwoo_la_phase_2&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "minecraft:echo_shard"
+			id: "0795B47D1DDB4F6C"
+			subtitle: "1,800 HP • Tượng 1-click"
+			tasks: [{
+				entity: "efnbossesvjakr:sung_jinwoo_la_phase_2"
+				id: "0E5F25ECC273CD7A"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Sung Jin-Woo (LA)"
+			x: 8.8d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&e1,400 HP • Tượng 1-click&r"
+				"&7Hạ gục &fefnbossesvjakr:the_knave_la&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: "efn:crimson_moon"
+			id: "3DE77C49F057723A"
+			subtitle: "1,400 HP • Tượng 1-click"
+			tasks: [{
+				entity: "efnbossesvjakr:the_knave_la"
+				id: "5D98432AC4B465F5"
+				type: "kill"
+				value: 1L
+			}]
+			title: "The Knave (LA)"
+			x: 8.8d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&e1,100 HP&r"
+				"&7Hạ gục &fefnbossesvjakr:kratos_la&7 để đánh dấu hoàn thành!&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:netherite_axe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "3B38F34A863B578B"
+			subtitle: "1,100 HP"
+			tasks: [{
+				entity: "efnbossesvjakr:kratos_la"
+				id: "631180AA808B6440"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Kratos (LA)"
+			x: 8.8d
+			y: 7.0d
+		}
+	]
+	title: "3. Hành Trình Săn Boss"
+}

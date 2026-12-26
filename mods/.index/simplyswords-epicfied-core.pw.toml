@@ -1,0 +1,41 @@
+filename = 'SEpicfied-Core-1.5.jar'
+name = 'SimplySwords Epicfied Core'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'SEpicfied-Core-1.5.jar'
+
+[download]
+hash = '80f5dcb82a357a39b59bca96c5b0324287c7543c'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8859706
+project-id = 1563039
+
+[[x-prismlauncher-dependencies]]
+addonId = '1499933'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1309609'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1191222'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1151542'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1307848'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '918614'
+type = 'REQUIRED'

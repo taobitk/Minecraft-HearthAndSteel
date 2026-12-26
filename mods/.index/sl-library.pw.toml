@@ -1,0 +1,21 @@
+filename = 'SL-Library-1.6.3-1.20.1+[Forge].jar'
+name = 'SL Library'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'SL-Library-1.6.3-1.20.1+[Forge].jar'
+
+[download]
+hash = 'a745a680288274396e3303b639132b961d360053'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8959157
+project-id = 1497274
+
+[[x-prismlauncher-dependencies]]
+addonId = '243190'
+type = 'OPTIONAL'

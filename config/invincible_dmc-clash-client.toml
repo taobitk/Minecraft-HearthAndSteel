@@ -1,0 +1,35 @@
+
+#Personal clash feedback. Time values use ticks (20 ticks = 1 second).
+#Server validates these preferences and snapshots them when this player parries.
+[clash]
+	enabled = true
+	#Range: 4 ~ 40
+	duration_ticks = 16
+	#Spherical radius at parry time. Other players are excluded.
+	#Range: 1 ~ 32
+	radius = 16
+	#Delay before slow motion and camera start; 0-10 ticks = 0-0.5 seconds.
+	#Range: 0 ~ 10
+	delay_ticks = 2
+	#Clamped below duration when applied.
+	#Range: 1 ~ 20
+	hold_ticks = 3
+	#Range: 0.05 ~ 1.0
+	minimum_speed = 0.12
+	#Effective cooldown is at least duration + 4 ticks.
+	#Range: 8 ~ 100
+	cooldown_ticks = 20
+	camera_enabled = true
+	#Range: 0.0 ~ 0.4
+	zoom_strength = 0.16
+	#Range: 1 ~ 10
+	zoom_in_ticks = 1
+	#Range: 0 ~ 10
+	zoom_hold_ticks = 1
+
+[accounts]
+	#Account owning the editable clash section. Managed automatically.
+	active_player = "ed840063-c27c-3466-b58a-6fa032f85de5"
+	#Saved account profiles. Managed automatically; do not copy between accounts.
+	profiles = ["ed840063-c27c-3466-b58a-6fa032f85de5|true|16|3|0.12|20|true|0.16|1|1|16|2"]
+

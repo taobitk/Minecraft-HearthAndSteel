@@ -1,0 +1,110 @@
+[
+  {
+    "when": "onjoin",
+    "mob": [
+      "epic_mobs:gollar",
+      "epic_mobs:pillager_king",
+      "epic_mobs:radiant_archer",
+      "epic_mobs:dreamer",
+      "epic_mobs:porter",
+      "epic_mobs:gladiia",
+      "epic_mobs:entity_ability_testing"
+    ],
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "epic_mobs:gollar",
+      "epic_mobs:pillager_king",
+      "epic_mobs:radiant_archer",
+      "epic_mobs:dreamer",
+      "epic_mobs:porter",
+      "epic_mobs:gladiia",
+      "epic_mobs:entity_ability_testing"
+    ],
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "hostile": true,
+    "biome": "minecraft:mushroom_fields",
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "efnbossesvjakr:thevanguardblackhand",
+      "epic_mobs:mutant"
+    ],
+    "biome": [
+      "minecraft:the_void",
+      "epicfight_arachne:arachne_nest",
+      "epicfight_leonidas:rockwind_ruins",
+      "invincible_dmc:demon_realm",
+      "minecraft:mushroom_fields"
+    ],
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "efnbossesvjakr:thevanguardblackhand",
+      "epic_mobs:mutant"
+    ],
+    "mincount": {
+      "amount": 1,
+      "perplayer": true
+    },
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "efnbossesvjakr:thevanguardblackhand",
+      "epic_mobs:mutant"
+    ],
+    "random": 0.95,
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton"
+    ],
+    "mincount": {
+      "amount": 2,
+      "perplayer": true
+    },
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton"
+    ],
+    "random": 0.4,
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "wom:lycanth",
+      "wom:hollow",
+      "tkvm_undead:brigandine_zombie",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:enraged_enderman",
+      "unique_mobs:assassin_enderman",
+      "unique_mobs:ender_skeleton",
+      "unique_mobs:wither_zombie"
+    ],
+    "random": 0.4,
+    "result": "deny"
+  }
+]

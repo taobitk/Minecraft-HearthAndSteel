@@ -1,0 +1,6 @@
+{
+    "consumption": 60,
+    "max_stacks": 1,
+    "mark_duration": 600,
+    "mark_extra_damage": 0.1
+}

@@ -1,0 +1,57 @@
+
+[mobs]
+	#Zombies, skeletons and piglins (and their variants) can spawn dual wielding
+	enabled = true
+	#Chance (0-1) for an eligible mob to spawn with a dual wield style
+	#Range: 0.0 ~ 1.0
+	spawnChance = 0.15
+	#Drop chance (0-1) of each of the two weapons on death (vanilla equipment default is 0.085)
+	#Range: 0.0 ~ 1.0
+	dropChance = 0.085
+
+	#Dual wield styles a mob can spawn with. Each spawn picks one of the enabled styles at random.
+	#Disabling every style of a weapon stops mobs from spawning with that dual weapon.
+	#Styles from mods that are not installed are skipped.
+	[mobs.styles]
+		dualGreatswords = true
+		dualLongswords = true
+		dualSpearsCustom = true
+		dualSpearsV1 = true
+		dualSpearsV2 = true
+		dualTachiDualWieldExpansion = true
+		dualTachiDualTachiMoveset = true
+		dualAxesDualWieldExpansion = true
+		dualAxesBetterAxe = true
+
+[dualSpears]
+	#Auto attack moveset used by dual spears:
+	#  CUSTOM = custom Dual Wield Expansion moveset (default)
+	#  V1     = auto attacks of the older DualSpears versions
+	#  V2     = auto attacks of the current DualSpears version
+	#Applied when weapon capabilities are rebuilt (restart the game or run /reload).
+	#Allowed Values: CUSTOM, V1, V2
+	moveset = "CUSTOM"
+
+[axes]
+	#Moveset used when dual wielding axes:
+	#  AUTO                 = Epic Fight Better Axes if it is installed, otherwise Dual Wield Expansion (default)
+	#  DUAL_WIELD_EXPANSION = Dual Wield Expansion dual axes
+	#  BETTER_AXE           = Epic Fight Better Axes dual axes (requires the Epic Fight Better Axes mod, falls back to DUAL_WIELD_EXPANSION)
+	#Allowed Values: AUTO, DUAL_WIELD_EXPANSION, BETTER_AXE
+	dualAxeMoveset = "AUTO"
+	#Moveset used by a single axe:
+	#  AUTO       = Epic Fight Extra (default)
+	#  EPICFIGHTX = Epic Fight Extra single axe
+	#  BETTER_AXE = Epic Fight Better Axes single axe (requires the Epic Fight Better Axes mod, falls back to EPICFIGHTX)
+	#Allowed Values: AUTO, EPICFIGHTX, BETTER_AXE
+	singleAxeMoveset = "AUTO"
+
+[tachi]
+	#Moveset used when dual wielding tachis:
+	#  AUTO                 = Dual Tachi Moveset if it is installed, otherwise Dual Wield Expansion (default)
+	#  DUAL_WIELD_EXPANSION = Dual Wield Expansion dual tachi (Epic Fight Extra animations)
+	#  DUAL_TACHI_MOVESET   = Dual Tachi Moveset (requires the Dual Tachi Moveset mod, falls back to DUAL_WIELD_EXPANSION)
+	#Single tachi always keeps the Epic Fight Extra moveset.
+	#Allowed Values: AUTO, DUAL_WIELD_EXPANSION, DUAL_TACHI_MOVESET
+	dualTachiMoveset = "AUTO"
+

@@ -1,0 +1,164 @@
+{
+  "armorTiers": [
+    {
+      "tier": 0,
+      "name": "Giáp Da",
+      "bonusMaxHp": 0.0,
+      "costXpLevels": 0,
+      "costItems": {},
+      "helmet": "minecraft:leather_helmet",
+      "chestplate": "minecraft:leather_chestplate",
+      "leggings": "minecraft:leather_leggings",
+      "boots": "minecraft:leather_boots"
+    },
+    {
+      "tier": 1,
+      "name": "Giáp Sắt",
+      "bonusMaxHp": 6.0,
+      "costXpLevels": 3,
+      "costItems": {
+        "minecraft:iron_ingot": 8
+      },
+      "helmet": "minecraft:iron_helmet",
+      "chestplate": "minecraft:iron_chestplate",
+      "leggings": "minecraft:iron_leggings",
+      "boots": "minecraft:iron_boots"
+    },
+    {
+      "tier": 2,
+      "name": "Giáp Kim Cương",
+      "bonusMaxHp": 14.0,
+      "costXpLevels": 6,
+      "costItems": {
+        "minecraft:diamond": 8
+      },
+      "helmet": "minecraft:diamond_helmet",
+      "chestplate": "minecraft:diamond_chestplate",
+      "leggings": "minecraft:diamond_leggings",
+      "boots": "minecraft:diamond_boots"
+    },
+    {
+      "tier": 3,
+      "name": "Giáp Netherite",
+      "bonusMaxHp": 24.0,
+      "costXpLevels": 10,
+      "costItems": {
+        "minecraft:netherite_ingot": 2
+      },
+      "helmet": "minecraft:netherite_helmet",
+      "chestplate": "minecraft:netherite_chestplate",
+      "leggings": "minecraft:netherite_leggings",
+      "boots": "minecraft:netherite_boots"
+    }
+  ],
+  "weaponTiers": [
+    {
+      "tier": 0,
+      "name": "Kiếm Đá",
+      "bonusDamage": 0.0,
+      "costXpLevels": 0,
+      "costItems": {},
+      "item": "minecraft:stone_sword"
+    },
+    {
+      "tier": 1,
+      "name": "Kiếm Sắt",
+      "bonusDamage": 2.0,
+      "costXpLevels": 2,
+      "costItems": {
+        "minecraft:iron_ingot": 4
+      },
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "tier": 2,
+      "name": "Kiếm Kim Cương",
+      "bonusDamage": 4.5,
+      "costXpLevels": 5,
+      "costItems": {
+        "minecraft:diamond": 4
+      },
+      "item": "minecraft:diamond_sword"
+    },
+    {
+      "tier": 3,
+      "name": "Kiếm Netherite",
+      "bonusDamage": 7.0,
+      "costXpLevels": 9,
+      "costItems": {
+        "minecraft:netherite_ingot": 1
+      },
+      "item": "minecraft:netherite_sword"
+    }
+  ],
+  "protectionLevels": [
+    {
+      "level": 0,
+      "costXpLevels": 0,
+      "costItems": {}
+    },
+    {
+      "level": 1,
+      "costXpLevels": 3,
+      "costItems": {
+        "minecraft:lapis_lazuli": 6
+      }
+    },
+    {
+      "level": 2,
+      "costXpLevels": 5,
+      "costItems": {
+        "minecraft:gold_ingot": 4
+      }
+    },
+    {
+      "level": 3,
+      "costXpLevels": 8,
+      "costItems": {
+        "minecraft:diamond": 3
+      }
+    },
+    {
+      "level": 4,
+      "costXpLevels": 12,
+      "costItems": {
+        "minecraft:diamond": 6
+      }
+    }
+  ],
+  "sharpnessLevels": [
+    {
+      "level": 0,
+      "costXpLevels": 0,
+      "costItems": {}
+    },
+    {
+      "level": 1,
+      "costXpLevels": 3,
+      "costItems": {
+        "minecraft:quartz": 6
+      }
+    },
+    {
+      "level": 2,
+      "costXpLevels": 5,
+      "costItems": {
+        "minecraft:iron_ingot": 6
+      }
+    },
+    {
+      "level": 3,
+      "costXpLevels": 8,
+      "costItems": {
+        "minecraft:diamond": 3
+      }
+    },
+    {
+      "level": 4,
+      "costXpLevels": 12,
+      "costItems": {
+        "minecraft:diamond": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+filename = 'epicfight_awaken-1.2.8-forge-1.20.1.jar'
+name = 'EpicFight-Awaken'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'epicfight_awaken-1.2.8-forge-1.20.1.jar'
+
+[download]
+hash = 'f55c7124681fd86baebd9d1948b199aca95f3c88'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9026711
+project-id = 1423319
+
+[[x-prismlauncher-dependencies]]
+addonId = '1377795'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'

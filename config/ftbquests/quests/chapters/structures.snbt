@@ -1,0 +1,563 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "structures"
+	group: ""
+	icon: "minecraft:filled_map"
+	id: "3B70D47ADCF47374"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&eBậc 2 • Dưới lòng đất&r"
+				"&7ID: &fminecraft:mineshaft&r"
+			]
+			icon: "minecraft:rail"
+			id: "363C2EEC0266A7EC"
+			subtitle: "Bậc 2 • Dưới lòng đất"
+			tasks: [{
+				id: "772B602530BA1CF7"
+				structure: "minecraft:mineshaft"
+				type: "structure"
+			}]
+			title: "Abandoned Mineshaft"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 2 • Sa mạc&r"
+				"&7ID: &fminecraft:desert_pyramid&r"
+			]
+			icon: "minecraft:sandstone"
+			id: "0623861D23088455"
+			subtitle: "Bậc 2 • Sa mạc"
+			tasks: [{
+				id: "11823765D919FC5C"
+				structure: "minecraft:desert_pyramid"
+				type: "structure"
+			}]
+			title: "Desert Pyramid"
+			x: 0.0d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 2 • Mặt đất&r"
+				"&7ID: &fminecraft:pillager_outpost&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:crossbow"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "5EE4D259C09041EF"
+			subtitle: "Bậc 2 • Mặt đất"
+			tasks: [{
+				id: "3115B20B51608161"
+				structure: "minecraft:pillager_outpost"
+				type: "structure"
+			}]
+			title: "Pillager Outpost"
+			x: 0.0d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 2 • Dưới biển / Bờ biển&r"
+				"&7ID: &fminecraft:shipwreck&r"
+			]
+			icon: "minecraft:oak_boat"
+			id: "3DCA8D0DD6E9D08F"
+			subtitle: "Bậc 2 • Dưới biển / Bờ biển"
+			tasks: [{
+				id: "3E6A6097E6A5E459"
+				structure: "minecraft:shipwreck"
+				type: "structure"
+			}]
+			title: "Shipwreck"
+			x: 0.0d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:monastery&r"
+			]
+			icon: "minecraft:stone_bricks"
+			id: "36D450768CABE628"
+			subtitle: "Bậc 2 • Mặt đất"
+			tasks: [{
+				id: "5EDD71521ACA9D3A"
+				structure: "dungeons_arise:monastery"
+				type: "structure"
+			}]
+			title: "Monastery"
+			x: 0.0d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 2 • TRÊN TRỜI&r"
+				"&7ID: &fdungeons_arise:small_blimp&r"
+			]
+			icon: "minecraft:white_wool"
+			id: "184E1BEFCD2F3789"
+			subtitle: "Bậc 2 • TRÊN TRỜI"
+			tasks: [{
+				id: "4B0DDCFAE19A11EC"
+				structure: "dungeons_arise:small_blimp"
+				type: "structure"
+			}]
+			title: "Small Blimp"
+			x: 0.0d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:bandit_towers&r"
+			]
+			icon: "minecraft:dark_oak_planks"
+			id: "52A7058EAE244919"
+			subtitle: "Bậc 3 • Mặt đất"
+			tasks: [{
+				id: "02490D0C831F6079"
+				structure: "dungeons_arise:bandit_towers"
+				type: "structure"
+			}]
+			title: "Bandit Towers"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 3 • Mặt đất / Hang&r"
+				"&7ID: &fdungeons_arise:mushroom_mines&r"
+			]
+			icon: "minecraft:red_mushroom_block"
+			id: "24C7DB9EDF902240"
+			subtitle: "Bậc 3 • Mặt đất / Hang"
+			tasks: [{
+				id: "6AFD6C0F2B500223"
+				structure: "dungeons_arise:mushroom_mines"
+				type: "structure"
+			}]
+			title: "Mushroom Mines"
+			x: 2.4d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 3 • Trên biển&r"
+				"&7ID: &fdungeons_arise:undead_pirate_ship&r"
+			]
+			icon: "minecraft:bone_block"
+			id: "2D6D58137AE86C46"
+			subtitle: "Bậc 3 • Trên biển"
+			tasks: [{
+				id: "40905B99F755D18B"
+				structure: "dungeons_arise:undead_pirate_ship"
+				type: "structure"
+			}]
+			title: "Undead Pirate Ship"
+			x: 2.4d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 3 • Mặt đất / Rừng&r"
+				"&7ID: &fdungeons_arise:infested_temple&r"
+			]
+			icon: "minecraft:mossy_stone_bricks"
+			id: "1ABE47E46FA94032"
+			subtitle: "Bậc 3 • Mặt đất / Rừng"
+			tasks: [{
+				id: "35179054B964C6EC"
+				structure: "dungeons_arise:infested_temple"
+				type: "structure"
+			}]
+			title: "Infested Temple"
+			x: 2.4d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:plague_asylum&r"
+			]
+			icon: "minecraft:cobblestone"
+			id: "086929160DE59D7B"
+			subtitle: "Bậc 3 • Mặt đất"
+			tasks: [{
+				id: "52DA6857105CC5C1"
+				structure: "dungeons_arise:plague_asylum"
+				type: "structure"
+			}]
+			title: "Plague Asylum"
+			x: 2.4d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 3 • TRÊN TRỜI&r"
+				"&7ID: &fdungeons_arise:heavenly_rider&r"
+			]
+			icon: "minecraft:feather"
+			id: "70AEE55E54F4203E"
+			subtitle: "Bậc 3 • TRÊN TRỜI"
+			tasks: [{
+				id: "7CB220801F9ED012"
+				structure: "dungeons_arise:heavenly_rider"
+				type: "structure"
+			}]
+			title: "Heavenly Rider"
+			x: 2.4d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 3 • NETHER&r"
+				"&7ID: &fbetterfortresses:fortress&r"
+			]
+			icon: "minecraft:nether_bricks"
+			id: "204C42115B3148FE"
+			subtitle: "Bậc 3 • NETHER"
+			tasks: [{
+				id: "5140BDC73A8D1ADD"
+				structure: "betterfortresses:fortress"
+				type: "structure"
+			}]
+			title: "Nether Fortress (Better)"
+			x: 4.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 3 • Rừng rậm&r"
+				"&7ID: &fbetterjungletemples:jungle_temple&r"
+			]
+			icon: "minecraft:vine"
+			id: "3F76302F7AB081D0"
+			subtitle: "Bậc 3 • Rừng rậm"
+			tasks: [{
+				id: "7DEB7197EBC1D57D"
+				structure: "betterjungletemples:jungle_temple"
+				type: "structure"
+			}]
+			title: "Jungle Temple (Better)"
+			x: 4.4d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 3 • Mặt đất&r"
+				"&7ID: &ftakesapillage:bastille&r"
+			]
+			icon: "minecraft:iron_bars"
+			id: "42E28ECBAB9C2F58"
+			subtitle: "Bậc 3 • Mặt đất"
+			tasks: [{
+				id: "3D741F4B13550192"
+				structure: "takesapillage:bastille"
+				type: "structure"
+			}]
+			title: "Pillager Bastille"
+			x: 4.4d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 3 • Dưới đất&r"
+				"&7ID: &fillagerinvasion:labyrinth&r"
+			]
+			icon: "minecraft:deepslate_bricks"
+			id: "76317983341AF267"
+			subtitle: "Bậc 3 • Dưới đất"
+			tasks: [{
+				id: "298E4757144FC183"
+				structure: "illagerinvasion:labyrinth"
+				type: "structure"
+			}]
+			title: "Illager Labyrinth"
+			x: 4.4d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 3 • Rừng sẫm&r"
+				"&7ID: &fminecraft:mansion&r"
+			]
+			icon: "minecraft:totem_of_undying"
+			id: "0108027774F6F9AE"
+			subtitle: "Bậc 3 • Rừng sẫm"
+			tasks: [{
+				id: "6088EBBB45308F0B"
+				structure: "minecraft:mansion"
+				type: "structure"
+			}]
+			title: "Woodland Mansion"
+			x: 4.4d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 3 • Bờ biển&r"
+				"&7ID: &fdungeons_arise:lighthouse&r"
+			]
+			icon: "minecraft:lantern"
+			id: "0D3807F85366DBDE"
+			subtitle: "Bậc 3 • Bờ biển"
+			tasks: [{
+				id: "392708A668F7981C"
+				structure: "dungeons_arise:lighthouse"
+				type: "structure"
+			}]
+			title: "Lighthouse"
+			x: 4.4d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 4 • Mặt đất / Núi&r"
+				"&7ID: &fdungeons_arise:mechanical_nest&r"
+			]
+			icon: "minecraft:copper_block"
+			id: "76839C341168B87B"
+			subtitle: "Bậc 4 • Mặt đất / Núi"
+			tasks: [{
+				id: "16D9F3C1A139C95F"
+				structure: "dungeons_arise:mechanical_nest"
+				type: "structure"
+			}]
+			title: "Mechanical Nest"
+			x: 6.8d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 4 • TRÊN TRỜI&r"
+				"&7ID: &fdungeons_arise:aviary&r"
+			]
+			icon: "minecraft:prismarine_bricks"
+			id: "67D886ADF4893E70"
+			subtitle: "Bậc 4 • TRÊN TRỜI"
+			tasks: [{
+				id: "0FEE49D2606E3FD2"
+				structure: "dungeons_arise:aviary"
+				type: "structure"
+			}]
+			title: "Aviary"
+			x: 6.8d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 4 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:thornborn_towers&r"
+			]
+			icon: "minecraft:polished_blackstone_bricks"
+			id: "51E833E65321229C"
+			subtitle: "Bậc 4 • Mặt đất"
+			tasks: [{
+				id: "4BBC26C11BF1BB27"
+				structure: "dungeons_arise:thornborn_towers"
+				type: "structure"
+			}]
+			title: "Thornborn Towers"
+			x: 6.8d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 4 • TRÊN TRỜI&r"
+				"&7ID: &fdungeons_arise:heavenly_conqueror&r"
+			]
+			icon: "minecraft:gold_block"
+			id: "52AE7448697F1834"
+			subtitle: "Bậc 4 • TRÊN TRỜI"
+			tasks: [{
+				id: "693BA7B71AD9AEFA"
+				structure: "dungeons_arise:heavenly_conqueror"
+				type: "structure"
+			}]
+			title: "Heavenly Conqueror"
+			x: 6.8d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 4 • TRÊN TRỜI&r"
+				"&7ID: &fdungeons_arise:heavenly_challenger&r"
+			]
+			icon: "minecraft:diamond_block"
+			id: "5CB3DAB0DDC9941A"
+			subtitle: "Bậc 4 • TRÊN TRỜI"
+			tasks: [{
+				id: "09598965A69474D9"
+				structure: "dungeons_arise:heavenly_challenger"
+				type: "structure"
+			}]
+			title: "Heavenly Challenger"
+			x: 6.8d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 4 • DƯỚI LÒNG ĐẤT&r"
+				"&7ID: &fbetterstrongholds:stronghold&r"
+			]
+			icon: "minecraft:ender_eye"
+			id: "1453FA904712E8EE"
+			subtitle: "Bậc 4 • DƯỚI LÒNG ĐẤT"
+			tasks: [{
+				id: "2D9C20ED613DAB8F"
+				structure: "betterstrongholds:stronghold"
+				type: "structure"
+			}]
+			title: "Stronghold (Better)"
+			x: 6.8d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 4 • NETHER&r"
+				"&7ID: &fminecraft:bastion_remnant&r"
+			]
+			icon: "minecraft:gilded_blackstone"
+			id: "24FDCF5C48BC885A"
+			subtitle: "Bậc 4 • NETHER"
+			tasks: [{
+				id: "2E8CFCC271CBBDE4"
+				structure: "minecraft:bastion_remnant"
+				type: "structure"
+			}]
+			title: "Bastion Remnant"
+			x: 6.8d
+			y: 7.8d
+		}
+		{
+			description: [
+				"&eBậc 4 • DƯỚI ĐÁY BIỂN&r"
+				"&7ID: &fminecraft:monument&r"
+			]
+			icon: "minecraft:sea_lantern"
+			id: "6EDA72373EDC364E"
+			subtitle: "Bậc 4 • DƯỚI ĐÁY BIỂN"
+			tasks: [{
+				id: "28F3F9DEC765392D"
+				structure: "minecraft:monument"
+				type: "structure"
+			}]
+			title: "Ocean Monument"
+			x: 6.8d
+			y: 9.1d
+		}
+		{
+			description: [
+				"&eBậc 5 • Sa mạc (Mặt đất)&r"
+				"&7ID: &fdungeons_arise:shiraz_palace&r"
+			]
+			icon: "minecraft:sandstone_stairs"
+			id: "6E9AFB3E873D5DB1"
+			subtitle: "Bậc 5 • Sa mạc (Mặt đất)"
+			tasks: [{
+				id: "12F4382C71B0E97F"
+				structure: "dungeons_arise:shiraz_palace"
+				type: "structure"
+			}]
+			title: "Shiraz Palace"
+			x: 9.2d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 5 • Mặt đất (Siêu lớn)&r"
+				"&7ID: &fdungeons_arise:keep_kayra&r"
+			]
+			icon: "minecraft:nether_star"
+			id: "674F2B6B5FF6A381"
+			subtitle: "Bậc 5 • Mặt đất (Siêu lớn)"
+			tasks: [{
+				id: "04CD1ECC990DE56A"
+				structure: "dungeons_arise:keep_kayra"
+				type: "structure"
+			}]
+			title: "Keep Kayra"
+			x: 9.2d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 5 • Dưới đất / Lò rèn&r"
+				"&7ID: &fdungeons_arise:foundry&r"
+			]
+			icon: "minecraft:anvil"
+			id: "77FF5830D583B642"
+			subtitle: "Bậc 5 • Dưới đất / Lò rèn"
+			tasks: [{
+				id: "110F416A68C3BE7A"
+				structure: "dungeons_arise:foundry"
+				type: "structure"
+			}]
+			title: "Foundry"
+			x: 9.2d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 5 • Sa mạc (Hầm mộ)&r"
+				"&7ID: &fbetterdeserttemples:desert_temple&r"
+			]
+			icon: "minecraft:chiseled_sandstone"
+			id: "5ED37B31F8B54795"
+			subtitle: "Bậc 5 • Sa mạc (Hầm mộ)"
+			tasks: [{
+				id: "7B0E552341ACE1BC"
+				structure: "betterdeserttemples:desert_temple"
+				type: "structure"
+			}]
+			title: "Pharaoh's Temple (Better)"
+			x: 9.2d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 5 • SÂU DƯỚI LÒNG ĐẤT&r"
+				"&7ID: &fminecraft:ancient_city&r"
+			]
+			icon: "minecraft:sculk_catalyst"
+			id: "7755BA98FF5C204B"
+			subtitle: "Bậc 5 • SÂU DƯỚI LÒNG ĐẤT"
+			tasks: [{
+				id: "23A43BEB25A5173F"
+				structure: "minecraft:ancient_city"
+				type: "structure"
+			}]
+			title: "Ancient City"
+			x: 9.2d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 5 • THE END&r"
+				"&7ID: &fminecraft:end_city&r"
+			]
+			icon: "minecraft:purpur_block"
+			id: "2B83C67638C0A318"
+			subtitle: "Bậc 5 • THE END"
+			tasks: [{
+				id: "12AEB6216C9A5BDE"
+				structure: "minecraft:end_city"
+				type: "structure"
+			}]
+			title: "End City"
+			x: 9.2d
+			y: 6.5d
+		}
+	]
+	title: "2. Khám Phá Công Trình"
+}

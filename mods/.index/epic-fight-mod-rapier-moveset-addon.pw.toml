@@ -1,0 +1,21 @@
+filename = 'refm-0.3.11-1.20.1.jar'
+name = 'Epic Fight - Rapier Moveset Addon'
+side = 'server'
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'refm-0.3.11-20.14.jar'
+
+[download]
+hash = 'cbe0b2cc4682b6b20767b6e39568221bef4d7917'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8078907
+project-id = 1036425
+
+[[x-prismlauncher-dependencies]]
+addonId = '405076'
+type = 'REQUIRED'

@@ -1,0 +1,15 @@
+
+[anim_speed_restore]
+	#Master toggle for anim_speed_restore.
+	enabled = true
+	#Restore original Epic Fight playback speed for slower epicfightx player *_auto* attack animations.
+	scalePlayerAttacks = true
+	#Extra global multiplier applied on top of each restored player attack animation (1.0 = exact original Epic Fight duration).
+	#Range: 0.5 ~ 3.0
+	attackGlobalMultiplier = 1.0
+	#Playback speed multiplier for epicfightx:biped/combat/hit_short on players (4.0 = 0.10s, 8.0 = original 0.05s).
+	#Range: 1.0 ~ 10.0
+	hitShortMultiplier = 4.0
+	#Also apply hitShortMultiplier to epicfightx:biped/combat/hit_short2, hit_short3, and hit_short4.
+	hitShortExtraVariants = true
+

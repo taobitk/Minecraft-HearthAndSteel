@@ -1,0 +1,11 @@
+{
+  "skill.wom.adrenaline.tooltip": "While under 50% Health,\ngain adrenaline which will increase your damage by 60% and decrease the damage received by 40%.",
+  "skill.wom.lunatic_vivacity.tooltip": "Cycle between 2 phases while facing a target (buffs only, no penalty).\n\n [Lunatic Rush] Decrease your stamina consumption by 50%.\n Not facing a target stops the timer.\n\n [Lunatic Linger] Increase your damage by 15%.\n Facing a target doubles the speed of the timer.",
+  "skill.wom.pain_anticipation.tooltip": "If you take no unparried damage within 2 sec (actions and Perfect Parry do not reset), your next action will trigger \"Anticipation\".\n Anticipation :\n  For 2 sec, gives stun immunity and decreases damage received by 40%.",
+  "skill.wom.avatar_of_might.tooltip": "Auto-charges every 5 sec (no sneak hold needed).\nYour next hit unleashes a shockwave that pushes nearby enemies away.",
+  "skill.wom.voodoo_magic.tooltip": "Losing Health increases Stamina by half,\nLosing Stamina increases Health by half.\n\nTaking real damage grants +20% Attack Damage for 60 sec.\nStamina auto recovery is active.",
+  "skill.wom.latent_retribution.tooltip": "Recharges on a fixed 8 sec cycle (moving or attacking does not reset while charging).\nWhen ready, your next action triggers \"Retribution\".\n Retribution :\n  For 4 sec, gives stun immunity and increases your attack by 40%.",
+  "skill.wom.critical_knowledge.tooltip": "Give you %s%% chance to deal %s%% more damage.\n\nCritical chance is increased with Protection.\n\nCritical damage is increased with Thorns.",
+  "skill.wom.lethal_focus.tooltip": "Each instance of damage will increase your damage by %s%% until it reaches %s%%.\n If no action is performed within 2 sec, the damage will decrease rapidly.\n\nDamage addup is increased with Protection.\n\nDamage max is increased with Thorns lvl.",
+  "skill.wom.dopamine.tooltip": "Convert the damage dealt with a jump attack into stamina (x2.0).\n\n Afterward, enters cooldown for 4 sec."
+}
