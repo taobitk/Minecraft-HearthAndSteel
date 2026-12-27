@@ -69,14 +69,36 @@
   },
   {
     "when": "position",
+    "phase": "e_locked",
     "mob": [
       "tkvm_undead:ironclad_zombie",
       "tkvm_undead:reaper",
       "wom:saulomonk",
-      "wom:evil_skeleton"
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "phase": "day_time",
+    "hostile": true,
+    "random": 0.8,
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
     ],
     "mincount": {
-      "amount": 30,
+      "amount": 12,
       "perplayer": true
     },
     "result": "deny"

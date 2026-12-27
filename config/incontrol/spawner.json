@@ -9,20 +9,138 @@
       "tkvm_undead:brigandine_zombie",
       "tkvm_undead:horde_zombie",
       "tkvm_undead:horde_skeleton",
-      "tkvm_undead:ironclad_zombie",
       "tkvm_undead:brute_skeleton",
       "tkvm_undead:landsknecht_skeleton",
       "tkvm_undead:mercenary_zombie",
       "tkvm_undead:mercenary_skeleton",
-      "tkvm_undead:reaper",
       "wom:lycanth",
       "wom:hollow",
-      "wom:saulomonk",
-      "wom:evil_skeleton",
-      "unique_mobs:armored_zombie",
       "unique_mobs:venomous_zombie",
-      "unique_mobs:lightning_creeper",
-      "unique_mobs:ender_skeleton"
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "night_time",
+      "d1_3"
+    ],
+    "persecond": 0.25,
+    "attempts": 10,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 25,
+      "maxthis": 6,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "night_time",
+      "d4_6"
+    ],
+    "persecond": 0.5,
+    "attempts": 14,
+    "amount": {
+      "minimum": 1,
+      "maximum": 3
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 50,
+      "maxthis": 12,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "night_time",
+      "d7_9"
+    ],
+    "persecond": 0.75,
+    "attempts": 18,
+    "amount": {
+      "minimum": 2,
+      "maximum": 3
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 75,
+      "maxthis": 18,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "night_time",
+      "d10_plus"
     ],
     "persecond": 1.0,
     "attempts": 20,
@@ -36,10 +154,409 @@
       "maxdist": 64,
       "minheight": 50,
       "maxheight": 180,
-      "maxhostile": 140,
-      "maxthis": 35,
-      "inwater": false,
-      "norestrict": false
+      "maxhostile": 100,
+      "maxthis": 25,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "day_time",
+      "d1_3"
+    ],
+    "persecond": 0.05,
+    "attempts": 6,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 5,
+      "maxthis": 2,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "day_time",
+      "d4_6"
+    ],
+    "persecond": 0.1,
+    "attempts": 8,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 10,
+      "maxthis": 3,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "day_time",
+      "d7_9"
+    ],
+    "persecond": 0.15,
+    "attempts": 10,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 15,
+      "maxthis": 4,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "wom:lycanth",
+      "wom:hollow",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper"
+    ],
+    "phase": [
+      "day_time",
+      "d10_plus"
+    ],
+    "persecond": 0.2,
+    "attempts": 12,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 20,
+      "maxthis": 5,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "night_time",
+      "e_10_12"
+    ],
+    "persecond": 0.08,
+    "attempts": 8,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 100,
+      "maxthis": 3,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "night_time",
+      "e_13_15"
+    ],
+    "persecond": 0.16,
+    "attempts": 10,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 100,
+      "maxthis": 6,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "night_time",
+      "e_16_18"
+    ],
+    "persecond": 0.24,
+    "attempts": 12,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 100,
+      "maxthis": 9,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "night_time",
+      "e_19_plus"
+    ],
+    "persecond": 0.32,
+    "attempts": 14,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 100,
+      "maxthis": 12,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "day_time",
+      "e_10_12"
+    ],
+    "persecond": 0.02,
+    "attempts": 5,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 20,
+      "maxthis": 1,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "day_time",
+      "e_13_15"
+    ],
+    "persecond": 0.03,
+    "attempts": 5,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 20,
+      "maxthis": 1,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "day_time",
+      "e_16_18"
+    ],
+    "persecond": 0.05,
+    "attempts": 6,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 20,
+      "maxthis": 2,
+      "inwater": false
+    }
+  },
+  {
+    "mob": [
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:reaper",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:ender_skeleton"
+    ],
+    "phase": [
+      "day_time",
+      "e_19_plus"
+    ],
+    "persecond": 0.06,
+    "attempts": 6,
+    "amount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 20,
+      "maxthis": 3,
+      "inwater": false
     }
   }
 ]
