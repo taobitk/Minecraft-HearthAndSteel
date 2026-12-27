@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "name": "night_time",
+    "conditions": {
+      "mintime": 13000,
+      "maxtime": 23000
+    }
+  },
+  {
+    "name": "day_time",
+    "conditions": {
+      "mintime": 0,
+      "maxtime": 12999
+    }
+  },
+  {
+    "name": "d1_3",
+    "conditions": {
+      "mindaycount": 0,
+      "maxdaycount": 2
+    }
+  },
+  {
+    "name": "d4_6",
+    "conditions": {
+      "mindaycount": 3,
+      "maxdaycount": 5
+    }
+  },
+  {
+    "name": "d7_9",
+    "conditions": {
+      "mindaycount": 6,
+      "maxdaycount": 8
+    }
+  },
+  {
+    "name": "d10_plus",
+    "conditions": {
+      "mindaycount": 9
+    }
+  },
+  {
+    "name": "e_locked",
+    "conditions": {
+      "mindaycount": 0,
+      "maxdaycount": 8
+    }
+  },
+  {
+    "name": "e_10_12",
+    "conditions": {
+      "mindaycount": 9,
+      "maxdaycount": 11
+    }
+  },
+  {
+    "name": "e_13_15",
+    "conditions": {
+      "mindaycount": 12,
+      "maxdaycount": 14
+    }
+  },
+  {
+    "name": "e_16_18",
+    "conditions": {
+      "mindaycount": 15,
+      "maxdaycount": 17
+    }
+  },
+  {
+    "name": "e_19_plus",
+    "conditions": {
+      "mindaycount": 18
+    }
+  }
+]
