@@ -89,16 +89,66 @@
 			]
 			subtitle: "6 cây Vanilla + 4 cây Farmer's Delight"
 			tasks: [
-				{ consume_items: false, id: "5A8F19C2D4E73221", item: "minecraft:wheat", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73222", item: "minecraft:carrot", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73223", item: "minecraft:potato", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73224", item: "minecraft:beetroot", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73225", item: "minecraft:pumpkin", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73226", item: "minecraft:melon_slice", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73227", item: "farmersdelight:cabbage", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73228", item: "farmersdelight:tomato", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73229", item: "farmersdelight:onion", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73230", item: "farmersdelight:rice", type: "item" }
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73221"
+					item: "minecraft:wheat"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73222"
+					item: "minecraft:carrot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73223"
+					item: "minecraft:potato"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73224"
+					item: "minecraft:beetroot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73225"
+					item: "minecraft:pumpkin"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73226"
+					item: "minecraft:melon_slice"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73227"
+					item: "farmersdelight:cabbage"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73228"
+					item: "farmersdelight:tomato"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73229"
+					item: "farmersdelight:onion"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73230"
+					item: "farmersdelight:rice"
+					type: "item"
+				}
 			]
 			title: "1. Bộ Nông Sản Cơ Bản"
 			x: -2.0d
@@ -138,14 +188,54 @@
 			]
 			subtitle: "8 món nồi nấu tiêu biểu Bậc 4"
 			tasks: [
-				{ consume_items: false, id: "5A8F19C2D4E73321", item: "farmersdelight:beef_stew", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73322", item: "farmersdelight:chicken_soup", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73323", item: "farmersdelight:ratatouille", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73324", item: "farmersdelight:pasta_with_meatballs", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73325", item: "minecraft:rabbit_stew", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73326", item: "farmersdelight:hot_cocoa", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73327", item: "farmersdelight:glow_berry_custard", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73328", item: "farmersdelight:squid_ink_pasta", type: "item" }
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73321"
+					item: "farmersdelight:beef_stew"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73322"
+					item: "farmersdelight:chicken_soup"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73323"
+					item: "farmersdelight:ratatouille"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73324"
+					item: "farmersdelight:pasta_with_meatballs"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73325"
+					item: "minecraft:rabbit_stew"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73326"
+					item: "farmersdelight:hot_cocoa"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73327"
+					item: "farmersdelight:glow_berry_custard"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73328"
+					item: "farmersdelight:squid_ink_pasta"
+					type: "item"
+				}
 			]
 			title: "2. Bộ Đặc Sản Nồi Nấu T4"
 			x: 0.0d
@@ -158,13 +248,59 @@
 				""
 				"&aPhần thưởng độc quyền:&r Trọn bộ &a&lGiáp Thần Nông&r (ngang chỉ số Neptunium: &f20 ARM / 20 Tough / W 10 / SA 20&r), mặc đủ 4 món được &eKháng Độc + Speed I + rơi thêm +1 nông sản khi gặt cây chín&r!"
 			]
-			icon: "kubejs:harvest_chestplate"
+			icon: {
+				Count: 1
+				id: "kubejs:harvest_chestplate"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "5A8F19C2D4E73401"
 			rewards: [
-				{ id: "5A8F19C2D4E73411", item: "kubejs:harvest_helmet", type: "item" }
-				{ id: "5A8F19C2D4E73412", item: "kubejs:harvest_chestplate", type: "item" }
-				{ id: "5A8F19C2D4E73413", item: "kubejs:harvest_leggings", type: "item" }
-				{ id: "5A8F19C2D4E73414", item: "kubejs:harvest_boots", type: "item" }
+				{
+					id: "5A8F19C2D4E73411"
+					item: {
+						Count: 1
+						id: "kubejs:harvest_helmet"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "5A8F19C2D4E73412"
+					item: {
+						Count: 1
+						id: "kubejs:harvest_chestplate"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "5A8F19C2D4E73413"
+					item: {
+						Count: 1
+						id: "kubejs:harvest_leggings"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "5A8F19C2D4E73414"
+					item: {
+						Count: 1
+						id: "kubejs:harvest_boots"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
 				{
 					id: "5A8F19C2D4E73415"
 					item: {
@@ -186,10 +322,30 @@
 			shape: "diamond"
 			subtitle: "Nhận trọn bộ Giáp Thần Nông (20/20)"
 			tasks: [
-				{ consume_items: false, id: "5A8F19C2D4E73421", item: "farmersdelight:roast_chicken", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73422", item: "farmersdelight:honey_glazed_ham", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73423", item: "farmersdelight:shepherds_pie", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73424", item: "farmersdelight:stuffed_pumpkin", type: "item" }
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73421"
+					item: "farmersdelight:roast_chicken"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73422"
+					item: "farmersdelight:honey_glazed_ham"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73423"
+					item: "farmersdelight:shepherds_pie"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73424"
+					item: "farmersdelight:stuffed_pumpkin"
+					type: "item"
+				}
 			]
 			title: "3. Bộ Đại Tiệc T5 (Feast)"
 			x: 2.0d
@@ -230,18 +386,53 @@
 			shape: "octagon"
 			subtitle: "7 món Đặc Sản Hải Sản Đánh Boss"
 			tasks: [
-				{ consume_items: false, id: "5A8F19C2D4E73521", item: "food_overhaul:seafood_herb_platter", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73522", item: "food_overhaul:spicy_seafood_pot", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73523", item: "food_overhaul:abyssal_power_feast", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73524", item: "food_overhaul:bastion_halibut_fillet", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73525", item: "food_overhaul:catfish_vital_broth", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73526", item: "food_overhaul:turtle_bastion_stew", type: "item" }
-				{ consume_items: false, id: "5A8F19C2D4E73527", item: "food_overhaul:starshell_royal_feast", type: "item" }
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73521"
+					item: "food_overhaul:seafood_herb_platter"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73522"
+					item: "food_overhaul:spicy_seafood_pot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73523"
+					item: "food_overhaul:abyssal_power_feast"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73524"
+					item: "food_overhaul:bastion_halibut_fillet"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73525"
+					item: "food_overhaul:catfish_vital_broth"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73526"
+					item: "food_overhaul:turtle_bastion_stew"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5A8F19C2D4E73527"
+					item: "food_overhaul:starshell_royal_feast"
+					type: "item"
+				}
 			]
 			title: "★ Đỉnh Cao Hải Sản Đánh Boss"
 			x: 0.0d
 			y: 4.2d
 		}
 	]
-	title: "Nông Trại & Ẩm Thực"
+	title: "Nông Trại \& Ẩm Thực"
 }

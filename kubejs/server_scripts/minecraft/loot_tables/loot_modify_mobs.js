@@ -106,7 +106,7 @@ LootJS.modifiers(event => {
             Item.of('minecraft:gunpowder', 1)
         ]);
 
-    // 7. TOÀN BỘ 28 LOẠI XÁC SỐNG & XƯƠNG (Thả phôi đồng, loại bỏ sắt rác/cà rốt/khoai tây):
+    // 7. TOÀN BỘ 28 LOẠI XÁC SỐNG & XƯƠNG (Thả phôi đồng, loại bỏ sắt rác/cà rốt/khoai tây/hành):
     undeadTypes.forEach(mob => {
         event.addEntityLootModifier(mob)
             .removeLoot([
@@ -114,6 +114,7 @@ LootJS.modifiers(event => {
                 'minecraft:iron_nugget',
                 'minecraft:carrot',
                 'minecraft:potato',
+                'farmersdelight:onion',
                 'minecraft:copper_ingot'
             ]);
 
@@ -124,4 +125,40 @@ LootJS.modifiers(event => {
                 Item.of('minecraft:copper_ingot', 3).withChance(20)  // 20% Rơi 3 phôi đồng
             ]);
     });
+
+    // 8. Chặn hành (farmersdelight:onion) rơi từ toàn bộ Illager / cướp bóc
+    const illagerTypes = [
+        'minecraft:pillager',
+        'minecraft:vindicator',
+        'minecraft:evoker',
+        'minecraft:illusioner',
+        'minecraft:ravager',
+        'minecraft:witch',
+        'illagerinvasion:alchemist',
+        'illagerinvasion:archivist',
+        'illagerinvasion:basher',
+        'illagerinvasion:firecaller',
+        'illagerinvasion:inquisitor',
+        'illagerinvasion:invoker',
+        'illagerinvasion:marauder',
+        'illagerinvasion:necromancer',
+        'illagerinvasion:provoker',
+        'illagerinvasion:sorcerer',
+        'illagerinvasion:surrendered',
+        'takesapillage:archer',
+        'takesapillage:legioner',
+        'takesapillage:skirmisher'
+    ];
+    illagerTypes.forEach(mob => {
+        event.addEntityLootModifier(mob)
+            .removeLoot(['farmersdelight:onion']);
+    });
+
+    // 9. Chặn cứng epicfight:skillbook khỏi toàn bộ mob (phòng hờ ngoài epicfight-common.toml = -100)
+    event.addLootTypeModifier(LootType.ENTITY)
+        .removeLoot(['epicfight:skillbook', 'farmersdelight:onion']);
+
+    // 10. Xoá toàn bộ vũ khí simplyswords:* rơi từ Ender Dragon
+    event.addEntityLootModifier('minecraft:ender_dragon')
+        .removeLoot(Ingredient.of('@simplyswords'));
 });

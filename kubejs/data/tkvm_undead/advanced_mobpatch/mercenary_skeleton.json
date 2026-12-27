@@ -1,0 +1,280 @@
+{
+  "model": "epicfight:entity/biped",
+  "armature": "epicfight:entity/biped",
+  "renderer": "skeleton",
+  "isHumanoid": true,
+  "faction": "undead",
+  "attributes": {
+    "impact": 1.0,
+    "armor_negation": 0.0,
+    "max_strikes": 2,
+    "chasing_speed": 1.2,
+    "scale": 1.0,
+    "max_stamina": 15,
+    "stamina_regan_multiply": 1.0,
+    "stamina_regan_delay": 60,
+    "has_stun_reduction": false,
+    "max_stun_shield": 1,
+    "stun_shield_regan_multiply": 0,
+    "stun_shield_regan_delay": 30,
+    "stamina_lose_multiply": 0.5
+  },
+  "default_livingmotions": {
+    "idle": "epicfight:biped/living/idle",
+    "walk": "epicfight:biped/living/walk",
+    "chase": "epicfight:biped/living/run",
+    "death": "epicfight:biped/living/death"
+  },
+  "humanoid_weapon_motions": [
+    {
+      "weapon_categories": [
+        "sword",
+        "longsword",
+        "axe",
+        "dagger"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "idle": "epicfight:biped/living/hold_longsword",
+        "walk": "epicfight:biped/living/walk_longsword",
+        "chase": "epicfight:biped/living/run_longsword"
+      }
+    }
+  ],
+  "custom_guard_motion": [
+    {
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword"
+      ],
+      "style": "common",
+      "guard": "indestructible:guard/guard_sword",
+      "stamina_cost_multiply": 1,
+      "can_block_projectile": true
+    }
+  ],
+  "stun_animations": {
+    "short": "epicfight:biped/combat/hit_short",
+    "long": "epicfight:biped/combat/hit_long",
+    "knockdown": "epicfight:biped/combat/knockdown",
+    "fall": "epicfight:biped/living/landing",
+    "neutralize": "epicfight:biped/skill/guard_break1"
+  },
+  "combat_behavior": [
+    {
+      "weapon_categories": [
+        "sword",
+        "longsword",
+        "axe",
+        "dagger"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/skeleton_slash_right_to_left",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.0,
+                "impact": 1.0,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/skeleton_slash_left_to_right",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.0,
+                "impact": 1.0,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 4.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 18,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.8
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/skeleton_overhead",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.2,
+                "impact": 1.5,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 2.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 25,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 2.5,
+                  "max": 4.5
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/skeleton_stab",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.0,
+                "impact": 1.0,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 4.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 40,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 5.0,
+                  "max": 9.0
+                }
+              ],
+              "animation": "epicfight:biped/skill/roll_forward",
+              "stamina": 0,
+              "convert_time": 0.05,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/skeleton_slash_left_to_right",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.0,
+                "impact": 1.0,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 40.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 25,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                },
+                {
+                  "predicate": "indestructible:attack_level",
+                  "min": 1,
+                  "max": 2
+                }
+              ],
+              "animation": "epicfight:biped/skill/roll_backward",
+              "stamina": 0,
+              "convert_time": 0.05,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

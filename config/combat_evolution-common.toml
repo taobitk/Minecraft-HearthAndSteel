@@ -1,9 +1,9 @@
 
 [common]
 	#Enable execution
-	enabledExecution = true
+	enabledExecution = false
 	#Enable assassination
-	enabledAssassination = true
+	enabledAssassination = false
 	#Execution damage multiplier to player
 	#Range: 0.0 ~ 1.7976931348623157E308
 	executionDamageToPlayer = 1.0

@@ -395,5 +395,5 @@ flowing_trail = true
 	#Enable the camera shake when entering Yamato SDT.
 	yamato_sdt_enter = true
 	#Enable the short camera shake when the player hits an entity with an Epic Fight attack.
-	hit_entity = true
+	hit_entity = false
 

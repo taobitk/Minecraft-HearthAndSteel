@@ -1,7 +1,7 @@
 {
-  "baseMaxSoldiers": 2,
+  "baseMaxSoldiers": 10,
   "reviveCooldownSeconds": 180,
-  "offlineRegenHpPerTick": 0.02,
+  "offlineRegenHpPerTick": 0.05,
   "baseMaxHp": 24.0,
   "baseDamage": 5.0,
   "baseMoveSpeed": 0.34,

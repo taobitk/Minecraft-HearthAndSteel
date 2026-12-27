@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "hearth_steel:quan_doan_tag"
+  ],
+  "icon": {
+    "item": "minecraft:iron_sword"
+  },
+  "order": 1,
+  "impact": 2,
+  "name": "Quân Đoàn (S1)",
+  "description": "Lấy số lượng đè chất lượng: khởi đầu 3 lính (mở tối đa 10 bằng Sắt). Nâng Giáp (7→20), Kiếm, Prot, Sharp & Max HP. Hồi máu sau 3s ngoài giao tranh; hồi sinh 180s."
+}

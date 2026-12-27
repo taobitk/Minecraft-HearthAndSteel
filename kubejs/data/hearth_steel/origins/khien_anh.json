@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "hearth_steel:khien_anh_tag"
+  ],
+  "icon": {
+    "item": "minecraft:shield"
+  },
+  "order": 4,
+  "impact": 2,
+  "name": "Hộ Khiên (×2)",
+  "description": "Tốc độ hồi giáp ảo gấp đôi (×2) so với mặc định. Không đi kèm lính triệu hồi."
+}

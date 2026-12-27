@@ -50,7 +50,7 @@ ItemEvents.modification(event => {
         'wom:herrscher': 13.0,       // 14 total
         'wom:jabberwocky': 11.0,     // 12 total
         'wom:ender_blaster': 11.0,   // 12 total
-        'wom:moonless': 13.0,        // 14 total
+        'wom:moonless': 15.0,        // 16 total (promoted to T5)
         'wom:napoleon': 15.0,        // 16 total
         'wom:orbit': 14.0,           // 15 total
         'wom:blackstar': 16.0,       // 17 total

@@ -1,0 +1,25 @@
+{
+  "type": "origins:action_on_callback",
+  "hidden": true,
+  "entity_action_chosen": {
+    "type": "origins:and",
+    "actions": [
+      { "type": "origins:execute_command", "command": "tag @s remove origin_s1" },
+      { "type": "origins:execute_command", "command": "tag @s remove origin_s2" },
+      { "type": "origins:execute_command", "command": "tag @s remove origin_s3" },
+      { "type": "origins:execute_command", "command": "tag @s add origin_shield" }
+    ]
+  },
+  "entity_action_added": {
+    "type": "origins:execute_command",
+    "command": "tag @s add origin_shield"
+  },
+  "entity_action_respawned": {
+    "type": "origins:execute_command",
+    "command": "tag @s add origin_shield"
+  },
+  "entity_action_removed": {
+    "type": "origins:execute_command",
+    "command": "tag @s remove origin_shield"
+  }
+}

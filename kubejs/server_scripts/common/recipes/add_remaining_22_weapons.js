@@ -142,7 +142,7 @@ ServerEvents.recipes(event => {
             N: 'minecraft:netherite_ingot',
             U: 'epicfight:uchigatana',
             C: 'kubejs:compressed_iron_ingot'
-        }, 'kubejs:craft_rem_wom_moonless', 'stage_craft_wom_t4_blades');
+        }, 'kubejs:craft_rem_wom_moonless', 'stage_craft_t5_moonless');
 
         shapedIf('wom:ender_blaster', [
             'CDC',
