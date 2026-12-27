@@ -227,8 +227,15 @@ ItemEvents.rightClicked('kubejs:ancient_scroll', event => {
     let chosenIndex = Math.floor(Math.random() * unlearned.length);
     let chosen = unlearned[chosenIndex];
 
-    // 4. Mở khóa Stage cho người chơi (Bắn packet đồng bộ GameStages về Client & JEI)
-    player.runCommandSilent(`gamestage add @s ${chosen.id}`);
+    // 4. Mở khóa Stage trực tiếp qua GameStageHelper (không phụ thuộc quyền OP, bắn packet sync thẳng về Client & JEI)
+    if (event.level.isClientSide()) return;
+    try {
+        const GameStageHelper = Java.loadClass('net.darkhax.gamestages.GameStageHelper');
+        GameStageHelper.addStage(player, chosen.id);
+        GameStageHelper.syncPlayer(player);
+    } catch (e) {
+        event.server.runCommandSilent(`gamestage add ${player.name.string} ${chosen.id}`);
+    }
     player.stages.add(chosen.id);
 
     // 5. Tiêu thụ 1 cổ thư & đặt hồi chiêu 1s

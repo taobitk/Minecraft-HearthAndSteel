@@ -38,8 +38,15 @@ ItemEvents.rightClicked('kubejs:common_scroll', event => {
     let chosenIndex = Math.floor(Math.random() * unlearned.length);
     let chosen = unlearned[chosenIndex];
 
-    // 4. Mở khóa Stage cho người chơi (Dùng runCommandSilent gọi thẳng GameStages để bắn packet đồng bộ về Client & JEI)
-    player.runCommandSilent(`gamestage add @s ${chosen.id}`);
+    // 4. Mở khóa Stage trực tiếp qua GameStageHelper (không phụ thuộc quyền OP, bắn packet sync thẳng về Client & JEI)
+    if (event.level.isClientSide()) return;
+    try {
+        const GameStageHelper = Java.loadClass('net.darkhax.gamestages.GameStageHelper');
+        GameStageHelper.addStage(player, chosen.id);
+        GameStageHelper.syncPlayer(player);
+    } catch (e) {
+        event.server.runCommandSilent(`gamestage add ${player.name.string} ${chosen.id}`);
+    }
     player.stages.add(chosen.id);
 
     // 5. Tiêu thụ 1 cuộn giấy & đặt hồi chiêu 1s (tránh spam / click nhầm)
@@ -55,4 +62,11 @@ ItemEvents.rightClicked('kubejs:common_scroll', event => {
     player.tell(Text.of(`   §f» §b§l${chosen.name} §7[${chosen.desc}]`));
     player.tell(Text.of(`§7Tiến độ Sơ Cấp: §f${learnedCount}§7/§e${COMMON_RECIPE_STAGES.length} Dòng Vũ Khí §a(${Math.round((learnedCount / COMMON_RECIPE_STAGES.length) * 100)}%)`));
     player.tell(Text.of('§6══════════════════════════════════════════════'));
+});
+
+PlayerEvents.loggedIn(event => {
+    try {
+        const GameStageHelper = Java.loadClass('net.darkhax.gamestages.GameStageHelper');
+        GameStageHelper.syncPlayer(event.player);
+    } catch (e) { }
 });

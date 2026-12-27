@@ -34,7 +34,14 @@ ItemEvents.rightClicked('kubejs:mythic_scroll', event => {
     let chosenIndex = Math.floor(Math.random() * unlearned.length);
     let chosen = unlearned[chosenIndex];
 
-    player.runCommandSilent(`gamestage add @s ${chosen.id}`);
+    if (event.level.isClientSide()) return;
+    try {
+        const GameStageHelper = Java.loadClass('net.darkhax.gamestages.GameStageHelper');
+        GameStageHelper.addStage(player, chosen.id);
+        GameStageHelper.syncPlayer(player);
+    } catch (e) {
+        event.server.runCommandSilent(`gamestage add ${player.name.string} ${chosen.id}`);
+    }
     player.stages.add(chosen.id);
 
     event.item.count--;
