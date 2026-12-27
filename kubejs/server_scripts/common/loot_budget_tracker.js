@@ -22,7 +22,7 @@
         "betterstrongholds:ALL": 110,
         "betterwitchhuts:ALL": 5,
         "ctov:pillager_outpost": 44,
-        "ctov:village": 1238,
+        "ctov:village": 10,
         "dungeons_arise:abandoned_temple": 8,
         "dungeons_arise:aviary": 37,
         "dungeons_arise:bandit_towers": 93,
@@ -118,11 +118,11 @@
 
     // Per-structure budgets (hard min & hard max) for progression items
     const BUDGETS = {
-        1: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 0, scrollMax: 1, scrollLucky: 0.05, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
-        2: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 1, scrollMax: 1, scrollLucky: 0.00, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
-        3: { skillMin: 1, skillMax: 2, coreMin: 2, coreMax: 3, scrollId: 'kubejs:ancient_scroll', scrollMin: 1, scrollMax: 1, scrollLucky: 0.00, locMin: 1, locMax: 1, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
-        4: { skillMin: 1, skillMax: 1, coreMin: 4, coreMax: 5, scrollId: 'kubejs:ancient_scroll', scrollMin: 1, scrollMax: 2, scrollLucky: 0.12, locMin: 0, locMax: 0, bossLocId: 'kubejs:epic_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 1, wepMax: 1, mythicMin: 0, mythicMax: 1, mythicLucky: 0.15 },
-        5: { skillMin: 1, skillMax: 1, coreMin: 6, coreMax: 7, scrollId: 'kubejs:ancient_scroll', scrollMin: 2, scrollMax: 2, scrollLucky: 0.00, locMin: 0, locMax: 0, bossLocId: 'kubejs:legend_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 1, mythicMax: 1, mythicLucky: 0.00 }
+        1: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
+        2: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
+        3: { skillMin: 1, skillMax: 2, coreMin: 2, coreMax: 3, scrollId: 'kubejs:ancient_scroll', scrollMin: 2, scrollMax: 4, scrollLucky: 0.50, locMin: 1, locMax: 1, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
+        4: { skillMin: 1, skillMax: 1, coreMin: 4, coreMax: 5, scrollId: 'kubejs:ancient_scroll', scrollMin: 3, scrollMax: 5, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: 'kubejs:epic_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 1, wepMax: 1, mythicMin: 0, mythicMax: 1, mythicLucky: 0.35 },
+        5: { skillMin: 1, skillMax: 1, coreMin: 6, coreMax: 7, scrollId: 'kubejs:ancient_scroll', scrollMin: 4, scrollMax: 6, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: 'kubejs:legend_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 1, mythicMax: 2, mythicLucky: 0.40 }
     };
 
     // Per-structure diminishing-returns resource budgets: [base, refChests, minMult, maxMult]

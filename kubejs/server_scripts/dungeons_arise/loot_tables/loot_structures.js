@@ -158,11 +158,11 @@
 
     LootJS.modifiers(event => {
         if (DUNGEONS_ARISE_TIER_2_SIDE_TABLES.length > 0) event.addLootTableModifier(DUNGEONS_ARISE_TIER_2_SIDE_TABLES).apply(ctx => {
-            global.applyStructureBudgetLoot(ctx, 2, false);
+            global.applyStructureBudgetLoot(ctx, 3, false);
         });
 
         if (DUNGEONS_ARISE_TIER_2_TREASURE_TABLES.length > 0) event.addLootTableModifier(DUNGEONS_ARISE_TIER_2_TREASURE_TABLES).apply(ctx => {
-            global.applyStructureBudgetLoot(ctx, 2, true);
+            global.applyStructureBudgetLoot(ctx, 3, true);
         });
 
         if (DUNGEONS_ARISE_TIER_3_SIDE_TABLES.length > 0) event.addLootTableModifier(DUNGEONS_ARISE_TIER_3_SIDE_TABLES).apply(ctx => {

@@ -1,1 +1,45 @@
-[]
+[
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:spider",
+      "minecraft:enderman",
+      "tkvm_undead:brigandine_zombie",
+      "tkvm_undead:horde_zombie",
+      "tkvm_undead:horde_skeleton",
+      "tkvm_undead:ironclad_zombie",
+      "tkvm_undead:brute_skeleton",
+      "tkvm_undead:landsknecht_skeleton",
+      "tkvm_undead:mercenary_zombie",
+      "tkvm_undead:mercenary_skeleton",
+      "tkvm_undead:reaper",
+      "wom:lycanth",
+      "wom:hollow",
+      "wom:saulomonk",
+      "wom:evil_skeleton",
+      "unique_mobs:armored_zombie",
+      "unique_mobs:venomous_zombie",
+      "unique_mobs:lightning_creeper",
+      "unique_mobs:ender_skeleton"
+    ],
+    "persecond": 1.0,
+    "attempts": 20,
+    "amount": {
+      "minimum": 2,
+      "maximum": 4
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 64,
+      "minheight": 50,
+      "maxheight": 180,
+      "maxhostile": 140,
+      "maxthis": 35,
+      "inwater": false,
+      "norestrict": false
+    }
+  }
+]

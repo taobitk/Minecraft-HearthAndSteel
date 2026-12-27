@@ -53,7 +53,7 @@
       "epic_mobs:mutant"
     ],
     "mincount": {
-      "amount": 1,
+      "amount": 3,
       "perplayer": true
     },
     "result": "deny"
@@ -64,7 +64,7 @@
       "efnbossesvjakr:thevanguardblackhand",
       "epic_mobs:mutant"
     ],
-    "random": 0.95,
+    "random": 0.7,
     "result": "deny"
   },
   {
@@ -76,35 +76,9 @@
       "wom:evil_skeleton"
     ],
     "mincount": {
-      "amount": 2,
+      "amount": 30,
       "perplayer": true
     },
-    "result": "deny"
-  },
-  {
-    "when": "position",
-    "mob": [
-      "tkvm_undead:ironclad_zombie",
-      "tkvm_undead:reaper",
-      "wom:saulomonk",
-      "wom:evil_skeleton"
-    ],
-    "random": 0.4,
-    "result": "deny"
-  },
-  {
-    "when": "position",
-    "mob": [
-      "wom:lycanth",
-      "wom:hollow",
-      "tkvm_undead:brigandine_zombie",
-      "unique_mobs:armored_zombie",
-      "unique_mobs:enraged_enderman",
-      "unique_mobs:assassin_enderman",
-      "unique_mobs:ender_skeleton",
-      "unique_mobs:wither_zombie"
-    ],
-    "random": 0.4,
     "result": "deny"
   }
 ]
