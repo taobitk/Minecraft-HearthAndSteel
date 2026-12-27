@@ -2,8 +2,8 @@
   "type": "wom:moonless",
   "attributes": {
     "common": {
-      "armor_negation": 15.0,
-      "impact": 1.2,
+      "armor_negation": 35.0,
+      "impact": 1.8,
       "max_strikes": 3
     }
   }

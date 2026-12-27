@@ -5,16 +5,27 @@
 // -----------------------------------------------------------------
 
 (function () {
+    const PathfinderMob = Java.loadClass('net.minecraft.world.entity.PathfinderMob');
     let tickCounter = 0;
 
-    function isFullDuskFire(player) {
+    function isFullDuskFire(entity) {
+        if (!entity) return false;
         return (
-            String(player.headArmorItem.id) === 'efn:duskfire_helmet' &&
-            String(player.chestArmorItem.id) === 'efn:duskfire_chestplate' &&
-            String(player.legsArmorItem.id) === 'efn:duskfire_leggings' &&
-            String(player.feetArmorItem.id) === 'efn:duskfire_boots'
+            String(entity.headArmorItem.id) === 'efn:duskfire_helmet' &&
+            String(entity.chestArmorItem.id) === 'efn:duskfire_chestplate' &&
+            String(entity.legsArmorItem.id) === 'efn:duskfire_leggings' &&
+            String(entity.feetArmorItem.id) === 'efn:duskfire_boots'
         );
     }
+
+    function applyDuskfireSetBonus(entity) {
+        if (!entity || !entity.isAlive() || !isFullDuskFire(entity)) return false;
+        entity.potionEffects.add('minecraft:fire_resistance', 60, 0, true, false);
+        entity.potionEffects.add('minecraft:regeneration', 60, 1, true, false);
+        return true;
+    }
+
+    global.applyDuskfireSetBonus = applyDuskfireSetBonus;
 
     ServerEvents.tick(event => {
         tickCounter++;
@@ -23,9 +34,11 @@
         for (let i = 0; i < players.size(); i++) {
             let p = players.get(i);
             if (!p || !p.isAlive()) continue;
-            if (isFullDuskFire(p)) {
-                p.potionEffects.add('minecraft:fire_resistance', 60, 0, true, false);
-                p.potionEffects.add('minecraft:regeneration', 60, 1, true, false);
+            applyDuskfireSetBonus(p);
+            let allies = p.level.getEntitiesOfClass(PathfinderMob, p.boundingBox.inflate(48.0),
+                e => e.isAlive() && e.tags.contains('squad_ally'));
+            for (let j = 0; j < allies.size(); j++) {
+                applyDuskfireSetBonus(allies.get(j));
             }
         }
     });

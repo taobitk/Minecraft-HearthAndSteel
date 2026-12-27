@@ -194,7 +194,7 @@ const ANCIENT_RECIPE_STAGES = [
     {
         "id": "stage_craft_wom_t4_blades",
         "name": "WoM T4 Blades",
-        "desc": "Agony, Herrscher & Moonless (T4)"
+        "desc": "Agony & Herrscher (T4)"
     },
     {
         "id": "stage_craft_wom_t4_heavy",

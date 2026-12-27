@@ -1,9 +1,9 @@
 // server_scripts/epicfight/recipes/recycle_skillbooks.js
 // -----------------------------------------------------------------
-// Cơ chế Tái Chế Sách Kỹ Năng (Re-roll):
-// 2 Cuốn Sách Kỹ Năng bất kỳ trên bàn chế tạo -> 1 Cuốn Sách Kỹ Năng Mới Ngẫu Nhiên
-// CHỈ random tối đa đến Bậc 3 (48 kỹ năng: T1=12, T2=9, T3=27).
-// KHÔNG cho phép ra sách Bậc 4 và Bậc 5 (độc quyền rơi từ công trình T4-T5).
+// Cơ chế Tái Chế Sách Kỹ Năng (Re-roll) qua vật phẩm trung gian:
+//   2 Cuốn Sách Kỹ Năng bất kỳ -> 1 Sách Kỹ Năng Niêm Phong (kubejs:sealed_skill_book)
+//   Chuột phải mở niêm phong -> nhận 1 Sách Kỹ Năng Ngẫu Nhiên (T1-T3, 48 kỹ năng)
+// Không còn hiện xem trước kết quả trong ô output bàn chế tạo!
 // -----------------------------------------------------------------
 
 const RECYCLE_VALID_SKILLS = [
@@ -31,27 +31,56 @@ const RECYCLE_VALID_SKILLS = [
 ServerEvents.recipes(event => {
     if (!Platform.isLoaded('epicfight')) return;
 
-    // Công thức ghép 2 sách kỹ năng bất kỳ -> Tạo ra 1 sách kỹ năng ngẫu nhiên (T1-T3)
-    event.shapeless('epicfight:skillbook', [
+    // Ghép 2 sách kỹ năng bất kỳ -> Sách Kỹ Năng Niêm Phong (ẩn kết quả random)
+    event.shapeless('kubejs:sealed_skill_book', [
         'epicfight:skillbook',
         'epicfight:skillbook'
     ]).modifyResult((grid, result) => {
-        // Đọc kỹ năng của 2 cuốn sách đầu vào trong bàn chế tạo
         let inputSkills = [];
         try {
             for (let i = 0; i < grid.width * grid.height; i++) {
                 let item = grid.get(i);
                 if (item && item.id === 'epicfight:skillbook' && item.nbt && item.nbt.skill) {
-                    inputSkills.push(String(item.nbt.skill));
+                    let s = String(item.nbt.skill);
+                    if (!inputSkills.includes(s)) inputSkills.push(s);
                 }
             }
         } catch (e) { }
 
-        // Ưu tiên chọn kỹ năng MỚI khác với 2 cuốn đưa vào
-        let pool = RECYCLE_VALID_SKILLS.filter(s => !inputSkills.includes(s));
-        if (pool.length === 0) pool = RECYCLE_VALID_SKILLS;
+        if (inputSkills.length > 0) {
+            return Item.of('kubejs:sealed_skill_book', { exclude: inputSkills });
+        }
+        return Item.of('kubejs:sealed_skill_book');
+    }).id('kubejs:recycle_skillbooks_to_sealed');
+});
 
-        let chosen = pool[Math.floor(Math.random() * pool.length)];
-        return Item.of('epicfight:skillbook', `{skill:"${chosen}"}`);
-    });
+ItemEvents.rightClicked('kubejs:sealed_skill_book', event => {
+    let player = event.player;
+    let stack = event.item;
+    if (!player || event.level.isClientSide()) return;
+
+    let excluded = [];
+    try {
+        if (stack.nbt && stack.nbt.exclude) {
+            let list = stack.nbt.exclude;
+            for (let i = 0; i < list.length; i++) {
+                excluded.push(String(list[i]));
+            }
+        }
+    } catch (e) { }
+
+    let pool = RECYCLE_VALID_SKILLS.filter(s => !excluded.includes(s));
+    if (pool.length === 0) pool = RECYCLE_VALID_SKILLS;
+
+    let chosen = pool[Math.floor(Math.random() * pool.length)];
+    if (!player.isCreative()) {
+        stack.shrink(1);
+    }
+
+    let book = Item.of('epicfight:skillbook', `{skill:"${chosen}"}`);
+    player.give(book);
+    player.playSound('minecraft:item.book.page_turn', 1.0, 1.0);
+    player.playSound('minecraft:entity.experience_orb.pickup', 0.6, 1.2);
+    player.displayClientMessage(Text.of('§b✦ Mở niêm phong nhận được: §f' + chosen), true);
+    event.cancel();
 });

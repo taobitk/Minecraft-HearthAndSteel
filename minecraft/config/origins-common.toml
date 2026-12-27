@@ -91,3 +91,23 @@
 		"origins:like_air" = true
 		enabled = false
 
+	[origins."hearth_steel:tinh_nhue"]
+		enabled = true
+		"hearth_steel:tinh_nhue_tag" = true
+
+	[origins."hearth_steel:quan_doan"]
+		enabled = true
+		"hearth_steel:quan_doan_tag" = true
+
+	[origins."hearth_steel:doc_co"]
+		enabled = true
+		"hearth_steel:doc_co_tag" = true
+
+	[origins."hearth_steel:khien_anh"]
+		enabled = true
+		"hearth_steel:khien_anh_tag" = true
+
+	[origins."hearth_steel:tho_san"]
+		enabled = true
+		"hearth_steel:tho_san_tag" = true
+

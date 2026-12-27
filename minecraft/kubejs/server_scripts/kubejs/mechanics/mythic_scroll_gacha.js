@@ -14,7 +14,8 @@ const MYTHIC_RECIPE_STAGES = [
     { id: 'stage_craft_t5_refm_upgrades', name: 'Refm Endgame Rapiers', desc: 'Enderite / Oceanite / Witherite Rapier (T5)' },
     { id: 'stage_craft_t5_epic_mobs_endgame', name: 'Epic Mobs T5', desc: 'Pendragon Sword (T5)' },
     { id: 'stage_craft_t5_wom_cursed', name: 'WoM Cursed Blades', desc: 'Ruine & Evil Tachi (T5)' },
-    { id: 'stage_craft_t5_wom_abyss', name: 'WoM Abyss Greatswords', desc: 'Blackstar & Tormented Mind (T5)' }
+    { id: 'stage_craft_t5_wom_abyss', name: 'WoM Abyss Greatswords', desc: 'Blackstar & Tormented Mind (T5)' },
+    { id: 'stage_craft_t5_moonless', name: 'Moonless', desc: 'WoM - Nguyệt Ảnh Kiếm (T5)' }
 ];
 
 ItemEvents.rightClicked('kubejs:mythic_scroll', event => {

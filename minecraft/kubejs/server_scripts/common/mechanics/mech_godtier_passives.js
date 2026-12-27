@@ -84,6 +84,16 @@
             flag: 'unlocked_invincible_dmc_skills',
             skills: ['invincible_dmc:yamato_step', 'invincible_dmc:instant_judgement_cut_end'],
             label: 'DevilMineCraft Exclusive Skills'
+        },
+        'wom:satsujin': {
+            flag: 'unlocked_wom_ender_step',
+            skills: ['wom:ender_step'],
+            label: 'Satsujin (Ender Step - 0 Stamina)'
+        },
+        'wom:moonless': {
+            flag: 'unlocked_wom_ender_step',
+            skills: ['wom:ender_step'],
+            label: 'Moonless (Ender Step)'
         }
     };
 
@@ -115,6 +125,13 @@
         }
         pd.putBoolean(flagKey, true);
         if (added.length > 0) {
+            try {
+                let EpicFightNetworkManager = Java.loadClass('yesman.epicfight.network.EpicFightNetworkManager');
+                let SPAddLearnedSkill = Java.loadClass('yesman.epicfight.network.server.SPAddLearnedSkill');
+                EpicFightNetworkManager.sendToPlayer(new SPAddLearnedSkill(added), player);
+            } catch (syncErr) {
+                console.warn('[GodTierPassives] Packet sync failed: ' + syncErr);
+            }
             player.tell(Text.of('§6✦ [' + label + '] §aĐã mở khoá skill: §e' + added.join(', ')));
         }
         console.info('[GodTierPassives] Unlocked ' + JSON.stringify(added) + ' for ' + player.name.string);
@@ -183,7 +200,8 @@
         let source = event.source;
         if (!source) return;
         let attacker = source.getActual ? source.getActual() : source.actual;
-        if (!attacker || !attacker.isPlayer()) return;
+        let isSquadAlly = attacker && attacker.tags && attacker.tags.contains('squad_ally');
+        if (!attacker || (!attacker.isPlayer() && !isSquadAlly)) return;
 
         let target = event.entity;
         if (!target || target.level.isClientSide()) return;

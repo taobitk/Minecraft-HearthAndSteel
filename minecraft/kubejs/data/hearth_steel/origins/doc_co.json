@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "hearth_steel:doc_co_tag"
+  ],
+  "icon": {
+    "item": "minecraft:netherite_sword"
+  },
+  "order": 3,
+  "impact": 3,
+  "name": "Độc Cô (S3)",
+  "description": "Cố định 1 đồng đội tinh anh. Tốc 1.35×, Ender Step (né TNT tại chỗ 0 dame/0 hất tung), tự do lắp 5 ô trang bị. Chỉ nâng Max HP; hồi sinh 90s."
+}

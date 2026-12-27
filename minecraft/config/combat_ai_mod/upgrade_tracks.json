@@ -4,6 +4,7 @@
       "tier": 0,
       "name": "Giáp Da",
       "bonusMaxHp": 0.0,
+      "armorPoints": 7.0,
       "costXpLevels": 0,
       "costItems": {},
       "helmet": "minecraft:leather_helmet",
@@ -13,11 +14,26 @@
     },
     {
       "tier": 1,
-      "name": "Giáp Sắt",
-      "bonusMaxHp": 6.0,
-      "costXpLevels": 3,
+      "name": "Giáp Xích",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 12.0,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:iron_ingot": 8
+        "minecraft:copper_ingot": 12
+      },
+      "helmet": "minecraft:chainmail_helmet",
+      "chestplate": "minecraft:chainmail_chestplate",
+      "leggings": "minecraft:chainmail_leggings",
+      "boots": "minecraft:chainmail_boots"
+    },
+    {
+      "tier": 2,
+      "name": "Giáp Sắt",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 15.0,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:iron_ingot": 6
       },
       "helmet": "minecraft:iron_helmet",
       "chestplate": "minecraft:iron_chestplate",
@@ -25,10 +41,40 @@
       "boots": "minecraft:iron_boots"
     },
     {
-      "tier": 2,
+      "tier": 3,
+      "name": "Giáp Vàng",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 16.0,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:gold_ingot": 12
+      },
+      "helmet": "minecraft:golden_helmet",
+      "chestplate": "minecraft:golden_chestplate",
+      "leggings": "minecraft:golden_leggings",
+      "boots": "minecraft:golden_boots"
+    },
+    {
+      "tier": 4,
+      "name": "Giáp Lục Bảo",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 17.0,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:emerald": 8,
+        "minecraft:gold_ingot": 6
+      },
+      "helmet": "kubejs:emerald_helmet",
+      "chestplate": "kubejs:emerald_chestplate",
+      "leggings": "kubejs:emerald_leggings",
+      "boots": "kubejs:emerald_boots"
+    },
+    {
+      "tier": 5,
       "name": "Giáp Kim Cương",
-      "bonusMaxHp": 14.0,
-      "costXpLevels": 6,
+      "bonusMaxHp": 0.0,
+      "armorPoints": 18.0,
+      "costXpLevels": 0,
       "costItems": {
         "minecraft:diamond": 8
       },
@@ -38,17 +84,34 @@
       "boots": "minecraft:diamond_boots"
     },
     {
-      "tier": 3,
-      "name": "Giáp Netherite",
-      "bonusMaxHp": 24.0,
-      "costXpLevels": 10,
+      "tier": 6,
+      "name": "Giáp Kim Cương +1",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 19.0,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:netherite_ingot": 2
+        "minecraft:diamond": 6,
+        "minecraft:netherite_ingot": 1
       },
-      "helmet": "minecraft:netherite_helmet",
-      "chestplate": "minecraft:netherite_chestplate",
-      "leggings": "minecraft:netherite_leggings",
-      "boots": "minecraft:netherite_boots"
+      "helmet": "minecraft:diamond_helmet",
+      "chestplate": "minecraft:diamond_chestplate",
+      "leggings": "minecraft:diamond_leggings",
+      "boots": "minecraft:diamond_boots"
+    },
+    {
+      "tier": 7,
+      "name": "Giáp Kim Cương +2",
+      "bonusMaxHp": 0.0,
+      "armorPoints": 20.0,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:diamond": 6,
+        "minecraft:netherite_ingot": 1
+      },
+      "helmet": "minecraft:diamond_helmet",
+      "chestplate": "minecraft:diamond_chestplate",
+      "leggings": "minecraft:diamond_leggings",
+      "boots": "minecraft:diamond_boots"
     }
   ],
   "weaponTiers": [
@@ -64,31 +127,33 @@
       "tier": 1,
       "name": "Kiếm Sắt",
       "bonusDamage": 2.0,
-      "costXpLevels": 2,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:iron_ingot": 4
+        "minecraft:copper_ingot": 8,
+        "minecraft:iron_ingot": 2
       },
       "item": "minecraft:iron_sword"
     },
     {
       "tier": 2,
-      "name": "Kiếm Kim Cương",
-      "bonusDamage": 4.5,
-      "costXpLevels": 5,
+      "name": "Kiếm Vàng",
+      "bonusDamage": 3.0,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:diamond": 4
+        "minecraft:gold_ingot": 6
       },
-      "item": "minecraft:diamond_sword"
+      "item": "minecraft:golden_sword"
     },
     {
       "tier": 3,
-      "name": "Kiếm Netherite",
-      "bonusDamage": 7.0,
-      "costXpLevels": 9,
+      "name": "Kiếm Kim Cương",
+      "bonusDamage": 4.5,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:netherite_ingot": 1
+        "minecraft:diamond": 4
       },
-      "item": "minecraft:netherite_sword"
+      "item": "minecraft:diamond_sword",
+      "itemStyle02": "epicfight:uchigatana"
     }
   ],
   "protectionLevels": [
@@ -99,30 +164,33 @@
     },
     {
       "level": 1,
-      "costXpLevels": 3,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:lapis_lazuli": 6
+        "minecraft:iron_ingot": 6
       }
     },
     {
       "level": 2,
-      "costXpLevels": 5,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:gold_ingot": 4
+        "minecraft:gold_ingot": 14,
+        "minecraft:emerald": 4
       }
     },
     {
       "level": 3,
-      "costXpLevels": 8,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:diamond": 3
+        "minecraft:diamond": 10,
+        "minecraft:netherite_ingot": 1
       }
     },
     {
       "level": 4,
-      "costXpLevels": 12,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:diamond": 6
+        "minecraft:diamond": 16,
+        "minecraft:netherite_ingot": 2
       }
     }
   ],
@@ -134,30 +202,63 @@
     },
     {
       "level": 1,
-      "costXpLevels": 3,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:quartz": 6
+        "minecraft:iron_ingot": 3
       }
     },
     {
       "level": 2,
-      "costXpLevels": 5,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:iron_ingot": 6
+        "minecraft:gold_ingot": 8
       }
     },
     {
       "level": 3,
-      "costXpLevels": 8,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:diamond": 3
+        "minecraft:diamond": 4
       }
     },
     {
       "level": 4,
-      "costXpLevels": 12,
+      "costXpLevels": 0,
       "costItems": {
-        "minecraft:diamond": 6
+        "minecraft:diamond": 8,
+        "minecraft:netherite_ingot": 1
+      }
+    },
+    {
+      "level": 5,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:diamond": 12,
+        "minecraft:netherite_ingot": 2
+      }
+    },
+    {
+      "level": 6,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:diamond": 16,
+        "minecraft:netherite_ingot": 3
+      }
+    },
+    {
+      "level": 7,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:diamond": 20,
+        "minecraft:netherite_ingot": 4
+      }
+    },
+    {
+      "level": 8,
+      "costXpLevels": 0,
+      "costItems": {
+        "minecraft:diamond": 24,
+        "minecraft:netherite_ingot": 5
       }
     }
   ]

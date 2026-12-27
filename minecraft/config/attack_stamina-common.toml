@@ -35,4 +35,6 @@
 	#Stamina immediately restored on any successful guard or parry. Also clears exhaustion.
 	#Range: 0.0 ~ 50.0
 	parryStaminaReward = 1.25
+	#Item IDs that cost 0 stamina on basic/dash/air attacks (e.g. ["efn:yamato_dmc_in_sheath"]).
+	zeroStaminaWeapons = ["epic_mobs:pendragon_sword", "wom:ruine", "wom:evil_tachi", "wom:blackstar", "wom:tormented_mind", "wom:moonless", "efn:crescent_moon", "efn:meen_spear", "efn:broadblade", "wom:solar", "wom:napoleon", "refm:enderite_rapier", "refm:oceanite_rapier", "refm:witherite_rapier", "epicfight_awaken:darknight_pursuiters", "epicfight_dd:athena", "efn:hf_murasama", "efn:crimson_moon", "efn:yamato_dmc_in_sheath", "efn:yamato_dmc", "efn:yamato_dmc4_in_sheath", "efn:yamato_dmc4", "wom:satsujin", "wom:antitheus", "cdmoveset:yamato", "invincible_dmc:devil_sword_vergil", "invincible_dmc:yamato_dmc4", "invincible_dmc:yamato_dmc5", "invincible_dmc:yamato_dmc5_bd", "invincible_dmc:yamato_dmc5_mini", "epicfight_awaken:rage_of_flame", "epicfight_awaken:will_of_king", "epicfight_awaken:blood_blade"]
 

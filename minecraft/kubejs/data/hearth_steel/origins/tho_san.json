@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "hearth_steel:tho_san_tag"
+  ],
+  "icon": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "order": 5,
+  "impact": 2,
+  "name": "Thợ Săn",
+  "description": "Quy đổi mọi quái/boss hạ gục thành điểm (quái nhỏ 1, trung 5, tinh anh 15, mini-boss 40, boss nhẹ 80, boss trung 100, boss đỉnh 150). Mỗi 10 điểm tăng ngẫu nhiên 1 chỉ số (máu, hồi thể lực, tốc đánh, dame, giáp, stamina) tới khi đạt trần. Gõ /thosan để xem."
+}

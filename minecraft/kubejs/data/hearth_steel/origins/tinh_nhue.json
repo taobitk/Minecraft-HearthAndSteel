@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "hearth_steel:tinh_nhue_tag"
+  ],
+  "icon": {
+    "item": "epicfight:uchigatana"
+  },
+  "order": 2,
+  "impact": 2,
+  "name": "Tinh Nhuệ (S2)",
+  "description": "Khởi đầu 1 lính, tối đa 3 (mở slot #2, #3 với 30 Sắt/slot). Gốc 30 HP +5 Giáp, tốc 1.25×, parry +20% hồi 2 HP, vũ khí cuối Uchigatana. Regen 1/3 trong trận; hồi sinh 120s."
+}

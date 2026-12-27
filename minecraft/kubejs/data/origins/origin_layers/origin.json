@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "origins": [
+    "hearth_steel:quan_doan",
+    "hearth_steel:tinh_nhue",
+    "hearth_steel:doc_co",
+    "hearth_steel:khien_anh",
+    "hearth_steel:tho_san"
+  ]
+}

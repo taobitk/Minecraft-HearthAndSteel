@@ -1,0 +1,269 @@
+{
+  "model": "epicfight:entity/biped",
+  "armature": "epicfight:entity/biped",
+  "renderer": "zombie",
+  "isHumanoid": true,
+  "faction": "undead",
+  "attributes": {
+    "impact": 0.5,
+    "armor_negation": 0.0,
+    "max_strikes": 1,
+    "chasing_speed": 1.0,
+    "scale": 1.0,
+    "max_stamina": 15,
+    "stamina_regan_multiply": 1.0,
+    "stamina_regan_delay": 60,
+    "has_stun_reduction": false,
+    "max_stun_shield": 0,
+    "stun_shield_regan_multiply": 0,
+    "stun_shield_regan_delay": 30,
+    "stamina_lose_multiply": 0.5
+  },
+  "default_livingmotions": {
+    "idle": "epicfight:zombie/idle",
+    "walk": "epicfight:zombie/walk",
+    "chase": "epicfight:zombie/chase",
+    "death": "epicfight:biped/living/death"
+  },
+  "humanoid_weapon_motions": [
+    {
+      "weapon_categories": [
+        "fist",
+        "not_weapon"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "idle": "epicfight:zombie/idle",
+        "walk": "epicfight:zombie/walk",
+        "chase": "epicfight:zombie/chase"
+      }
+    },
+    {
+      "weapon_categories": [
+        "sword",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "longsword",
+        "greatsword",
+        "tachi",
+        "uchigatana",
+        "spear",
+        "trident",
+        "dagger"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "idle": "tkvm_undead:zombie/sword_idle",
+        "walk": "tkvm_undead:zombie/sword_walk",
+        "chase": "tkvm_undead:zombie/sword_run"
+      }
+    }
+  ],
+  "custom_guard_motion": [
+    {
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword"
+      ],
+      "style": "common",
+      "guard": "indestructible:guard/guard_sword",
+      "stamina_cost_multiply": 1,
+      "can_block_projectile": true
+    }
+  ],
+  "stun_animations": {
+    "short": "epicfight:biped/combat/hit_short",
+    "long": "epicfight:biped/combat/hit_long",
+    "knockdown": "epicfight:biped/combat/knockdown",
+    "fall": "epicfight:biped/living/landing",
+    "neutralize": "epicfight:biped/skill/guard_break1"
+  },
+  "combat_behavior": [
+    {
+      "weapon_categories": [
+        "fist",
+        "not_weapon"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 1.8
+                }
+              ],
+              "animation": "epicfight:zombie/attack1",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 1.8
+                }
+              ],
+              "animation": "epicfight:zombie/attack2",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 3.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 18,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 2.2
+                }
+              ],
+              "animation": "epicfight:zombie/attack3",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.2,
+                "impact": 1.5,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon_categories": [
+        "sword",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "longsword",
+        "greatsword",
+        "tachi",
+        "uchigatana",
+        "spear",
+        "trident",
+        "dagger"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 25,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.2
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/zombie_slash",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1.2,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 4.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 25,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.7
+                }
+              ],
+              "animation": "tkvm_undead:biped/combat/zombie_overhead",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1.2,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

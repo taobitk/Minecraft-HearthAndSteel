@@ -1,0 +1,21 @@
+filename = 'Clear-Water-2.1.jar'
+name = 'Clear Water'
+side = ''
+x-prismlauncher-loaders = [ 'forge' ]
+x-prismlauncher-mc-versions = [ '1.20.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'Clear-Water-2.1.jar'
+
+[download]
+hash = '52398c73662b66dae4d47d960236e37e0e980281'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 4744630
+project-id = 286098
+
+[[x-prismlauncher-dependencies]]
+addonId = '714059'
+type = 'REQUIRED'

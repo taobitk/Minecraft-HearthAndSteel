@@ -1,0 +1,109 @@
+{
+  "model": "epicfight:entity/biped",
+  "armature": "epicfight:entity/biped",
+  "renderer": "zombie",
+  "isHumanoid": true,
+  "faction": "undead",
+  "attributes": {
+    "impact": 1.0,
+    "armor_negation": 0.0,
+    "max_strikes": 2,
+    "chasing_speed": 1.0,
+    "scale": 1.0,
+    "max_stamina": 15,
+    "stamina_regan_multiply": 1.0,
+    "stamina_regan_delay": 60,
+    "has_stun_reduction": false,
+    "max_stun_shield": 0,
+    "stun_shield_regan_multiply": 0,
+    "stun_shield_regan_delay": 30,
+    "stamina_lose_multiply": 0.5
+  },
+  "default_livingmotions": {
+    "idle": "tkvm_undead:crawler/idle",
+    "walk": "tkvm_undead:crawler/crawl",
+    "chase": "tkvm_undead:crawler/crawl",
+    "death": "tkvm_undead:crawler/death"
+  },
+  "humanoid_weapon_motions": [
+    {
+      "weapon_categories": [
+        "fist",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "idle": "tkvm_undead:crawler/idle",
+        "walk": "tkvm_undead:crawler/crawl",
+        "chase": "tkvm_undead:crawler/crawl"
+      }
+    }
+  ],
+  "custom_guard_motion": [
+    {
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword"
+      ],
+      "style": "common",
+      "guard": "indestructible:guard/guard_sword",
+      "stamina_cost_multiply": 1,
+      "can_block_projectile": true
+    }
+  ],
+  "stun_animations": {
+    "short": "tkvm_undead:crawler/hit_short",
+    "long": "tkvm_undead:crawler/hit_long",
+    "knockdown": "tkvm_undead:crawler/knockdown",
+    "fall": "tkvm_undead:crawler/hit_long",
+    "neutralize": "tkvm_undead:crawler/hit_long"
+  },
+  "combat_behavior": [
+    {
+      "weapon_categories": [
+        "fist",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 18,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 1.7
+                }
+              ],
+              "animation": "tkvm_undead:crawler/slam",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1.2,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

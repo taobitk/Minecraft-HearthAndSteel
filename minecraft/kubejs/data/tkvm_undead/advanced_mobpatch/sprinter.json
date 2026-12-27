@@ -1,0 +1,219 @@
+{
+  "model": "epicfight:entity/biped",
+  "armature": "epicfight:entity/biped",
+  "renderer": "zombie",
+  "isHumanoid": true,
+  "faction": "undead",
+  "attributes": {
+    "impact": 0.5,
+    "armor_negation": 0.0,
+    "max_strikes": 1,
+    "chasing_speed": 1.0,
+    "scale": 1.0,
+    "max_stamina": 15,
+    "stamina_regan_multiply": 1.0,
+    "stamina_regan_delay": 60,
+    "has_stun_reduction": false,
+    "max_stun_shield": 0,
+    "stun_shield_regan_multiply": 0,
+    "stun_shield_regan_delay": 30,
+    "stamina_lose_multiply": 0.5
+  },
+  "default_livingmotions": {
+    "idle": "epicfight:zombie/idle",
+    "walk": "epicfight:zombie/walk",
+    "chase": "epicfight:piglin/zombified_chase",
+    "death": "epicfight:biped/living/death"
+  },
+  "humanoid_weapon_motions": [
+    {
+      "weapon_categories": [
+        "fist",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "chase": "epicfight:piglin/zombified_chase",
+        "walk": "epicfight:zombie/walk",
+        "idle": "epicfight:zombie/idle"
+      }
+    }
+  ],
+  "custom_guard_motion": [
+    {
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword"
+      ],
+      "style": "common",
+      "guard": "indestructible:guard/guard_sword",
+      "stamina_cost_multiply": 1,
+      "can_block_projectile": true
+    }
+  ],
+  "stun_animations": {
+    "short": "epicfight:biped/combat/hit_short",
+    "long": "epicfight:biped/combat/hit_long",
+    "knockdown": "epicfight:biped/combat/knockdown",
+    "fall": "epicfight:biped/living/landing",
+    "neutralize": "epicfight:biped/skill/guard_break1"
+  },
+  "combat_behavior": [
+    {
+      "weapon_categories": [
+        "fist",
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 8.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 25,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 3.0,
+                  "max": 6.5
+                }
+              ],
+              "animation": "tkvm_undead:sprinter/leap_attack",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.25,
+                "impact": 1.5,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 8.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 40,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 3.0,
+                  "max": 4.5
+                }
+              ],
+              "animation": "tkvm_undead:sprinter/dive_attack",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.0,
+                "impact": 2.0,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.0
+                }
+              ],
+              "animation": "epicfight:zombie/attack3",
+              "stamina": 2,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1.25,
+                "impact": 1.5,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.2
+            }
+          ]
+        },
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 1.8
+                }
+              ],
+              "animation": "epicfight:zombie/attack1",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.2
+            }
+          ]
+        },
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 1.8
+                }
+              ],
+              "animation": "epicfight:zombie/attack2",
+              "stamina": 1,
+              "convert_time": 0.1,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 0
+              },
+              "command_list": [],
+              "play_speed": 1.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,20 +2,24 @@
 // Grants starter Epic Fight skills ONCE per player on first login:
 //   - Equipped & learned: epicfight:guard (GUARD slot), epicfight:roll (DODGE slot)
 //   - Learned only: epicfight:step (player can swap roll <-> step freely)
-// Guarded by player.persistentData.starter_skills_granted so relogging never re-runs.
+// Sends Epic Fight SPAddLearnedSkill & SPChangeSkill packets directly so client
+// HUD & skill screen update immediately without relogging.
 
 (function () {
     const EpicFightCapabilities = Java.loadClass('yesman.epicfight.world.capabilities.EpicFightCapabilities');
     const SkillManager = Java.loadClass('yesman.epicfight.api.data.reloader.SkillManager');
     const SkillSlots = Java.loadClass('yesman.epicfight.skill.SkillSlots');
+    const EpicFightNetworkManager = Java.loadClass('yesman.epicfight.network.EpicFightNetworkManager');
+    const SPAddLearnedSkill = Java.loadClass('yesman.epicfight.network.server.SPAddLearnedSkill');
+    const SPChangeSkill = Java.loadClass('yesman.epicfight.network.server.SPChangeSkill');
 
-    const FLAG_KEY = 'starter_skills_granted';
+    const FLAG_KEY = 'starter_skills_granted_v2';
 
     function grantSkillToSlot(patch, slot, skillId) {
         let skill = SkillManager.getSkill(skillId);
         if (!skill) {
             console.warn('[StarterSkills] Missing skill: ' + skillId);
-            return false;
+            return null;
         }
         let skillCap = patch.getSkillCapability();
         if (skillCap) {
@@ -27,7 +31,7 @@
                 container.setSkill(skill);
             }
         }
-        return true;
+        return skill;
     }
 
     global.grantStarterSkillsIfFirstJoin = (player, server) => {
@@ -38,25 +42,39 @@
         let patch = player.getCapability(EpicFightCapabilities.CAPABILITY_ENTITY).orElse(null);
         if (!patch) return false;
 
-        let okGuard = grantSkillToSlot(patch, SkillSlots.GUARD, 'epicfight:guard');
-        let okRoll = grantSkillToSlot(patch, SkillSlots.DODGE, 'epicfight:roll');
-        let okStep = grantSkillToSlot(patch, null, 'epicfight:step');
+        let skGuard = grantSkillToSlot(patch, SkillSlots.GUARD, 'epicfight:guard');
+        let skRoll = grantSkillToSlot(patch, SkillSlots.DODGE, 'epicfight:roll');
+        let skStep = grantSkillToSlot(patch, null, 'epicfight:step');
+
+        let learned = [];
+        if (skGuard) learned.push('epicfight:guard');
+        if (skRoll) learned.push('epicfight:roll');
+        if (skStep) learned.push('epicfight:step');
+
+        // Send direct Epic Fight packets so client learns & equips all 3 immediately
+        let syncOk = false;
+        try {
+            if (learned.length > 0) {
+                EpicFightNetworkManager.sendToPlayer(new SPAddLearnedSkill(learned), player);
+            }
+            if (skGuard) {
+                EpicFightNetworkManager.sendToPlayer(new SPChangeSkill(SkillSlots.GUARD, player.getId(), skGuard), player);
+            }
+            if (skRoll) {
+                EpicFightNetworkManager.sendToPlayer(new SPChangeSkill(SkillSlots.DODGE, player.getId(), skRoll), player);
+            }
+            syncOk = true;
+        } catch (err) {
+            console.error('[StarterSkills] Packet sync failed: ' + err);
+        }
 
         pd.putBoolean(FLAG_KEY, true);
 
-        // Sync via Epic Fight command so client HUD updates immediately without relog
-        if (server) {
-            try {
-                let name = String(player.gameProfile.name);
-                server.runCommandSilent('epicfight skill add ' + name + ' guard epicfight:guard');
-                server.runCommandSilent('epicfight skill add ' + name + ' dodge epicfight:roll');
-            } catch (e) {
-                // Non-fatal: capability & learned skills are already saved server-side
-            }
-        }
-
         console.info('[StarterSkills] Granted to ' + player.name.string
-            + ' (guard=' + okGuard + ', roll=' + okRoll + ', step=' + okStep + ')');
+            + ' (guard=' + (skGuard != null)
+            + ', roll=' + (skRoll != null)
+            + ', step=' + (skStep != null)
+            + ', syncOk=' + syncOk + ')');
         return true;
     };
 
@@ -76,5 +94,5 @@
         });
     });
 
-    console.info('[StarterSkills] Loaded one-time starter skills handler.');
+    console.info('[StarterSkills] Loaded one-time starter skills handler (v2 with direct packet sync).');
 })();

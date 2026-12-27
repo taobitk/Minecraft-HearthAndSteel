@@ -1,0 +1,544 @@
+{
+  "model": "epicfight:entity/biped",
+  "armature": "epicfight:entity/biped",
+  "renderer": "wither_skeleton",
+  "isHumanoid": true,
+  "faction": "undead",
+  "attributes": {
+    "impact": 1.0,
+    "armor_negation": 0.0,
+    "max_strikes": 3,
+    "chasing_speed": 1.25,
+    "scale": 1.25,
+    "max_stamina": 50,
+    "stamina_regan_multiply": 1.0,
+    "stamina_regan_delay": 60,
+    "has_stun_reduction": false,
+    "max_stun_shield": 1,
+    "stun_shield_regan_multiply": 0,
+    "stun_shield_regan_delay": 30,
+    "stamina_lose_multiply": 0.5
+  },
+  "default_livingmotions": {
+    "idle": "epicfight:biped/living/idle",
+    "walk": "wom:biped/living/torment_run",
+    "chase": "wom:biped/living/torment_run",
+    "death": "epicfight:biped/living/death"
+  },
+  "humanoid_weapon_motions": [
+    {
+      "weapon_categories": [
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword",
+        "dagger",
+        "rapier",
+        "tachi"
+      ],
+      "style": "common",
+      "livingmotions": {
+        "chase": "wom:biped/living/torment_run",
+        "walk": "wom:biped/living/torment_run",
+        "idle": "wom:biped/living/torment_idle"
+      }
+    }
+  ],
+  "custom_guard_motion": [
+    {
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword"
+      ],
+      "style": "common",
+      "guard": "indestructible:guard/guard_sword",
+      "stamina_cost_multiply": 1,
+      "can_block_projectile": true
+    }
+  ],
+  "stun_animations": {
+    "short": "epicfight:biped/combat/hit_short",
+    "long": "epicfight:biped/combat/hit_long",
+    "knockdown": "epicfight:biped/combat/knockdown",
+    "fall": "epicfight:biped/living/landing",
+    "neutralize": "epicfight:biped/skill/guard_break1"
+  },
+  "combat_behavior": [
+    {
+      "weapon_categories": [
+        "sword",
+        "longsword",
+        "axe",
+        "dagger",
+        "rapier",
+        "tachi",
+        "spear"
+      ],
+      "style": "common",
+      "behavior_series": [
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "wander": 15,
+              "inaction_time": 15,
+              "x_axis": -1.0,
+              "z_axis": 0.0
+            }
+          ]
+        },
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "wander": 15,
+              "inaction_time": 15,
+              "x_axis": 1.0,
+              "z_axis": 0.0
+            }
+          ]
+        },
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "wander": 15,
+              "inaction_time": 15,
+              "x_axis": 1.5,
+              "z_axis": 0.0
+            }
+          ]
+        },
+        {
+          "weight": 50.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "indestructible:attack_level",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/step_right",
+              "play_speed": 1.15,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                }
+              ],
+              "animation": "wom:biped/combat/agony_clawstrike",
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "play_speed": 1.1,
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 50.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "indestructible:attack_level",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/step_left",
+              "play_speed": 1.15,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                }
+              ],
+              "animation": "wom:biped/combat/agony_clawstrike",
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 0.3,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "play_speed": 1.1,
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 50.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.0
+                }
+              ],
+              "guard": 10,
+              "counter": "wom:biped/combat/agony_auto_2",
+              "counter_cost": 0,
+              "counter_chance": 1.0,
+              "convert_time": 0.3,
+              "counter_speed": 0.65,
+              "stun_immunity_time": 30
+            }
+          ]
+        },
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ],
+              "animation": "wom:biped/combat/torment_auto_1",
+              "stamina": 2,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 3
+              },
+              "command_list": [],
+              "hit_command_list": [
+                {
+                  "command": "effect give @s wither 3 0",
+                  "execute_at_target": true
+                }
+              ],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ],
+              "animation": "wom:biped/combat/antitheus_auto_2",
+              "stamina": 2,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 3
+              },
+              "command_list": [],
+              "hit_command_list": [
+                {
+                  "command": "effect give @s wither 3 0",
+                  "execute_at_target": true
+                }
+              ],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 25.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 6.0
+                }
+              ],
+              "animation": "wom:biped/combat/ruine_chatiment",
+              "stamina": 2,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 3
+              },
+              "command_list": [],
+              "hit_command_list": [
+                {
+                  "command": "effect give @s wither 3 0",
+                  "execute_at_target": true
+                }
+              ],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 100.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "indestructible:attack_level",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "stamina": 2,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 15.0
+                }
+              ],
+              "animation": "wom:biped/combat/ruine_auto_3",
+              "stamina": 2,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "hit_command_list": [
+                {
+                  "command": "effect give @s wither 3 0",
+                  "execute_at_target": true
+                }
+              ],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 100.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 12,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_eye_height"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "indestructible:attack_level",
+                  "min": 1,
+                  "max": 1
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/step_backward",
+              "stamina": 2,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "play_speed": 1.15
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 15.0
+                }
+              ],
+              "animation": "wom:biped/combat/staff_auto_3",
+              "stamina": 2,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "hit_command_list": [
+                {
+                  "command": "effect give @s wither 3 0",
+                  "execute_at_target": true
+                }
+              ],
+              "play_speed": 1.15
+            }
+          ]
+        },
+        {
+          "weight": 1000.0,
+          "cooldown": 40,
+          "canBeInterrupted": false,
+          "looping": false,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                },
+                {
+                  "predicate": "indestructible:guard_break",
+                  "invert": false
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_tachi/great_tachi_auto3",
+              "stamina": 0,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "command_list": [],
+              "play_speed": 1.1,
+              "end_by_hurt_level": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

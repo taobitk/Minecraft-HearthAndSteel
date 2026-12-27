@@ -7,7 +7,7 @@
 	allowSleep = false
 	#Awareness Radius [default: 64]
 	#Range: > 0
-	awarenessRadius = 64
+	awarenessRadius = 48
 	#The interval in which 'hard' days will occur where mob spawning is increased and lighting is ignored (0 = off, default = 8/full moon) [default: 8]
 	#Range: > 0
 	hardcoreDayCycle = 8
@@ -71,7 +71,7 @@
 	#List of mobs that can jump/leap at their target [default: [minecraft:zombie]
 	jumpingMobs = ["minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager", "minecraft:zombified_piglin", "minecraft:zombie_horse", "minecraft:skeleton", "minecraft:stray", "minecraft:wither_skeleton", "minecraft:skeleton_horse"]
 	#If mobs should be allowed to target blocks for the mobs to actively target [default: true]
-	blockTargeting = true
+	blockTargeting = false
 	#If the block targeting should be as important as targeting entities (When enabled the goal gets added to the targetSelector instead of the goalSelector) [default: true]
 	targetBlocksImportance = false
 	#List of mobs that can actively target blocks [default: [minecraft:zombie]

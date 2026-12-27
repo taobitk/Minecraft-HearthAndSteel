@@ -16,59 +16,15 @@
 					item: "kubejs:common_scroll"
 					type: "item"
 				}
-				{
-					id: "14825D7711B6494D"
-					item: {
-						Count: 1
-						id: "minecraft:leather_helmet"
-						tag: {
-							Damage: 0
-						}
-					}
-					type: "item"
-				}
-				{
-					id: "3C8C6AD30F5BB4FB"
-					item: {
-						Count: 1
-						id: "minecraft:leather_chestplate"
-						tag: {
-							Damage: 0
-						}
-					}
-					type: "item"
-				}
-				{
-					id: "2B790940AC15038E"
-					item: {
-						Count: 1
-						id: "minecraft:leather_leggings"
-						tag: {
-							Damage: 0
-						}
-					}
-					type: "item"
-				}
-				{
-					id: "777482960615C27D"
-					item: {
-						Count: 1
-						id: "minecraft:leather_boots"
-						tag: {
-							Damage: 0
-						}
-					}
-					type: "item"
-				}
 			]
-			subtitle: "Nhận bộ giáp Da + 1 Common Scroll khởi đầu"
+			subtitle: "Nhận 1 Common Scroll khởi đầu (Giáp Da đã mặc sẵn khi vào game)"
 			tasks: [{
 				id: "679DC29481EAD27B"
 				type: "checkmark"
 			}]
 			title: "Quà Khởi Đầu Thợ Săn"
-			x: 0.0d
-			y: -1.8d
+			x: -2.0d
+			y: 0.0d
 		}
 		{
 			description: [

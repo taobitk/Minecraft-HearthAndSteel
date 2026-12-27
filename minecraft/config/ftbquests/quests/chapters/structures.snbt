@@ -11,36 +11,19 @@
 		{
 			description: [
 				"&eBậc 2 • Dưới lòng đất&r"
-				"&7ID: &fminecraft:mineshaft&r"
+				"&7ID: &fbettermineshafts:mineshaft_oak&r"
 			]
 			icon: "minecraft:rail"
 			id: "363C2EEC0266A7EC"
 			subtitle: "Bậc 2 • Dưới lòng đất"
 			tasks: [{
 				id: "772B602530BA1CF7"
-				structure: "minecraft:mineshaft"
+				structure: "bettermineshafts:mineshaft_oak"
 				type: "structure"
 			}]
-			title: "Abandoned Mineshaft"
+			title: "Mineshaft: Oak (Better)"
 			x: 0.0d
 			y: 0.0d
-		}
-		{
-			description: [
-				"&eBậc 2 • Sa mạc&r"
-				"&7ID: &fminecraft:desert_pyramid&r"
-			]
-			icon: "minecraft:sandstone"
-			id: "0623861D23088455"
-			subtitle: "Bậc 2 • Sa mạc"
-			tasks: [{
-				id: "11823765D919FC5C"
-				structure: "minecraft:desert_pyramid"
-				type: "structure"
-			}]
-			title: "Desert Pyramid"
-			x: 0.0d
-			y: 1.3d
 		}
 		{
 			description: [
@@ -442,17 +425,17 @@
 		{
 			description: [
 				"&eBậc 4 • DƯỚI ĐÁY BIỂN&r"
-				"&7ID: &fminecraft:monument&r"
+				"&7ID: &fbetteroceanmonuments:ocean_monument&r"
 			]
 			icon: "minecraft:sea_lantern"
 			id: "6EDA72373EDC364E"
 			subtitle: "Bậc 4 • DƯỚI ĐÁY BIỂN"
 			tasks: [{
 				id: "28F3F9DEC765392D"
-				structure: "minecraft:monument"
+				structure: "betteroceanmonuments:ocean_monument"
 				type: "structure"
 			}]
-			title: "Ocean Monument"
+			title: "Ocean Monument (Better)"
 			x: 6.8d
 			y: 9.1d
 		}
@@ -557,6 +540,907 @@
 			title: "End City"
 			x: 9.2d
 			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất / Ven sông&r"
+				"&7ID: &fdungeons_arise:fishing_hut&r"
+			]
+			icon: "minecraft:fishing_rod"
+			id: "514F667BB869231E"
+			subtitle: "Bậc 1-2 • Mặt đất / Ven sông"
+			tasks: [{
+				id: "36AEA7812A1AD746"
+				structure: "dungeons_arise:fishing_hut"
+				type: "structure"
+			}]
+			title: "Fishing Hut"
+			x: 11.6d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:wishing_well&r"
+			]
+			icon: "minecraft:water_bucket"
+			id: "30B821D28F340EB2"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "6F6EA673569E5B75"
+				structure: "dungeons_arise:wishing_well"
+				type: "structure"
+			}]
+			title: "Wishing Well"
+			x: 11.6d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Rừng rậm&r"
+				"&7ID: &fdungeons_arise:jungle_tree_house&r"
+			]
+			icon: "minecraft:jungle_log"
+			id: "41B99845145EE291"
+			subtitle: "Bậc 1-2 • Rừng rậm"
+			tasks: [{
+				id: "19EA0587BF35258F"
+				structure: "dungeons_arise:jungle_tree_house"
+				type: "structure"
+			}]
+			title: "Jungle Tree House"
+			x: 11.6d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:bathhouse&r"
+			]
+			icon: "minecraft:polished_diorite"
+			id: "2EE4EE2A2250FE29"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "779F0AB6E0057344"
+				structure: "dungeons_arise:bathhouse"
+				type: "structure"
+			}]
+			title: "Bathhouse"
+			x: 11.6d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Rừng / Đồng cỏ&r"
+				"&7ID: &fdungeons_arise:abandoned_temple&r"
+			]
+			icon: "minecraft:mossy_cobblestone"
+			id: "7D5B067935C77966"
+			subtitle: "Bậc 1-2 • Rừng / Đồng cỏ"
+			tasks: [{
+				id: "0D4DB25FB541C07F"
+				structure: "dungeons_arise:abandoned_temple"
+				type: "structure"
+			}]
+			title: "Abandoned Temple"
+			x: 11.6d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Thảo nguyên&r"
+				"&7ID: &fdungeons_arise:small_prairie_house&r"
+			]
+			icon: "minecraft:oak_planks"
+			id: "2926A350E5AD3B73"
+			subtitle: "Bậc 1-2 • Thảo nguyên"
+			tasks: [{
+				id: "59918A313657A8A8"
+				structure: "dungeons_arise:small_prairie_house"
+				type: "structure"
+			}]
+			title: "Small Prairie House"
+			x: 11.6d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Đảo nấm / Rừng&r"
+				"&7ID: &fdungeons_arise:giant_mushroom&r"
+			]
+			icon: "minecraft:brown_mushroom_block"
+			id: "085922F875045700"
+			subtitle: "Bậc 1-2 • Đảo nấm / Rừng"
+			tasks: [{
+				id: "7C082BA6D9EF03F0"
+				structure: "dungeons_arise:giant_mushroom"
+				type: "structure"
+			}]
+			title: "Giant Mushroom"
+			x: 11.6d
+			y: 7.8d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:greenwood_pub&r"
+			]
+			icon: "minecraft:barrel"
+			id: "09151E6A8981ED97"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "665E17CB235F7A8F"
+				structure: "dungeons_arise:greenwood_pub"
+				type: "structure"
+			}]
+			title: "Greenwood Pub"
+			x: 11.6d
+			y: 9.1d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:merchant_campsite&r"
+			]
+			icon: "minecraft:emerald"
+			id: "63ACD092F4ADA310"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "6537D9FDEDD7A17F"
+				structure: "dungeons_arise:merchant_campsite"
+				type: "structure"
+			}]
+			title: "Merchant Campsite"
+			x: 11.6d
+			y: 10.4d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:illager_campsite&r"
+			]
+			icon: "minecraft:campfire"
+			id: "11E7538F2BAA37CB"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "2E70D16EEB5C123A"
+				structure: "dungeons_arise:illager_campsite"
+				type: "structure"
+			}]
+			title: "Illager Campsite"
+			x: 11.6d
+			y: 11.7d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:mushroom_house&r"
+			]
+			icon: "minecraft:red_mushroom"
+			id: "45B9C81446365B1B"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "59B04C741D34786D"
+				structure: "dungeons_arise:mushroom_house"
+				type: "structure"
+			}]
+			title: "Mushroom House"
+			x: 11.6d
+			y: 13.0d
+		}
+		{
+			description: [
+				"&eBậc 1-2 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:mushroom_village&r"
+			]
+			icon: "minecraft:mushroom_stem"
+			id: "511C4BED587AE378"
+			subtitle: "Bậc 1-2 • Mặt đất"
+			tasks: [{
+				id: "08FED48EF6E9B363"
+				structure: "dungeons_arise:mushroom_village"
+				type: "structure"
+			}]
+			title: "Mushroom Village"
+			x: 11.6d
+			y: 14.3d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:illager_fort&r"
+			]
+			icon: "minecraft:stone_brick_wall"
+			id: "2977ADC5C4B05568"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "43CE0069808E3CCC"
+				structure: "dungeons_arise:illager_fort"
+				type: "structure"
+			}]
+			title: "Illager Fort"
+			x: 13.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:illager_windmill&r"
+			]
+			icon: "minecraft:hay_block"
+			id: "38F9DAB4BDA58B1B"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "3667A4671DF7E358"
+				structure: "dungeons_arise:illager_windmill"
+				type: "structure"
+			}]
+			title: "Illager Windmill"
+			x: 13.4d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:coliseum&r"
+			]
+			icon: "minecraft:smooth_sandstone"
+			id: "00BFD708EF5338F7"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "5E53B548839704B4"
+				structure: "dungeons_arise:coliseum"
+				type: "structure"
+			}]
+			title: "Coliseum"
+			x: 13.4d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:ceryneian_hind&r"
+			]
+			icon: "minecraft:gold_ingot"
+			id: "2E17508586601C7C"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "5F9B70BE2C58FBD6"
+				structure: "dungeons_arise:ceryneian_hind"
+				type: "structure"
+			}]
+			title: "Ceryneian Hind"
+			x: 13.4d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fdungeons_arise:bandit_village&r"
+			]
+			icon: "minecraft:dark_oak_log"
+			id: "4F413E392B9BC30C"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "063F730566E09608"
+				structure: "dungeons_arise:bandit_village"
+				type: "structure"
+			}]
+			title: "Bandit Village"
+			x: 13.4d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất / Hang&r"
+				"&7ID: &fdungeons_arise:scorched_mines&r"
+			]
+			icon: "minecraft:magma_block"
+			id: "0DCEDA0C2F319E50"
+			subtitle: "Bậc 2-3 • Mặt đất / Hang"
+			tasks: [{
+				id: "75C14F968552B541"
+				structure: "dungeons_arise:scorched_mines"
+				type: "structure"
+			}]
+			title: "Scorched Mines"
+			x: 13.4d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Dưới đất / Núi&r"
+				"&7ID: &fdungeons_arise:mining_system&r"
+			]
+			icon: "minecraft:iron_pickaxe"
+			id: "5165F5DD5745791A"
+			subtitle: "Bậc 2-3 • Dưới đất / Núi"
+			tasks: [{
+				id: "5A9E14D0A9F71322"
+				structure: "dungeons_arise:mining_system"
+				type: "structure"
+			}]
+			title: "Mining System"
+			x: 13.4d
+			y: 7.8d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Biển / Bờ biển&r"
+				"&7ID: &fdungeons_arise:typhon&r"
+			]
+			icon: "minecraft:prismarine"
+			id: "0D9EFEEC1BCE4769"
+			subtitle: "Bậc 2-3 • Biển / Bờ biển"
+			tasks: [{
+				id: "2EE3C83FE5CD4C98"
+				structure: "dungeons_arise:typhon"
+				type: "structure"
+			}]
+			title: "Typhon"
+			x: 13.4d
+			y: 9.1d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise:illager_corsair&r"
+			]
+			icon: "minecraft:spruce_boat"
+			id: "098444D5904C49F1"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "7C8E5BF649849F36"
+				structure: "dungeons_arise:illager_corsair"
+				type: "structure"
+			}]
+			title: "Illager Corsair"
+			x: 13.4d
+			y: 10.4d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise:illager_galley&r"
+			]
+			icon: "minecraft:dark_oak_boat"
+			id: "266220017F36FA37"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "540038D8A4CB3E6A"
+				structure: "dungeons_arise:illager_galley"
+				type: "structure"
+			}]
+			title: "Illager Galley"
+			x: 13.4d
+			y: 11.7d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise_seven_seas:small_yacht&r"
+			]
+			icon: "minecraft:white_banner"
+			id: "60F11F6C19ED6FA5"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "29F448A74173250F"
+				structure: "dungeons_arise_seven_seas:small_yacht"
+				type: "structure"
+			}]
+			title: "Small Yacht"
+			x: 15.2d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise_seven_seas:pirate_junk&r"
+			]
+			icon: "minecraft:spruce_planks"
+			id: "6596ADB687ABF6D0"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "33C01D43CDAF6168"
+				structure: "dungeons_arise_seven_seas:pirate_junk"
+				type: "structure"
+			}]
+			title: "Pirate Junk"
+			x: 15.2d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise_seven_seas:corsair_corvette&r"
+			]
+			icon: "minecraft:oak_planks"
+			id: "53F1F90A3C9ECCF6"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "31C88D5750A727E2"
+				structure: "dungeons_arise_seven_seas:corsair_corvette"
+				type: "structure"
+			}]
+			title: "Corsair Corvette"
+			x: 15.2d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise_seven_seas:unicorn_galleon&r"
+			]
+			icon: "minecraft:gold_ingot"
+			id: "6C2D642964AD22F1"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "7E0252E795D1A89A"
+				structure: "dungeons_arise_seven_seas:unicorn_galleon"
+				type: "structure"
+			}]
+			title: "Unicorn Galleon"
+			x: 15.2d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Trên biển&r"
+				"&7ID: &fdungeons_arise_seven_seas:victory_frigate&r"
+			]
+			icon: "minecraft:tnt"
+			id: "2EEA34E0F73DFDFD"
+			subtitle: "Bậc 2-3 • Trên biển"
+			tasks: [{
+				id: "5082B32377D06625"
+				structure: "dungeons_arise_seven_seas:victory_frigate"
+				type: "structure"
+			}]
+			title: "Victory Frigate"
+			x: 15.2d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Ven biển / Sông&r"
+				"&7ID: &fkubejs:fishing_pier&r"
+			]
+			icon: "minecraft:oak_fence"
+			id: "2F9489AC585900F8"
+			subtitle: "Bậc 2-3 • Ven biển / Sông"
+			tasks: [{
+				id: "7F07A5735753B5D2"
+				structure: "kubejs:fishing_pier"
+				type: "structure"
+			}]
+			title: "Fishing Pier"
+			x: 15.2d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Rừng / Đầm lầy&r"
+				"&7ID: &fillagerinvasion:sorcerer_hut&r"
+			]
+			icon: "minecraft:brewing_stand"
+			id: "54804386D247355F"
+			subtitle: "Bậc 2-3 • Rừng / Đầm lầy"
+			tasks: [{
+				id: "282EFBBEBCB4E84C"
+				structure: "illagerinvasion:sorcerer_hut"
+				type: "structure"
+			}]
+			title: "Sorcerer Hut"
+			x: 17.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fillagerinvasion:firecaller_hut&r"
+			]
+			icon: "minecraft:blaze_powder"
+			id: "64212402D3DB31F6"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "60CBB1749906F6B6"
+				structure: "illagerinvasion:firecaller_hut"
+				type: "structure"
+			}]
+			title: "Firecaller Hut"
+			x: 17.0d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fillagerinvasion:illager_fort&r"
+			]
+			icon: "minecraft:shield"
+			id: "0FBED933BE0B19C5"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "5167095DE12C0F47"
+				structure: "illagerinvasion:illager_fort"
+				type: "structure"
+			}]
+			title: "Illager Fort"
+			x: 17.0d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &fillagerinvasion:illusioner_tower&r"
+			]
+			icon: "minecraft:amethyst_block"
+			id: "44CFACBC96897BC7"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "175F22B458DE3E7C"
+				structure: "illagerinvasion:illusioner_tower"
+				type: "structure"
+			}]
+			title: "Illusioner Tower"
+			x: 17.0d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Mặt đất&r"
+				"&7ID: &ftakesapillage:pillager_camp&r"
+			]
+			icon: "minecraft:crossbow"
+			id: "78D3A47F22D8B979"
+			subtitle: "Bậc 2-3 • Mặt đất"
+			tasks: [{
+				id: "5C11E04BCCD2F580"
+				structure: "takesapillage:pillager_camp"
+				type: "structure"
+			}]
+			title: "Pillager Camp"
+			x: 17.0d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Dưới đất&r"
+				"&7ID: &fbetterdungeons:small_dungeon&r"
+			]
+			icon: "minecraft:spawner"
+			id: "2DF372181E06D73C"
+			subtitle: "Bậc 2-3 • Dưới đất"
+			tasks: [{
+				id: "1D347BD587BD9A4E"
+				structure: "betterdungeons:small_dungeon"
+				type: "structure"
+			}]
+			title: "Small Dungeon"
+			x: 17.0d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Dưới đất&r"
+				"&7ID: &fbetterdungeons:zombie_dungeon&r"
+			]
+			icon: "minecraft:rotten_flesh"
+			id: "72EF15BF463F2915"
+			subtitle: "Bậc 2-3 • Dưới đất"
+			tasks: [{
+				id: "1DFC32817B3BD535"
+				structure: "betterdungeons:zombie_dungeon"
+				type: "structure"
+			}]
+			title: "Zombie Dungeon"
+			x: 17.0d
+			y: 7.8d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Dưới đất&r"
+				"&7ID: &fbetterdungeons:skeleton_dungeon&r"
+			]
+			icon: "minecraft:bone"
+			id: "47BC62DDDE18AE5C"
+			subtitle: "Bậc 2-3 • Dưới đất"
+			tasks: [{
+				id: "0A093959759CA46F"
+				structure: "betterdungeons:skeleton_dungeon"
+				type: "structure"
+			}]
+			title: "Skeleton Dungeon"
+			x: 17.0d
+			y: 9.1d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Dưới đất&r"
+				"&7ID: &fbetterdungeons:spider_dungeon&r"
+			]
+			icon: "minecraft:cobweb"
+			id: "6A760FFFEC111159"
+			subtitle: "Bậc 2-3 • Dưới đất"
+			tasks: [{
+				id: "2B4FE1C22F191952"
+				structure: "betterdungeons:spider_dungeon"
+				type: "structure"
+			}]
+			title: "Spider Dungeon"
+			x: 17.0d
+			y: 10.4d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Nether&r"
+				"&7ID: &fbetterdungeons:small_nether_dungeon&r"
+			]
+			icon: "minecraft:netherrack"
+			id: "756D49491F780587"
+			subtitle: "Bậc 2-3 • Nether"
+			tasks: [{
+				id: "361979C45FAA4729"
+				structure: "betterdungeons:small_nether_dungeon"
+				type: "structure"
+			}]
+			title: "Small Nether Dungeon"
+			x: 17.0d
+			y: 11.7d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Đầm lầy&r"
+				"&7ID: &fbetterwitchhuts:witch_hut&r"
+			]
+			icon: "minecraft:cauldron"
+			id: "1BB87952E6868843"
+			subtitle: "Bậc 2-3 • Đầm lầy"
+			tasks: [{
+				id: "5085D24EAD324D97"
+				structure: "betterwitchhuts:witch_hut"
+				type: "structure"
+			}]
+			title: "Witch Hut"
+			x: 17.0d
+			y: 13.0d
+		}
+		{
+			description: [
+				"&eBậc 2-3 • Đầm lầy&r"
+				"&7ID: &fbetterwitchhuts:witch_circle&r"
+			]
+			icon: "minecraft:mossy_stone_bricks"
+			id: "7FD460812DADCE4C"
+			subtitle: "Bậc 2-3 • Đầm lầy"
+			tasks: [{
+				id: "18983EE698B406E8"
+				structure: "betterwitchhuts:witch_circle"
+				type: "structure"
+			}]
+			title: "Witch Circle"
+			x: 17.0d
+			y: 14.3d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Savanna)&r"
+				"&7ID: &fbettermineshafts:mineshaft_acacia&r"
+			]
+			icon: "minecraft:acacia_planks"
+			id: "770CF861475F10D4"
+			subtitle: "Bậc 2 • Hầm mỏ (Savanna)"
+			tasks: [{
+				id: "221F9190CA32F96B"
+				structure: "bettermineshafts:mineshaft_acacia"
+				type: "structure"
+			}]
+			title: "Mineshaft: Acacia"
+			x: 18.8d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Sa mạc)&r"
+				"&7ID: &fbettermineshafts:mineshaft_desert&r"
+			]
+			icon: "minecraft:sandstone"
+			id: "6B01AA225CCFA7FC"
+			subtitle: "Bậc 2 • Hầm mỏ (Sa mạc)"
+			tasks: [{
+				id: "39FFAED6E65B7D63"
+				structure: "bettermineshafts:mineshaft_desert"
+				type: "structure"
+			}]
+			title: "Mineshaft: Desert"
+			x: 18.8d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Dripstone)&r"
+				"&7ID: &fbettermineshafts:mineshaft_dripstone&r"
+			]
+			icon: "minecraft:dripstone_block"
+			id: "6F5E67E0EBC0523A"
+			subtitle: "Bậc 2 • Hầm mỏ (Dripstone)"
+			tasks: [{
+				id: "59391BD0405E4A48"
+				structure: "bettermineshafts:mineshaft_dripstone"
+				type: "structure"
+			}]
+			title: "Mineshaft: Dripstone"
+			x: 18.8d
+			y: 2.6d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Băng)&r"
+				"&7ID: &fbettermineshafts:mineshaft_ice&r"
+			]
+			icon: "minecraft:packed_ice"
+			id: "109C4C1E24816E29"
+			subtitle: "Bậc 2 • Hầm mỏ (Băng)"
+			tasks: [{
+				id: "28DA05B33B8A8711"
+				structure: "bettermineshafts:mineshaft_ice"
+				type: "structure"
+			}]
+			title: "Mineshaft: Ice"
+			x: 18.8d
+			y: 3.9d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Rừng rậm)&r"
+				"&7ID: &fbettermineshafts:mineshaft_jungle&r"
+			]
+			icon: "minecraft:jungle_planks"
+			id: "17B27319B953F6E1"
+			subtitle: "Bậc 2 • Hầm mỏ (Rừng rậm)"
+			tasks: [{
+				id: "4501799A398D971C"
+				structure: "bettermineshafts:mineshaft_jungle"
+				type: "structure"
+			}]
+			title: "Mineshaft: Jungle"
+			x: 18.8d
+			y: 5.2d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Lush Caves)&r"
+				"&7ID: &fbettermineshafts:mineshaft_lush&r"
+			]
+			icon: "minecraft:moss_block"
+			id: "5AA0DC104DCF2FAB"
+			subtitle: "Bậc 2 • Hầm mỏ (Lush Caves)"
+			tasks: [{
+				id: "362B1DC3F601A4EC"
+				structure: "bettermineshafts:mineshaft_lush"
+				type: "structure"
+			}]
+			title: "Mineshaft: Lush"
+			x: 18.8d
+			y: 6.5d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Mesa)&r"
+				"&7ID: &fbettermineshafts:mineshaft_mesa&r"
+			]
+			icon: "minecraft:terracotta"
+			id: "615DD4EDE21FC687"
+			subtitle: "Bậc 2 • Hầm mỏ (Mesa)"
+			tasks: [{
+				id: "32CC93069CC6BF4C"
+				structure: "bettermineshafts:mineshaft_mesa"
+				type: "structure"
+			}]
+			title: "Mineshaft: Mesa"
+			x: 18.8d
+			y: 7.8d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Đảo nấm)&r"
+				"&7ID: &fbettermineshafts:mineshaft_mushroom&r"
+			]
+			icon: "minecraft:mycelium"
+			id: "0A496BBE3686B84D"
+			subtitle: "Bậc 2 • Hầm mỏ (Đảo nấm)"
+			tasks: [{
+				id: "4F0DBF409F7F2F0C"
+				structure: "bettermineshafts:mineshaft_mushroom"
+				type: "structure"
+			}]
+			title: "Mineshaft: Mushroom"
+			x: 18.8d
+			y: 9.1d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Overgrown)&r"
+				"&7ID: &fbettermineshafts:mineshaft_overgrown&r"
+			]
+			icon: "minecraft:mossy_cobblestone"
+			id: "3C8C0F14276F8493"
+			subtitle: "Bậc 2 • Hầm mỏ (Overgrown)"
+			tasks: [{
+				id: "367D8119C782D03B"
+				structure: "bettermineshafts:mineshaft_overgrown"
+				type: "structure"
+			}]
+			title: "Mineshaft: Overgrown"
+			x: 18.8d
+			y: 10.4d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Sa mạc đỏ)&r"
+				"&7ID: &fbettermineshafts:mineshaft_red_desert&r"
+			]
+			icon: "minecraft:red_sandstone"
+			id: "132E03FF01243260"
+			subtitle: "Bậc 2 • Hầm mỏ (Sa mạc đỏ)"
+			tasks: [{
+				id: "6AC335F4EFF8EDBC"
+				structure: "bettermineshafts:mineshaft_red_desert"
+				type: "structure"
+			}]
+			title: "Mineshaft: Red Desert"
+			x: 18.8d
+			y: 11.7d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Taiga)&r"
+				"&7ID: &fbettermineshafts:mineshaft_spruce&r"
+			]
+			icon: "minecraft:spruce_planks"
+			id: "333FBE7896702487"
+			subtitle: "Bậc 2 • Hầm mỏ (Taiga)"
+			tasks: [{
+				id: "01BFF9C9D775753D"
+				structure: "bettermineshafts:mineshaft_spruce"
+				type: "structure"
+			}]
+			title: "Mineshaft: Spruce"
+			x: 18.8d
+			y: 13.0d
+		}
+		{
+			description: [
+				"&eBậc 2 • Hầm mỏ (Taiga tuyết)&r"
+				"&7ID: &fbettermineshafts:mineshaft_spruce_snowy&r"
+			]
+			icon: "minecraft:snow_block"
+			id: "0DE050FEA0B16ABC"
+			subtitle: "Bậc 2 • Hầm mỏ (Taiga tuyết)"
+			tasks: [{
+				id: "13C91C51B4D32906"
+				structure: "bettermineshafts:mineshaft_spruce_snowy"
+				type: "structure"
+			}]
+			title: "Mineshaft: Spruce Snowy"
+			x: 18.8d
+			y: 14.3d
+		}
+		{
+			description: [
+				"&eBậc 1 • Ven đường&r"
+				"&7ID: &fsupplementaries:way_sign&r"
+			]
+			icon: "minecraft:oak_sign"
+			id: "2A45552735343DCE"
+			subtitle: "Bậc 1 • Ven đường"
+			tasks: [{
+				id: "46F803C9A449C70D"
+				structure: "supplementaries:way_sign"
+				type: "structure"
+			}]
+			title: "Way Sign"
+			x: 18.8d
+			y: 15.6d
 		}
 	]
 	title: "2. Khám Phá Công Trình"
