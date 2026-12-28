@@ -39,6 +39,12 @@
 !/minecraft/CustomSkinLoader/CustomSkinLoader.json
 !/minecraft/CustomSkinLoader/LocalSkin/
 
+# Exclude local runtime/session files inside minecraft/config/
+/minecraft/config/jei/world/local/
+/minecraft/config/spark/activity.json
+/minecraft/config/oculus.properties
+/minecraft/config/packetfixer.properties
+
 # Safety ignores anywhere inside tracked folders
 *.log
 *.tmp
