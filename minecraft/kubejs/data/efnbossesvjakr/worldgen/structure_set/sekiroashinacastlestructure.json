@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:sekiroashinacastlestructure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 45,
+    "separation": 15,
+    "salt": 1213242321,
+    "frequency": 0.0
+  }
+}

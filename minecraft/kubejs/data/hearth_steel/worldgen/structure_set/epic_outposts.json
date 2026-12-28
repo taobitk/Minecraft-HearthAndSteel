@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:bronze_barack",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_camp",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_camp_destroyed",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_signal",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:irencamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1420991103,
+    "spacing": 48,
+    "separation": 28
+  }
+}

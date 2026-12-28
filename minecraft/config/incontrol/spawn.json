@@ -83,6 +83,15 @@
   {
     "when": "position",
     "phase": "day_time",
+    "mob": [
+      "minecraft:pillager",
+      "minecraft:vindicator"
+    ],
+    "result": "default"
+  },
+  {
+    "when": "position",
+    "phase": "day_time",
     "hostile": true,
     "random": 0.8,
     "result": "deny"

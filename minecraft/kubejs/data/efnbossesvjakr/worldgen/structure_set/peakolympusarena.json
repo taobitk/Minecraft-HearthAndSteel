@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:peakolympusarena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 80,
+    "separation": 40,
+    "salt": 740415412,
+    "frequency": 0.0
+  }
+}

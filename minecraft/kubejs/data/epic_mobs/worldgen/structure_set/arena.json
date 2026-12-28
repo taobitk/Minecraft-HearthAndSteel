@@ -1,0 +1,51 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:arena",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_barack",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_camp",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_camp_destroyed",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronze_signal",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronzer_arena",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:emerald_fortress",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:irencamp",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:pendragon_base",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:ruined_emerald_fortress",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1184486205,
+    "spacing": 88,
+    "separation": 48,
+    "frequency": 0.0
+  }
+}

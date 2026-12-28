@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:ruinedvangaurdportals",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 80,
+    "separation": 40,
+    "salt": 1630656595,
+    "frequency": 0.0
+  }
+}

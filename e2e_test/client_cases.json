@@ -1,0 +1,110 @@
+[
+  {
+    "id": "CLIENT-01",
+    "name": "Origin selection and starter gear",
+    "steps": "Create a fresh Survival world with cheats enabled for test fixtures. Inspect the Origin picker, choose an Origin, and open the Epic Fight skill screen and inventory.",
+    "expected": "The five hearth_steel choices appear. A new player has the leather set, and Guard, Roll and Step are available as specified by the pack."
+  },
+  {
+    "id": "CLIENT-02",
+    "name": "Origin tags and progress survive death",
+    "steps": "Choose Thợ Săn, earn tracked kill points and apply a Stat Essence. Note /thosan and /tag @s list. Die, respawn, and check again after a few seconds. Reopen the world and repeat the checks.",
+    "expected": "Hunter points and essence bonuses persist. The player has exactly the matching custom Origin tag."
+  },
+  {
+    "id": "CLIENT-03",
+    "name": "Epic Fight parry, dodge and stamina",
+    "steps": "In Battle mode, face one ordinary mob. Try a block/parry, dodge, and repeated attacks with a low-tier weapon. Check the HUD, then repeat attacks with a known stamina-exempt T5 weapon.",
+    "expected": "Animations, hit feedback and HUD work. The low-tier weapon can exhaust stamina, successful guards restore stamina, and the exempt weapon does not pay the custom attack stamina cost."
+  },
+  {
+    "id": "CLIENT-04",
+    "name": "Virtual shield and Khiên Ảnh",
+    "steps": "Take the same controlled hits with identical gear on a normal Origin and on Khiên Ảnh. Allow the virtual shield to recover between trials.",
+    "expected": "Shield absorbs the configured damage and Khiên Ảnh recovers virtual shield faster under the same conditions."
+  },
+  {
+    "id": "CLIENT-05",
+    "name": "Squad roster and gear permissions",
+    "steps": "Open the roster on fresh Quân Đoàn, Tinh Nhuệ and Độc Cô characters. Attempt to move an item into a soldier's equipment slot then close and reopen the screen.",
+    "expected": "Initial roster sizes are 3, 1 and 1. Quân Đoàn and Tinh Nhuệ slots reject item changes; Độc Cô's slots accept and retain valid gear."
+  },
+  {
+    "id": "CLIENT-06",
+    "name": "FTB Teams friendly fire and targeting",
+    "steps": "Use two players and their soldiers in a disposable LAN world or test server. First verify attacks can land outside the team. Join the same FTB Team and repeat player/player, soldier/player and soldier/soldier interactions.",
+    "expected": "Same-team attacks do not deal damage or cause squad targeting. A hostile mob can still be targeted and damaged. Skip when a second player is unavailable."
+  },
+  {
+    "id": "CLIENT-07",
+    "name": "Scrolls, RecipeStages and Recipe Codex",
+    "steps": "Use a fresh Survival character. Open one Common, Ancient and Mythic Scroll; note the unlock messages. Look up the named recipes in JEI and Recipe Codex, try crafting an unlocked recipe, then reconnect.",
+    "expected": "Each accepted roll reports a usable unlock at its tier. The unlocked recipe is craftable and the unlock persists. A comparable still-locked recipe remains gated."
+  },
+  {
+    "id": "CLIENT-08",
+    "name": "SkillBook recycle and learn",
+    "steps": "Recycle two spare Epic Fight books using the documented recipe. Verify the displayed output before taking it, take the result, unseal it and try learning the result in a valid profile.",
+    "expected": "The crafting preview is a sealed book and does not reveal the random skill. Taking and unsealing it produces a valid usable SkillBook."
+  },
+  {
+    "id": "CLIENT-09",
+    "name": "Fantasy Armor Stonecutter to +0",
+    "steps": "Put each iron armor slot item in a Stonecutter. Take one matching Fantasy Armor output. Open JEI and inspect the armor and Sigil Information tab.",
+    "expected": "Each input yields the matching slot at +0. The item and its tooltips load and the sigils explain their use."
+  },
+  {
+    "id": "CLIENT-10",
+    "name": "Fantasy Armor +0 through +5 and NaN regression",
+    "steps": "Enchant and damage one Fantasy Armor piece, equip it and apply the five sigils in order. Use /data get entity @s Inventory if needed to see fa_tier and Enchantments. Wear each tier for several seconds, including after taking a hit.",
+    "expected": "Every click advances one tier and consumes one sigil; enchantments survive and durability is reset. The runtime log stays clear of Cannot convert NaN to java.lang.Integer."
+  },
+  {
+    "id": "CLIENT-11",
+    "name": "Fantasy Armor invalid upgrades and offhand priority",
+    "steps": "Hold a +3 sigil with only a +0 piece eligible for inspection. Then test a +1 sigil with a +0 piece in the offhand and a second +0 piece equipped. Try an upgrade with no Fantasy Armor.",
+    "expected": "Skipping tiers or lacking valid armor does not consume the sigil. The valid offhand piece takes priority over the equipped piece."
+  },
+  {
+    "id": "CLIENT-12",
+    "name": "Fantasy Armor full-set bonus",
+    "steps": "Equip three matching +5 pieces and one matching +4 piece. Raise the last piece to +5, wait for the tick update, then replace one piece with a different +5 set.",
+    "expected": "The advertised effect appears only with four matching +5 pieces and expires after the set is broken."
+  },
+  {
+    "id": "CLIENT-13",
+    "name": "Loot chest locking and reopening",
+    "steps": "In Survival, find an unopened structure chest and keep one hostile mob within 10 blocks. Try to open it, remove the mob, open it and record the loot. Return with a live mob nearby and reopen the same chest.",
+    "expected": "An unopened chest is locked with nearby hostiles, unlocks once they leave or die, and can be reopened after first looting without rerolling."
+  },
+  {
+    "id": "CLIENT-14",
+    "name": "FTB Quests structures and progression",
+    "steps": "Inspect the guide, boss, farming, fishing and structures chapters. Enter a tracked structure in a fresh world, confirm the matching quest changes, then reconnect.",
+    "expected": "Chapters render without broken titles. The matching structure task advances and progress persists after reconnecting."
+  },
+  {
+    "id": "CLIENT-15",
+    "name": "Boss encounter and first kill",
+    "steps": "Use a disposable world to summon or locate an Epic Mobs boss, fight it in Survival, observe attacks and the boss bar, record first-kill progress and kill it again. Die once after the first kill.",
+    "expected": "The encounter completes without stuck animation or missing boss bar. First-kill progress survives respawn and is not awarded twice."
+  },
+  {
+    "id": "CLIENT-16",
+    "name": "Normal world generation and spawn phases",
+    "steps": "Use matching fresh worlds with a fixed seed, normal difficulty and matching locations. Compare naturally spawned mobs before day 10 and from day 10 at night; then visit a tracked T3–T5 structure and inspect its chests.",
+    "expected": "Eligible elites appear from day 10, and the structure generates with loot. Record seed, coordinates and observation time; skip if sampling was too short to assess natural spawning."
+  },
+  {
+    "id": "CLIENT-17",
+    "name": "Farming, food and fishing",
+    "steps": "Harvest and replant a crop, prepare and eat a Farmer's Delight meal, and complete a successful fishing interaction with pack gear.",
+    "expected": "Harvest and cooking produce usable items, eating changes hunger as configured, and fishing yields a catch without errors."
+  },
+  {
+    "id": "CLIENT-18",
+    "name": "Persistence across a clean restart",
+    "steps": "Record one quest, one unlocked recipe, equipped Fantasy Armor, Origin and any squad slots. Save and quit, restart the client and reload the same test world.",
+    "expected": "All recorded values remain consistent and the world reopens without registry errors."
+  }
+]

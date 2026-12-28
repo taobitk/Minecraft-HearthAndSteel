@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:jetstreamsamstructure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 150,
+    "separation": 110,
+    "salt": 1531325274,
+    "frequency": 0.0
+  }
+}

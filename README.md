@@ -29,3 +29,5 @@ Modpack **Minecraft 1.20.1 — Forge 47.4.10** theo phong cách hành động RP
 ## Tài liệu chi tiết
 
 Xem mục lục đầy đủ tại [`readme/README.md`](readme/README.md).
+
+Bộ kiểm thử chung và cách chạy từng tầng nằm ở [`e2e_test/README.md`](e2e_test/README.md).

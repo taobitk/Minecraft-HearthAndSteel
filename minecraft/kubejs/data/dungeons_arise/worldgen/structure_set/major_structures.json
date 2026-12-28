@@ -18,15 +18,15 @@
     },
     {
       "structure": "dungeons_arise:illager_campsite",
-      "weight": 3
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:illager_corsair",
-      "weight": 2
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:illager_galley",
-      "weight": 2
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:illager_windmill",
@@ -34,7 +34,7 @@
     },
     {
       "structure": "dungeons_arise:merchant_campsite",
-      "weight": 3
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:monastery",
@@ -42,7 +42,7 @@
     },
     {
       "structure": "dungeons_arise:mushroom_house",
-      "weight": 2
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:mushroom_mines",
@@ -58,7 +58,7 @@
     },
     {
       "structure": "dungeons_arise:small_blimp",
-      "weight": 3
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:typhon",
@@ -70,7 +70,7 @@
     },
     {
       "structure": "dungeons_arise:greenwood_pub",
-      "weight": 2
+      "weight": 1
     },
     {
       "structure": "dungeons_arise:bandit_towers",
@@ -91,7 +91,7 @@
   ],
   "placement": {
     "salt": 88371663,
-    "spacing": 48,
+    "spacing": 44,
     "separation": 24,
     "type": "minecraft:random_spread"
   }

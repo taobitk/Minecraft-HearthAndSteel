@@ -177,11 +177,6 @@ const ANCIENT_RECIPE_STAGES = [
         "desc": "Chùy Đồng (Rank 8)"
     },
     {
-        "id": "stage_craft_efn_t4_weapons",
-        "name": "EFN T4 Weapons",
-        "desc": "Arc Tachi (T4)"
-    },
-    {
         "id": "stage_craft_epicfightx_t4_blades",
         "name": "Extra T4 Blades",
         "desc": "Great Tachi & Yoto (T4)"

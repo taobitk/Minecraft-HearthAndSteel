@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:raiden_deatharena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 150,
+    "separation": 120,
+    "salt": 1683056277,
+    "frequency": 0.0
+  }
+}

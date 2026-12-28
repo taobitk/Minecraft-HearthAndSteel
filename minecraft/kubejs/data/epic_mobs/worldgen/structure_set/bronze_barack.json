@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:bronze_barack",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 45,
+    "salt": 129017731,
+    "frequency": 0.0
+  }
+}

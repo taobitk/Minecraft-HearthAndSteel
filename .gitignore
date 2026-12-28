@@ -5,6 +5,19 @@
 !.gitignore
 !README.md
 !readme/
+!/codex-antigravity/
+/codex-antigravity/*
+!/codex-antigravity/README.md
+
+# Test source only. Forge installations, worlds, logs and run reports stay local.
+!/e2e_test/
+/e2e_test/*
+!/e2e_test/run_pack_tests.py
+!/e2e_test/pack_checks.py
+!/e2e_test/client_cases.json
+!/e2e_test/README.md
+!/e2e_test/run_e2e.py
+!/e2e_test/sync_server.py
 
 # Allow traversing into minecraft/ then ignore everything inside except whitelisted dirs
 !minecraft/

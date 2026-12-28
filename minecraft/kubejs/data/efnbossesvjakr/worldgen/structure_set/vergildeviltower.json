@@ -1,0 +1,39 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:vergildeviltower",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:jetstreamsamstructure",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:peakolympusarena",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:raiden_deatharena",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:ruinedvangaurdportals",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:sekiroashinacastlestructure",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:theknave_scattered_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 919216671,
+    "spacing": 96,
+    "separation": 56,
+    "frequency": 0.0
+  }
+}

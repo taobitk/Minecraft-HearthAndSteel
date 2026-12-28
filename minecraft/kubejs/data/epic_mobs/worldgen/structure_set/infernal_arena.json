@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:infernal_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 84,
+    "separation": 48,
+    "salt": 698245491
+  }
+}

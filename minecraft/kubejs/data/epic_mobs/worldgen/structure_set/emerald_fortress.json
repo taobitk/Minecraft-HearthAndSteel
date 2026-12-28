@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:emerald_fortress",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 203,
+    "separation": 192,
+    "salt": 2134516399,
+    "frequency": 0.0
+  }
+}

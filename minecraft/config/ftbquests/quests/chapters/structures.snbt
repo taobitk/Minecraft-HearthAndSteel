@@ -546,7 +546,13 @@
 				"&eBậc 1-2 • Mặt đất / Ven sông&r"
 				"&7ID: &fdungeons_arise:fishing_hut&r"
 			]
-			icon: "minecraft:fishing_rod"
+			icon: {
+				Count: 1
+				id: "minecraft:fishing_rod"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "514F667BB869231E"
 			subtitle: "Bậc 1-2 • Mặt đất / Ven sông"
 			tasks: [{
@@ -852,7 +858,13 @@
 				"&eBậc 2-3 • Dưới đất / Núi&r"
 				"&7ID: &fdungeons_arise:mining_system&r"
 			]
-			icon: "minecraft:iron_pickaxe"
+			icon: {
+				Count: 1
+				id: "minecraft:iron_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "5165F5DD5745791A"
 			subtitle: "Bậc 2-3 • Dưới đất / Núi"
 			tasks: [{
@@ -1056,7 +1068,13 @@
 				"&eBậc 2-3 • Mặt đất&r"
 				"&7ID: &fillagerinvasion:illager_fort&r"
 			]
-			icon: "minecraft:shield"
+			icon: {
+				Count: 1
+				id: "minecraft:shield"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "0FBED933BE0B19C5"
 			subtitle: "Bậc 2-3 • Mặt đất"
 			tasks: [{
@@ -1090,7 +1108,13 @@
 				"&eBậc 2-3 • Mặt đất&r"
 				"&7ID: &ftakesapillage:pillager_camp&r"
 			]
-			icon: "minecraft:crossbow"
+			icon: {
+				Count: 1
+				id: "minecraft:crossbow"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "78D3A47F22D8B979"
 			subtitle: "Bậc 2-3 • Mặt đất"
 			tasks: [{
@@ -1441,6 +1465,63 @@
 			title: "Way Sign"
 			x: 18.8d
 			y: 15.6d
+		}
+		{
+			description: [
+				"&eDungeon • TKVM Undead&r"
+				"&7Doanh trại xác sống tkvm_undead.&r"
+				"&7ID: &ftkvm_undead:abandoned_barracks&r"
+			]
+			icon: "minecraft:rotten_flesh"
+			id: "0332C133877D4045"
+			shape: "square"
+			subtitle: "Dungeon • TKVM Undead"
+			tasks: [{
+				id: "69D07543A7EABF44"
+				structure: "tkvm_undead:abandoned_barracks"
+				type: "structure"
+			}]
+			title: "Doanh Trại Bỏ Hoang"
+			x: 21.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eCông trình lạ • Sa mạc&r"
+				"&7Biến thể đặc biệt của Towns & Towers.&r"
+				"&7ID: &ftowns_and_towers:mimic_desert&r"
+			]
+			icon: "minecraft:chiseled_sandstone"
+			id: "4897BD866CD90725"
+			shape: "square"
+			subtitle: "Công trình lạ • Sa mạc"
+			tasks: [{
+				id: "427219325EDA5C31"
+				structure: "towns_and_towers:mimic_desert"
+				type: "structure"
+			}]
+			title: "Kim Tự Tháp Giả (Mimic)"
+			x: 21.0d
+			y: 1.3d
+		}
+		{
+			description: [
+				"&eCông trình lạ • Đại dương&r"
+				"&7Biến thể đặc biệt của Towns & Towers.&r"
+				"&7ID: &ftowns_and_towers:wreckage_ocean&r"
+			]
+			icon: "minecraft:dark_oak_planks"
+			id: "6358CC89E123C02A"
+			shape: "square"
+			subtitle: "Công trình lạ • Đại dương"
+			tasks: [{
+				id: "25A419C0EB88DEE7"
+				structure: "towns_and_towers:wreckage_ocean"
+				type: "structure"
+			}]
+			title: "Xác Tàu Đắm Đại Dương"
+			x: 21.0d
+			y: 2.6d
 		}
 	]
 	title: "2. Khám Phá Công Trình"

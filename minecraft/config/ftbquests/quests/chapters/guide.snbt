@@ -81,7 +81,13 @@
 				"- Đặt &e1 mảnh giáp sắt&r vào bàn chế tạo → bấm nút &bPolymorph&r để đổi sang bất kỳ bộ nào trong &a30 bộ Souls/Elden Ring&r."
 				"- Nâng &e+0 → +5&r giữ nguyên model 3D, hiệu ứng gốc và &aEnchant / Tool Leveling&r!"
 			]
-			icon: "fantasy_armor:chess_board_knight_chestplate"
+			icon: {
+				Count: 1
+				id: "fantasy_armor:chess_board_knight_chestplate"
+				tag: {
+					Damage: 0
+				}
+			}
 			id: "12148C2C6BFD0161"
 			subtitle: "Polymorph từ giáp sắt"
 			tasks: [{
@@ -119,5 +125,5 @@
 			y: 1.8d
 		}
 	]
-	title: "1. Khởi Đầu \& Cơ Chế"
+	title: "1. Khởi Đầu  Cơ Chế"
 }

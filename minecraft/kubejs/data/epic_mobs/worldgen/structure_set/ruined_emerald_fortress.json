@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:ruined_emerald_fortress",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 295,
+    "separation": 280,
+    "salt": 1976114084,
+    "frequency": 0.0
+  }
+}
