@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:pendragon_base",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 191,
+    "separation": 170,
+    "salt": 1140742274,
+    "frequency": 0.0
+  }
+}

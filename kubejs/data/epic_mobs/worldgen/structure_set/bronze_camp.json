@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:bronze_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 74,
+    "separation": 60,
+    "salt": 18222095,
+    "frequency": 0.0
+  }
+}

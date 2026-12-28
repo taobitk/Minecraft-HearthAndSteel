@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:sung_srank_dungoen",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 56,
+    "salt": 1935022430
+  }
+}

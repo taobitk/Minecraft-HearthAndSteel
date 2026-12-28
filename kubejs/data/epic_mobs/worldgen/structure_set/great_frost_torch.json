@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:great_frost_torch",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 40,
+    "salt": 14325787
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:frost_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 40,
+    "salt": 28118
+  }
+}

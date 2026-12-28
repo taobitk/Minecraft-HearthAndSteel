@@ -1,0 +1,94 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:vergildeviltower",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:jetstreamsamstructure",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:peakolympusarena",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:raiden_deatharena",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:ruinedvangaurdportals",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:sekiroashinacastlestructure",
+      "weight": 1
+    },
+    {
+      "structure": "efnbossesvjakr:theknave_scattered_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:arena",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:bronzer_arena",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:emerald_fortress",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:pendragon_base",
+      "weight": 1
+    },
+    {
+      "structure": "epic_mobs:ruined_emerald_fortress",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:heavenly_challenger",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:heavenly_conqueror",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:bandit_village",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:mechanical_nest",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:thornborn_towers",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:foundry",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:keep_kayra",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise:shiraz_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1847302951,
+    "spacing": 64,
+    "separation": 40,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 16
+    }
+  }
+}

@@ -10,13 +10,11 @@
 	quests: [
 		{
 			id: "1621F31CCB6D353F"
-			rewards: [
-				{
-					id: "4F53A87B8CBB45FC"
-					item: "kubejs:common_scroll"
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "4F53A87B8CBB45FC"
+				item: "kubejs:common_scroll"
+				type: "item"
+			}]
 			subtitle: "Nhận 1 Common Scroll khởi đầu (Giáp Da đã mặc sẵn khi vào game)"
 			tasks: [{
 				id: "679DC29481EAD27B"
@@ -493,6 +491,643 @@
 			title: "Kratos (LA)"
 			x: 8.8d
 			y: 7.0d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Nơi triệu hồi Vergil (LA).&r"
+				"&7ID: &fefnbossesvjakr:vergildeviltower&r"
+			]
+			icon: "efn:yamato_dmc_in_sheath"
+			id: "641FE83C7A1DEEE5"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "6F98DD99A7452859"
+				structure: "efnbossesvjakr:vergildeviltower"
+				type: "structure"
+			}]
+			title: "Tháp Quỷ Vergil"
+			x: 11.4d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Nơi triệu hồi Raiden (LA).&r"
+				"&7ID: &fefnbossesvjakr:raiden_deatharena&r"
+			]
+			icon: "efn:hf_murasama"
+			id: "1556A942FACB2905"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "08457FE56D18ACBA"
+				structure: "efnbossesvjakr:raiden_deatharena"
+				type: "structure"
+			}]
+			title: "Đấu Trường Tử Thần Raiden"
+			x: 11.4d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Nơi triệu hồi Jetstream Sam (LA).&r"
+				"&7ID: &fefnbossesvjakr:jetstreamsamstructure&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:netherite_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "41D25F681A6A86C0"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "3D516CB174115774"
+				structure: "efnbossesvjakr:jetstreamsamstructure"
+				type: "structure"
+			}]
+			title: "Đấu Trường Jetstream Sam"
+			x: 11.4d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Nơi triệu hồi Sung Jin-Woo (LA).&r"
+				"&7ID: &fefnbossesvjakr:sung_srank_dungoen&r"
+			]
+			icon: "minecraft:echo_shard"
+			id: "49F1F251245510FD"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "2EB3FE64388E9022"
+				structure: "efnbossesvjakr:sung_srank_dungoen"
+				type: "structure"
+			}]
+			title: "Hầm Ngục Hạng S (Sung)"
+			x: 11.4d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Nơi triệu hồi The Knave (LA).&r"
+				"&7ID: &fefnbossesvjakr:theknave_scattered_ruins&r"
+			]
+			icon: "efn:crimson_moon"
+			id: "50BEA79133FB9E8F"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "4719B41057257A16"
+				structure: "efnbossesvjakr:theknave_scattered_ruins"
+				type: "structure"
+			}]
+			title: "Phế Tích The Knave"
+			x: 11.4d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • EFN&r"
+				"&7Đấu trường của Kratos (LA).&r"
+				"&7ID: &fefnbossesvjakr:peakolympusarena&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:netherite_axe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "26E6B12CD392A753"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • EFN"
+			tasks: [{
+				id: "10796AC1F068F82E"
+				structure: "efnbossesvjakr:peakolympusarena"
+				type: "structure"
+			}]
+			title: "Đỉnh Olympus (Kratos)"
+			x: 11.4d
+			y: 7.0d
+		}
+		{
+			description: [
+				"&eCông trình Boss • EFN&r"
+				"&7Khu vực boss EFN Bosses.&r"
+				"&7ID: &fefnbossesvjakr:sekiroashinacastlestructure&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:iron_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "05B5190B1503485D"
+			shape: "hexagon"
+			subtitle: "Công trình Boss • EFN"
+			tasks: [{
+				id: "3BB3071A5512519F"
+				structure: "efnbossesvjakr:sekiroashinacastlestructure"
+				type: "structure"
+			}]
+			title: "Thành Ashina (Sekiro)"
+			x: 11.4d
+			y: 8.4d
+		}
+		{
+			description: [
+				"&eCông trình Boss • EFN&r"
+				"&7Khu vực boss EFN Bosses.&r"
+				"&7ID: &fefnbossesvjakr:soulsoftheabyssfallinruin&r"
+			]
+			icon: "minecraft:crying_obsidian"
+			id: "721E3A764A0ABC72"
+			shape: "hexagon"
+			subtitle: "Công trình Boss • EFN"
+			tasks: [{
+				id: "645812847FB0ABDB"
+				structure: "efnbossesvjakr:soulsoftheabyssfallinruin"
+				type: "structure"
+			}]
+			title: "Phế Tích Vực Thẳm"
+			x: 11.4d
+			y: 9.8d
+		}
+		{
+			description: [
+				"&eCông trình Boss • EFN&r"
+				"&7Khu vực boss EFN Bosses.&r"
+				"&7ID: &fefnbossesvjakr:ruinedvangaurdportals&r"
+			]
+			icon: "minecraft:obsidian"
+			id: "44A8EC69A814B084"
+			shape: "hexagon"
+			subtitle: "Công trình Boss • EFN"
+			tasks: [{
+				id: "2AD468FE6FAA5040"
+				structure: "efnbossesvjakr:ruinedvangaurdportals"
+				type: "structure"
+			}]
+			title: "Cổng Tiền Phong Đổ Nát"
+			x: 11.4d
+			y: 11.2d
+		}
+		{
+			description: [
+				"&eĐền Boss • Essence&r"
+				"&7Nơi chạm trán The Enlightened One.&r"
+				"&7ID: &fessence:temple_of_enlightenment&r"
+			]
+			icon: {
+				Count: 1
+				id: "essence:enlightened_staff"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "56AF74207A6DF181"
+			shape: "hexagon"
+			subtitle: "Đền Boss • Essence"
+			tasks: [{
+				id: "7D2E77B65D4D4DAC"
+				structure: "essence:temple_of_enlightenment"
+				type: "structure"
+			}]
+			title: "Đền Giác Ngộ (Essence)"
+			x: 13.6d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Essence&r"
+				"&7Nơi chạm trán Withered Slave Knight.&r"
+				"&7ID: &fessence:fortress_of_withered&r"
+			]
+			icon: {
+				Count: 1
+				id: "essence:withered_greataxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "47CD6463DCBE5348"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Essence"
+			tasks: [{
+				id: "7EC947AE4BF59455"
+				structure: "essence:fortress_of_withered"
+				type: "structure"
+			}]
+			title: "Pháo Đài Khô Héo (Nether)"
+			x: 13.6d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • Epic Mobs&r"
+				"&7Đấu trường chiến đấu Epic Mobs.&r"
+				"&7ID: &fepic_mobs:arena&r"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:iron_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "33312F004A2A110A"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • Epic Mobs"
+			tasks: [{
+				id: "1C1C74F93430A24A"
+				structure: "epic_mobs:arena"
+				type: "structure"
+			}]
+			title: "Đấu Trường Chung (Epic Mobs)"
+			x: 13.6d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • Epic Mobs&r"
+				"&7Nơi chạm trán Bronze Champion.&r"
+				"&7ID: &fepic_mobs:bronzer_arena&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:bronzeaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "5E649083B67C6164"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • Epic Mobs"
+			tasks: [{
+				id: "79CE536BC929E397"
+				structure: "epic_mobs:bronzer_arena"
+				type: "structure"
+			}]
+			title: "Đấu Trường Đồng (Bronzer)"
+			x: 13.6d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&eĐấu trường Boss • Epic Mobs&r"
+				"&7Nơi chạm trán Dragon Huntress: Infernal.&r"
+				"&7ID: &fepic_mobs:infernal_arena&r"
+			]
+			icon: "epic_mobs:trailblaze"
+			id: "5FA536BC692BB08E"
+			shape: "hexagon"
+			subtitle: "Đấu trường Boss • Epic Mobs"
+			tasks: [{
+				id: "1B87287D2FE49F3A"
+				structure: "epic_mobs:infernal_arena"
+				type: "structure"
+			}]
+			title: "Đấu Trường Địa Ngục (Infernal)"
+			x: 13.6d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Epic Mobs&r"
+				"&7Khu vực băng của Frost Knight / Marshal.&r"
+				"&7ID: &fepic_mobs:frostminicastle&r"
+			]
+			icon: "epic_mobs:frost_reaver"
+			id: "6CA3C800D4DDFBE8"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Epic Mobs"
+			tasks: [{
+				id: "665D0A6D86B4F661"
+				structure: "epic_mobs:frostminicastle"
+				type: "structure"
+			}]
+			title: "Lâu Đài Băng Nhỏ (Frost)"
+			x: 13.6d
+			y: 7.0d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Epic Mobs&r"
+				"&7Căn cứ phe Emerald / General Phoenix.&r"
+				"&7ID: &fepic_mobs:emerald_fortress&r"
+			]
+			icon: "epic_mobs:emerald_machete"
+			id: "097107C6E4D0BFE6"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Epic Mobs"
+			tasks: [{
+				id: "7F3E515E8A0A8423"
+				structure: "epic_mobs:emerald_fortress"
+				type: "structure"
+			}]
+			title: "Pháo Đài Ngọc Lục Bảo"
+			x: 13.6d
+			y: 8.4d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Epic Mobs&r"
+				"&7Biến thể đổ nát của Emerald Fortress.&r"
+				"&7ID: &fepic_mobs:ruined_emerald_fortress&r"
+			]
+			icon: "minecraft:mossy_stone_bricks"
+			id: "52BFD3D1C09433F9"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Epic Mobs"
+			tasks: [{
+				id: "4500940BDC5AC021"
+				structure: "epic_mobs:ruined_emerald_fortress"
+				type: "structure"
+			}]
+			title: "Pháo Đài Ngọc Đổ Nát"
+			x: 13.6d
+			y: 9.8d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Epic Mobs&r"
+				"&7Khu vực của Tech Knight.&r"
+				"&7ID: &fepic_mobs:tech_warehouse&r"
+			]
+			icon: "efn:exsiliumgladius"
+			id: "0CD1B236EC129822"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Epic Mobs"
+			tasks: [{
+				id: "6862C30192A9085E"
+				structure: "epic_mobs:tech_warehouse"
+				type: "structure"
+			}]
+			title: "Nhà Kho Công Nghệ (Tech)"
+			x: 13.6d
+			y: 11.2d
+		}
+		{
+			description: [
+				"&ePháo đài Boss • Epic Mobs&r"
+				"&7Căn cứ hiệp sĩ Epic Mobs.&r"
+				"&7ID: &fepic_mobs:pendragon_base&r"
+			]
+			icon: {
+				Count: 1
+				id: "epic_mobs:knightsword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "4DE1A1AA11217944"
+			shape: "hexagon"
+			subtitle: "Pháo đài Boss • Epic Mobs"
+			tasks: [{
+				id: "72603E9A250587B4"
+				structure: "epic_mobs:pendragon_base"
+				type: "structure"
+			}]
+			title: "Căn Cứ Pendragon"
+			x: 13.6d
+			y: 12.6d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Doanh trại phe Bronze Order.&r"
+				"&7ID: &fepic_mobs:bronze_barack&r"
+			]
+			icon: "minecraft:raw_copper"
+			id: "7C326C551F53F19F"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "31CA358E4B46980D"
+				structure: "epic_mobs:bronze_barack"
+				type: "structure"
+			}]
+			title: "Doanh Trại Đồng"
+			x: 15.8d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Trại đóng quân phe Bronze Order.&r"
+				"&7ID: &fepic_mobs:bronze_camp&r"
+			]
+			icon: "minecraft:campfire"
+			id: "3582FE71649C0B12"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "62FD433B5023D6D6"
+				structure: "epic_mobs:bronze_camp"
+				type: "structure"
+			}]
+			title: "Trại Lính Đồng"
+			x: 15.8d
+			y: 1.4d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Tàn tích trại Bronze Order.&r"
+				"&7ID: &fepic_mobs:bronze_camp_destroyed&r"
+			]
+			icon: "minecraft:soul_campfire"
+			id: "382FB09CC99211CE"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "5B59C19374E65FD1"
+				structure: "epic_mobs:bronze_camp_destroyed"
+				type: "structure"
+			}]
+			title: "Trại Đồng Bị Phá"
+			x: 15.8d
+			y: 2.8d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Chòi tín hiệu phe Bronze Order.&r"
+				"&7ID: &fepic_mobs:bronze_signal&r"
+			]
+			icon: "minecraft:copper_block"
+			id: "18F57B7D55E1DBDA"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "10812A6F77AAD66F"
+				structure: "epic_mobs:bronze_signal"
+				type: "structure"
+			}]
+			title: "Trạm Tín Hiệu Đồng"
+			x: 15.8d
+			y: 4.2d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Doanh trại phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_barack&r"
+			]
+			icon: "minecraft:packed_ice"
+			id: "748F75732C5A4FB8"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "7049164F250BAD6B"
+				structure: "epic_mobs:frost_barack"
+				type: "structure"
+			}]
+			title: "Doanh Trại Băng"
+			x: 15.8d
+			y: 5.6d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Căn cứ phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_base&r"
+			]
+			icon: "minecraft:blue_ice"
+			id: "495B97C2CA5738D6"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "4F04FC6A08C517C7"
+				structure: "epic_mobs:frost_base"
+				type: "structure"
+			}]
+			title: "Căn Cứ Băng"
+			x: 15.8d
+			y: 7.0d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Trại đóng quân phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_camp&r"
+			]
+			icon: "minecraft:snow_block"
+			id: "0859770D6004E559"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "202AABA0B1AD9F72"
+				structure: "epic_mobs:frost_camp"
+				type: "structure"
+			}]
+			title: "Trại Lính Băng"
+			x: 15.8d
+			y: 8.4d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Công trình nghỉ chân phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_tavern&r"
+			]
+			icon: "minecraft:spruce_planks"
+			id: "0DAB06F570B1BD04"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "67A4AD2BE42BAFF5"
+				structure: "epic_mobs:frost_tavern"
+				type: "structure"
+			}]
+			title: "Quán Rượu Băng"
+			x: 15.8d
+			y: 9.8d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Tháp canh phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_tower&r"
+			]
+			icon: "minecraft:ice"
+			id: "2BA61401BE6BA1E2"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "5DA34CAD5B6E0EDF"
+				structure: "epic_mobs:frost_tower"
+				type: "structure"
+			}]
+			title: "Tháp Canh Băng"
+			x: 15.8d
+			y: 11.2d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Đài lửa nhỏ phe Frost.&r"
+				"&7ID: &fepic_mobs:frost_torch&r"
+			]
+			icon: "minecraft:soul_lantern"
+			id: "2206B7D87F5E70FF"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "37B1BB95E7EBC1F6"
+				structure: "epic_mobs:frost_torch"
+				type: "structure"
+			}]
+			title: "Đài Lửa Băng"
+			x: 15.8d
+			y: 12.6d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Đài lửa lớn phe Frost.&r"
+				"&7ID: &fepic_mobs:great_frost_torch&r"
+			]
+			icon: "minecraft:soul_torch"
+			id: "316E265675D436E7"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "613879A400AD6C71"
+				structure: "epic_mobs:great_frost_torch"
+				type: "structure"
+			}]
+			title: "Đại Đài Lửa Băng"
+			x: 15.8d
+			y: 14.0d
+		}
+		{
+			description: [
+				"&eTiền đồn • Epic Mobs&r"
+				"&7Trại lính Epic Mobs.&r"
+				"&7ID: &fepic_mobs:irencamp&r"
+			]
+			icon: "minecraft:iron_bars"
+			id: "417A698C76D42B2C"
+			shape: "square"
+			subtitle: "Tiền đồn • Epic Mobs"
+			tasks: [{
+				id: "72488E2142CE1169"
+				structure: "epic_mobs:irencamp"
+				type: "structure"
+			}]
+			title: "Trại Lính Sắt (Iren)"
+			x: 15.8d
+			y: 15.4d
 		}
 	]
 	title: "3. Hành Trình Săn Boss"

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:irencamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 75,
+    "separation": 61,
+    "salt": 2097226816,
+    "frequency": 0.0
+  }
+}

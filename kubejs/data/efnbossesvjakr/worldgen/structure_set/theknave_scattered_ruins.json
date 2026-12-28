@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "efnbossesvjakr:theknave_scattered_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 170,
+    "separation": 130,
+    "salt": 1519486809,
+    "frequency": 0.0
+  }
+}

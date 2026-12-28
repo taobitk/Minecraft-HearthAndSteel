@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "epic_mobs:bronzer_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 118,
+    "separation": 105,
+    "salt": 696515506,
+    "frequency": 0.0
+  }
+}
