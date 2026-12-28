@@ -1,8 +1,3 @@
-<!--
-	⚠ This file was generated automatically ⚠
-	You should remove this comment if you want to modify this file or "/biggerstacks quicksetup" will overwrite it without warning
-	[[1000000000 1000000000 1000000000]]
--->
 <ruleset>
 	<rule stacksize="1000000000">
 		<condition>id = minecraft:enchanted_book</condition>
@@ -13,6 +8,9 @@
 			<condition>id = minecraft:splash_potion</condition>
 			<condition>id = minecraft:lingering_potion</condition>
 		</or>
+	</rule>
+	<rule stacksize="1000000000">
+		<condition>class instanceof net.minecraft.world.item.ArmorItem</condition>
 	</rule>
 	<rule stacksize="1000000000">
 		<condition>stacksize gt 1</condition>

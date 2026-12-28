@@ -8,14 +8,21 @@
 // -----------------------------------------------------------------
 
 ; (function () {
-    const KEYS = ['statEssence', 'hunter_origin_data', 'boss_first_kills'];
+    const COMPOUND_KEYS = ['statEssence', 'hunter_origin_data', 'boss_first_kills'];
+    const BOOL_KEYS = ['received_recipe_codex'];
 
     function copyKeys(src, dst) {
         if (!src || !dst) return;
-        for (let i = 0; i < KEYS.length; i++) {
-            let k = KEYS[i];
+        for (let i = 0; i < COMPOUND_KEYS.length; i++) {
+            let k = COMPOUND_KEYS[i];
             if (src.contains(k, 10)) {
                 dst.put(k, src.getCompound(k).copy());
+            }
+        }
+        for (let j = 0; j < BOOL_KEYS.length; j++) {
+            let bk = BOOL_KEYS[j];
+            if (src.getBoolean(bk)) {
+                dst.putBoolean(bk, true);
             }
         }
     }
