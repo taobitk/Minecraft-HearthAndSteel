@@ -123,11 +123,19 @@
                 // 1. Prefer off-hand if it's a matching Fantasy Armor piece
                 let off = player.getOffHandItem();
                 if (off && !off.isEmpty() && off.id.startsWith('fantasy_armor:') && getTier(off) === required) {
-                    applyTierUpgrade(off, targetTier);
+                    if (off.getCount() > 1) {
+                        let single = off.copy();
+                        single.setCount(1);
+                        applyTierUpgrade(single, targetTier);
+                        off.shrink(1);
+                        player.give(single);
+                    } else {
+                        applyTierUpgrade(off, targetTier);
+                    }
                     if (!player.isCreative()) event.item.shrink(1);
                     player.playSound('minecraft:block.anvil.use', 0.9, 1.0 + targetTier * 0.08);
                     player.playSound('minecraft:entity.player.levelup', 0.6, 1.2);
-                    player.displayClientMessage(Text.of('§a✦ Đã cường hóa mảnh tay phụ lên ' + TIER_META[targetTier].label + '!'), true);
+                    player.displayClientMessage(Text.of('§a✦ Đã cường hóa 1 mảnh tay phụ lên ' + TIER_META[targetTier].label + '!'), true);
                     event.cancel();
                     return;
                 }
