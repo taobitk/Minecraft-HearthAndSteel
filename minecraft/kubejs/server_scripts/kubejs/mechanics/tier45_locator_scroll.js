@@ -28,7 +28,6 @@
         { id: 'betteroceanmonuments:ocean_monument', name: 'Đền Đại Dương', tier: 4 },
         { id: 'illagerinvasion:illager_fort', name: 'Pháo Đài Illager', tier: 4 },
         { id: 'illagerinvasion:illusioner_tower', name: 'Tháp Ảo Thuật', tier: 4 },
-        { id: 'dungeons_arise:illager_hall', name: 'Đại Sảnh Illager', tier: 4 },
         { id: 'dungeons_arise:bandit_village', name: 'Làng Thảo Khấu', tier: 4 },
         { id: 'dungeons_arise:heavenly_challenger', name: 'Tàu Bay Challenger', tier: 4 },
         { id: 'dungeons_arise:heavenly_conqueror', name: 'Tàu Bay Conqueror', tier: 4 },

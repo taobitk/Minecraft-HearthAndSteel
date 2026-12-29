@@ -634,40 +634,6 @@
 		}
 		{
 			description: [
-				"&eBậc 1-2 • Thảo nguyên&r"
-				"&7ID: &fdungeons_arise:small_prairie_house&r"
-			]
-			icon: "minecraft:oak_planks"
-			id: "2926A350E5AD3B73"
-			subtitle: "Bậc 1-2 • Thảo nguyên"
-			tasks: [{
-				id: "59918A313657A8A8"
-				structure: "dungeons_arise:small_prairie_house"
-				type: "structure"
-			}]
-			title: "Small Prairie House"
-			x: 11.6d
-			y: 6.5d
-		}
-		{
-			description: [
-				"&eBậc 1-2 • Đảo nấm / Rừng&r"
-				"&7ID: &fdungeons_arise:giant_mushroom&r"
-			]
-			icon: "minecraft:brown_mushroom_block"
-			id: "085922F875045700"
-			subtitle: "Bậc 1-2 • Đảo nấm / Rừng"
-			tasks: [{
-				id: "7C082BA6D9EF03F0"
-				structure: "dungeons_arise:giant_mushroom"
-				type: "structure"
-			}]
-			title: "Giant Mushroom"
-			x: 11.6d
-			y: 7.8d
-		}
-		{
-			description: [
 				"&eBậc 1-2 • Mặt đất&r"
 				"&7ID: &fdungeons_arise:greenwood_pub&r"
 			]
