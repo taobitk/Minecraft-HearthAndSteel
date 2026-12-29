@@ -18,6 +18,8 @@
 !/e2e_test/README.md
 !/e2e_test/run_e2e.py
 !/e2e_test/sync_server.py
+!/e2e_test/run_squad_pathing.py
+!/e2e_test/squad_pathing_cases.js
 
 # Allow traversing into minecraft/ then ignore everything inside except whitelisted dirs
 !minecraft/
