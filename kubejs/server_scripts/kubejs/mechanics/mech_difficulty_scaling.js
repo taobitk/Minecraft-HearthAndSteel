@@ -199,6 +199,7 @@
         let bonuses = calculateDayBonuses(day);
 
         // 1. Cập nhật Máu tối đa (Max HP) bằng AttributeModifier (Chỉ cập nhật khi giá trị thay đổi)
+        // Dùng cờ persistentData 'hs_day_scaled_init' để không bao giờ hồi đầy máu quái khi chunk reload (transient modifier không lưu NBT)
         let hpAttr = entity.getAttribute('minecraft:generic.max_health');
         if (hpAttr) {
             let existingMod = hpAttr.getModifier(DAY_HP_UUID);
@@ -206,10 +207,17 @@
                 hpAttr.removeModifier(DAY_HP_UUID);
                 if (bonuses.hp > 0) {
                     hpAttr.addTransientModifier(new AttributeModifier(DAY_HP_UUID, 'Day Scaling HP Bonus', bonuses.hp, Operation.ADDITION));
-                    // Chỉ hồi đầy máu lần đầu tiên khi quái mới sinh ra
-                    if (!existingMod) {
+                    let pData = entity.persistentData;
+                    let alreadyScaled = pData && pData.getBoolean('hs_day_scaled_init');
+                    if (!existingMod && !alreadyScaled) {
                         entity.health = hpAttr.getValue();
                     }
+                    if (pData) {
+                        pData.putBoolean('hs_day_scaled_init', true);
+                    }
+                }
+                if (entity.health > hpAttr.getValue()) {
+                    entity.health = hpAttr.getValue();
                 }
             }
         }

@@ -99,7 +99,7 @@
         2: ["epicfight:impact_guard", "epicfight:parrying", "epicfight:adaptive_skin", "epicfight:death_harvest", "wom:buster_parade", "wom:perfect_bulwark", "wom:arrow_tenacity", "wom:back_and_forth", "wom:shooting_style", "epicfight_dd:honor_guard", "epicfight_dd:reciprocal", "combat_evolution:shield_counter"],
         3: ["epicfight:catharsis", "wom:adrenaline", "wom:pain_anticipation", "wom:avatar_of_might", "epicfight:berserker", "epicfight:bonebreaker", "epicfight:emergency_escape", "epicfight:endurance", "epicfightx:combat_mastery_i", "epicfightx:combat_mastery_ii", "efn:efn_dodge", "efn:efn_parry", "efn:parry_master", "efn:precise_parry", "efn:mortal_blade", "cdmoveset:bloodwolf", "cdmoveset:fatalfalsh", "wom:counter_attack", "wom:shulker_cloak", "wom:soul_protection", "wom:vengeful_parry", "wom:aqua_maneuvre", "wom:natural_sprinter", "wom:spider_techniques", "epicfight:technician", "epicfight_dd:air_dash", "epicfight_dd:heated_steps", "epicfight_dd:divine_punishment", "epicfight_awaken:focused_strike", "epicfight_awaken:rhythmic_endurance"],
         4: ["epicfight:forbidden_strength", "epicfight:vengeance", "epicfight:hypervitality", "efn:stomp", "efn:execution", "wom:lunatic_vivacity", "wom:all_eyes_on_me", "wom:all_eyes_on_you", "wom:voodoo_magic", "wom:latent_retribution", "wom:manipulator", "epicfight:swordmaster", "wom:ender_obscuris", "wom:ender_step", "wom:shadow_step", "wom:proximity_exploiter", "epicfight_dd:final_strength", "epicfight_dd:outlasting", "epicfight_dd:rapid_retreat", "epicfight_dd:unstoppable", "epicfight_awaken:revitalize", "epicfight_awaken:indestructible"],
-        5: ["epicfight:phantom_ascent", "epicfight:meteor_slam", "wom:dancing_blade", "wom:heart_shield", "wom:inner_growth", "wom:critical_knowledge", "wom:lethal_focus", "wom:mindset", "wom:dopamine", "wom:meditation", "epicfight:adrenaline_fiend", "wom:vampirize", "parry_true_damage:true_riposte", "epicfight_dd:gorged_bulwark", "epicfight_awaken:unyielding_will", "epicfight_awaken:vulnerability_strike", "epicfight_awaken:thunder_punishment"]
+        5: ["epicfight:phantom_ascent", "epicfight:meteor_slam", "wom:dancing_blade", "wom:heart_shield", "wom:inner_growth", "wom:critical_knowledge", "wom:lethal_focus", "wom:mindset", "wom:dopamine", "wom:meditation", "epicfight:adrenaline_fiend", "wom:vampirize", "parry_true_damage:true_riposte", "epicfight_awaken:unyielding_will", "epicfight_awaken:vulnerability_strike", "epicfight_awaken:thunder_punishment"]
     };
 
     // T4 drops T3-tier (mid-game diamond/iron) weapons; T5 and T3 drop NO weapons.
@@ -355,16 +355,17 @@
      * Apply sqrt diminishing-returns resource budgets + hard-capped progression budgets.
      * Also callable directly in tests with a synthetic structKey override.
      */
-    global.applyBudgetLootToList = (server, loot, tier, isTreasure, tableId, posX, posZ, overrideKey, overrideEstChests) => {
+    global.applyBudgetLootToList = (server, loot, tier, isTreasure, tableId, posX, posZ, overrideKey, overrideEstChests, dimId) => {
         applyStaticExtras(loot, tier, isTreasure);
 
         let prefix = getStructPrefix(tableId, tier);
         let estChests = (overrideEstChests !== undefined && overrideEstChests > 0)
             ? overrideEstChests
             : getEstChests(prefix, tier);
+        let dim = dimId ? String(dimId) : 'minecraft:overworld';
         let key = overrideKey
             ? String(overrideKey)
-            : (prefix + '@' + Math.floor((posX || 0) / 128) + ',' + Math.floor((posZ || 0) / 128));
+            : (dim + '|' + prefix + '@' + Math.floor((posX || 0) / 128) + ',' + Math.floor((posZ || 0) / 128));
 
         let b = BUDGETS[tier];
         if (!b) return;
@@ -372,13 +373,17 @@
         let st = getOrCreateState(server, key);
         let opened = st.getInt('opened') + 1;
         let remaining = Math.max(1, estChests - opened + 1);
-        let skillCur = st.getInt('skillbooks');
+        // Isolate per-tier counters so structures containing both T4 & T5 chests never steal each other's quotas
+        let skillKey = 'skillbooks_t' + tier;
+        let bossLocKey = 'bossLocators_t' + tier;
+        let essKey = 'essences_t' + tier;
+        let skillCur = st.getInt(skillKey);
         let coreCur = st.getInt('coreBooks');
         let scrollCur = st.getInt('scrolls');
         let mythicCur = st.getInt('mythicScrolls');
         let locCur = st.getInt('locators');
-        let bossLocCur = st.getInt('bossLocators');
-        let essCur = st.getInt('essences');
+        let bossLocCur = st.getInt(bossLocKey);
+        let essCur = st.getInt(essKey);
         let wepCur = st.getInt('weapons');
         let ironCur = st.getInt('ironGiven');
         let goldCur = st.getInt('goldGiven');
@@ -422,22 +427,17 @@
         coreCur += nCore;
 
         // Unlock scroll (common_scroll for T1/T2, ancient_scroll for T3-T5)
-        let nScroll = 0;
-        if (tier === 1) {
-            if (scrollCur < b.scrollMax && Math.random() < b.scrollLucky) nScroll = 1;
-        } else {
-            nScroll = rollCountForBudget(scrollCur, b.scrollMin, b.scrollMax, opened, estChests, isTreasure, b.scrollLucky);
-        }
+        let nScroll = rollCountForBudget(scrollCur, b.scrollMin, b.scrollMax, opened, estChests, isTreasure, b.scrollLucky);
         for (let i = 0; i < nScroll; i++) {
             loot.add(Item.of(b.scrollId, 1));
         }
         scrollCur += nScroll;
 
-        // Mythic scroll (T5: guaranteed 1 per structure; T4: 15% chance per structure)
+        // Mythic scroll (T5: guaranteed 1 + lucky chance for 2nd; T4: 35% chance for 1)
         let nMythic = 0;
         if (b.mythicMax > 0 && mythicCur < b.mythicMax) {
             if (b.mythicMin > 0) {
-                nMythic = rollCountForBudget(mythicCur, b.mythicMin, b.mythicMax, opened, estChests, isTreasure, 0.0);
+                nMythic = rollCountForBudget(mythicCur, b.mythicMin, b.mythicMax, opened, estChests, isTreasure, b.mythicLucky);
             } else if (b.mythicLucky > 0 && (isTreasure || remaining <= 1)) {
                 if (Math.random() < b.mythicLucky) nMythic = 1;
             }
@@ -486,13 +486,13 @@
         }
 
         st.putInt('opened', opened);
-        st.putInt('skillbooks', skillCur);
+        st.putInt(skillKey, skillCur);
         st.putInt('coreBooks', coreCur);
         st.putInt('scrolls', scrollCur);
         st.putInt('mythicScrolls', mythicCur);
         st.putInt('locators', locCur);
-        st.putInt('bossLocators', bossLocCur);
-        st.putInt('essences', essCur);
+        st.putInt(bossLocKey, bossLocCur);
+        st.putInt(essKey, essCur);
         st.putInt('weapons', wepCur);
         st.putInt('ironGiven', ironCur);
         st.putInt('goldGiven', goldCur);
@@ -505,16 +505,18 @@
         loot.clear();
         try {
             let server = ctx.getServer();
-            if (!server) {
+            let bp = ctx.getBlockPos();
+            if (!server || !bp) {
                 applyStaticExtras(loot, tier, isTreasure);
                 return;
             }
             let tableIdObj = ctx.getLootTableId();
             let tableId = tableIdObj ? String(tableIdObj) : '';
-            let bp = ctx.getBlockPos();
-            let px = bp ? Number(bp.getX()) : 0;
-            let pz = bp ? Number(bp.getZ()) : 0;
-            global.applyBudgetLootToList(server, loot, tier, isTreasure, tableId, px, pz, null, 0);
+            let lvl = (typeof ctx.getLevel === 'function') ? ctx.getLevel() : null;
+            let dimId = lvl ? String(lvl.dimension) : 'minecraft:overworld';
+            let px = Number(bp.getX());
+            let pz = Number(bp.getZ());
+            global.applyBudgetLootToList(server, loot, tier, isTreasure, tableId, px, pz, null, 0, dimId);
         } catch (err) {
             console.error('[LootBudgetTracker] Error applying budget loot (falling back to static extras): ' + err);
             if (loot.isEmpty()) applyStaticExtras(loot, tier, isTreasure);
