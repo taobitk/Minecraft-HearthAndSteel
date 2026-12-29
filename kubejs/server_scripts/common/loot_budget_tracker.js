@@ -75,7 +75,7 @@
         "minecraft:woodland_mansion": 4,
         "takesapillage:bastille": 59,
         "takesapillage:pillager_camp": 11
-};
+    };
 
     const TIER_MEDIAN_CHESTS = { 1: 5, 2: 9, 3: 24, 4: 40, 5: 60 };
 
@@ -118,8 +118,8 @@
 
     // Per-structure budgets (hard min & hard max) for progression items
     const BUDGETS = {
-        1: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
-        2: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll',  scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
+        1: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll', scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
+        2: { skillMin: 2, skillMax: 3, coreMin: 0, coreMax: 0, scrollId: 'kubejs:common_scroll', scrollMin: 2, scrollMax: 3, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 0, essMax: 0, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
         3: { skillMin: 1, skillMax: 2, coreMin: 2, coreMax: 3, scrollId: 'kubejs:ancient_scroll', scrollMin: 2, scrollMax: 4, scrollLucky: 0.50, locMin: 1, locMax: 1, bossLocId: null, bossLocMin: 0, bossLocMax: 0, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 0, mythicMax: 0, mythicLucky: 0.00 },
         4: { skillMin: 1, skillMax: 1, coreMin: 4, coreMax: 5, scrollId: 'kubejs:ancient_scroll', scrollMin: 3, scrollMax: 5, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: 'kubejs:epic_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 1, wepMax: 1, mythicMin: 0, mythicMax: 1, mythicLucky: 0.35 },
         5: { skillMin: 1, skillMax: 1, coreMin: 6, coreMax: 7, scrollId: 'kubejs:ancient_scroll', scrollMin: 4, scrollMax: 6, scrollLucky: 0.50, locMin: 0, locMax: 0, bossLocId: 'kubejs:legend_boss_locator_scroll', bossLocMin: 1, bossLocMax: 1, essMin: 1, essMax: 1, wepMin: 0, wepMax: 0, mythicMin: 1, mythicMax: 2, mythicLucky: 0.40 }
@@ -127,10 +127,10 @@
 
     // Per-structure diminishing-returns resource budgets: [base, refChests, minMult, maxMult]
     const RES_BUDGETS = {
-        2: { iron: [15, 10, 0.80, 1.80], gold: [3,  10, 0.80, 1.80], cIron: null,                     cGold: null },
-        3: { iron: [30, 25, 0.75, 1.85], gold: [24, 25, 0.75, 1.85], cIron: [1, 25, 0.50, 2.00],      cGold: null },
-        4: { iron: [55, 35, 0.70, 1.65], gold: [50, 35, 0.70, 1.65], cIron: [3, 35, 0.50, 1.80],      cGold: [2, 35, 0.50, 1.80] },
-        5: { iron: [75, 45, 0.80, 1.55], gold: [85, 45, 0.80, 1.55], cIron: [4, 45, 0.70, 1.75],      cGold: [6, 45, 0.70, 1.55] }
+        2: { iron: [15, 10, 0.80, 1.80], gold: [3, 10, 0.80, 1.80], cIron: null, cGold: null },
+        3: { iron: [30, 25, 0.75, 1.85], gold: [24, 25, 0.75, 1.85], cIron: [1, 25, 0.50, 2.00], cGold: null },
+        4: { iron: [55, 35, 0.70, 1.65], gold: [50, 35, 0.70, 1.65], cIron: [3, 35, 0.50, 1.80], cGold: [2, 35, 0.50, 1.80] },
+        5: { iron: [75, 45, 0.80, 1.55], gold: [85, 45, 0.80, 1.55], cIron: [4, 45, 0.70, 1.75], cGold: [6, 45, 0.70, 1.55] }
     };
 
     const scaledBudget = (cfg, chests) => {
@@ -275,8 +275,8 @@
             addLoot(loot, 'minecraft:melon_seeds', rnd(1, 2), 0.30);
             addLoot(loot, 'minecraft:lead', rnd(1, 2), 0.20);
             addLoot(loot, 'minecraft:saddle', 1, 0.10);
-            addLoot(loot, 'minecraft:redstone', rnd(2, 4), 0.15);
-            addLoot(loot, 'minecraft:lapis_lazuli', rnd(2, 4), 0.15);
+            addLoot(loot, 'minecraft:redstone', rnd(3, 6), 0.40);
+            addLoot(loot, 'minecraft:lapis_lazuli', rnd(3, 6), 0.40);
             addLoot(loot, 'minecraft:iron_nugget', rnd(1, 2), 0.15);
             addLoot(loot, 'minecraft:gold_nugget', 1, 0.05);
             if (Math.random() < 0.30) loot.add(Item.of('minecraft:enchanted_book').enchant(pick(EXTRA_ENCHANT_T1_2), 1));
