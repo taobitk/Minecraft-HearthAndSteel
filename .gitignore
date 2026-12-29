@@ -26,6 +26,7 @@
 /minecraft/*
 
 # Whitelisted modpack directories
+!minecraft/.gitignore
 !minecraft/mods/
 !minecraft/config/
 !minecraft/kubejs/
