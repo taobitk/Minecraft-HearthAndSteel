@@ -1,0 +1,31 @@
+# Ignore everything in player's minecraft/ folder except tracked modpack folders
+/*
+
+!.gitignore
+!mods/
+!config/
+!kubejs/
+!easy_npc/
+!CustomSkinLoader/
+
+# Exclude runtime backups/caches inside easy_npc (custom skins live in config/easy_npc/skin/)
+/easy_npc/backup/
+/easy_npc/cache/
+
+# Inside CustomSkinLoader, track ONLY config + LocalSkin (exclude caches, logs, client ID, core jar)
+/CustomSkinLoader/*
+!/CustomSkinLoader/CustomSkinLoader.json
+!/CustomSkinLoader/LocalSkin/
+
+# Exclude local runtime/session files inside config/
+/config/jei/world/local/
+/config/spark/activity.json
+/config/oculus.properties
+/config/packetfixer.properties
+
+# Safety ignores anywhere inside tracked folders
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
