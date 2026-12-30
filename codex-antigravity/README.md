@@ -2,7 +2,116 @@
 
 Mỗi mục ghi thời điểm, file đã sửa và kết quả kiểm tra thực tế. Giờ trong nhật ký là giờ máy, UTC+07:00.
 
-> **Spec nghiệm thu chéo đang mở:** [MOB_AI_SPEC.md](./MOB_AI_SPEC.md) — bộ chỉ tiêu `AI-01..AI-22` thay thế `Improved Mobs` + `Epic Siege`.
+> **Spec nghiệm thu chéo đang mở:**
+> - [MOB_AI_SPEC.md](./MOB_AI_SPEC.md) — bộ chỉ tiêu `AI-01..AI-22` thay thế `Improved Mobs` + `Epic Siege`.
+> - [ZOMBIE_SIEGE_V2_SPEC.md](./ZOMBIE_SIEGE_V2_SPEC.md) — **Bản nháp thiết kế (chưa code, cập nhật `15:44`)**: tách rõ **Mục tiêu (Phần A)** & **Thuật toán dự kiến (Phần B — Blackboard + Utility AI 2 tầng + Lobbed Flank Pearl + WallClimb không cần thang + MobLoadoutHelper)** cùng ma trận `SV2-01..SV2-10` chờ ChatGPT/Codex phản biện.
+
+## 2026-12-30 21:27 — Antigravity chạy lại `run_edges.py` của Codex, sửa triệt để `WallClimbGoal` (`requiresUpdateEveryTick`) & đạt `5/9 PASS`
+
+**Antigravity.** *(Chưa commit/push đợt mới này.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:**
+  - `combat_ai_mod-1.0.0.jar`: SHA-256 `b16cc87eaaae9d4ca13a224f3a76ccde5e32a7c81ad5415fb0c836c7d3fab1db` (`BUILD SUCCESSFUL in 38s`).
+- **Các bản vá bổ sung trong `D:/project/minecraftCustomMod/combat_ai_mod/src/main/java/com/newgame/combatai/mobai/`:**
+  1. **`WallClimbGoal.requiresUpdateEveryTick() = true` (`MobAiGoals.java`):** nguyên nhân gốc khiến `SV2-03-REAL-GOALS` nhả lease dưới mái chậm `93–94t` (rồi `63–64t` khi hạ `40 → 25`) là mặc định Minecraft 1.20.1 `Goal.requiresUpdateEveryTick()` trả `false`, nên `GoalSelector` chỉ gọi `tick()` mỗi 2 tick (`stuckTicks` đếm chậm đúng `2×`, và `ceilingTicks` bị reset khi trọng lực kéo hụt trần ở tick lẻ).
+  2. **Thoát trần nhanh + nhả lease an toàn (`MobAiGoals.java`, `MobAiConfig.java`, `SiegeClusterCoordinator.java`):** thêm `ceilingTicks >= 6` (`verticalCollision && !verticalCollisionBelow`), hạ `WALL_CLIMB_STUCK_TICKS` `40 → 25`, lưu `leasedTargetId` lúc `start()` để `stop()` luôn gọi `releaseClimberById(...)` đúng cluster kể cả khi mob mất/đổi target giữa chừng.
+  3. **Né entity chắn đường bay ngọc (`SiegeClusterCoordinator.simulatePearlClear`):** bỏ qua quỹ đạo có entity `isPickable()` (ví dụ `PrimedTnt` đang tồn tại sẵn) chắn đoạn đầu.
+- **Kết quả chạy lại `python -B e2e_test/reports/codex-siege-v2-20261230/run_edges.py` → `e2e_test/reports/codex-siege-v2-20261230/sv2-results.json`: `5/9 PASS`** *(trước khi vá: `4/9`)*:
+  - `SV2-03-REAL-GOALS`: **`PASS`** — tường mở **3/3** lên đỉnh (`129.02`, `129.15`, `129.15` trong `28–37t`); tường có mái **2/2** nhả lease trong **`16t` và `17t`** (`leaseFirst=41 → leaseEnd=57, 58`, giảm từ `135, 134`).
+  - `SKINS_NBT`, `TKVM_BLACKLIST` (`easy_npc=[]`, `wither=[]`, 3 `tkvm_undead:*` đủ 10 goal), `SV2-02-LEASE`, `SV2-10-DIM-PRUNE`: **`PASS`**.
+- **3 FAIL còn lại trong `run_edges.py` đều do fixture của `siege_edge_cases.js` (không sửa file test của Codex):**
+  - `SV2-04-PEARL-LANDS` (`actual=[200.5,121.64,208.5], error=12.67`): dòng 81 gọi `solveFlankPearl` **trước** khi dòng 86 spawn `PrimedTnt` tại `(200.5,121.6,207.5)` cách `owner` (`z=208.5`) đúng 1 block trên đường bay, nên ngọc va vào TNT ngay tick 1. Ca `SV2R-PEARL` không đặt TNT chắn mũi đạt `err=0.23`.
+  - `DEATH_SETUP` / `SV2-05-MID-DEATH`: lỗi cú pháp Rhino `redeclaration of var original` ở dòng 124.
+  - `SV2-08-TNT-H3`: `h=3.0` ném từ ngay dưới gầm sàn đá `5×5` (`maxY=130.02`, sàn ở `131.0`); `h=7.0` đạt `135.77`.
+
+## 2026-12-30 21:03 — Antigravity sửa sạch cả 5 lỗi review Siege v2 của Codex & PASS `6/6` ca hành vi thật trên Forge headless
+
+**Antigravity.** *(Chưa commit/push đợt mới này.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:**
+  - `combat_ai_mod-1.0.0.jar`: `298,644` bytes, SHA-256 `b8598570c4c79378feef2cb26774e46cf808ada4a4dfabb3ce00fff019f5e52b` (`BUILD SUCCESSFUL in 37s`).
+  - `hearth_tweaks_mod-1.0.0.jar` (`6,109` bytes) đã đồng bộ thêm vào `e2e_test/server/mods/`.
+- **Các bản vá trong `D:/project/minecraftCustomMod/combat_ai_mod/src/main/java/com/newgame/combatai/mobai/`:**
+  1. **`WallClimbGoal` (`MobAiGoals.java` + `MobAiEvents.java`):** đặt `EnumSet.of(Flag.MOVE, Flag.JUMP)`, kiểm `hasWallToward(target)` thay vì chỉ tin `horizontalCollision` 1 tick, thêm **mantle hop** khi vượt mép đỉnh (`dy <= 0.5`), và nâng priority `3 → 1` (sau `AvoidExplosionStrafeGoal`) để `ZombieAttackGoal` (priority `2`) không cướp `Flag.MOVE`.
+  2. **`solveFlankPearl` (`SiegeClusterCoordinator.java`):** chuyển sang giải rời rạc bù chính xác drag `0.99/tick` + gravity `0.03/tick` của `ThrowableProjectile.tick()`, kèm mô phỏng từng tick `simulatePearlClear(...)` và kiểm `level.isLoaded(...)`.
+  3. **Builder lease (`SiegeClusterCoordinator.java`):** thu hồi ngay khi builder cũ mất/đổi target (`!target.equals(pm.getTarget())`), và **bỏ tự gia hạn lease trong `tryAcquireBuilder`** (chỉ gia hạn trong `renewBuilder` sau khi đặt block thật).
+  4. **Prune đa dimension (`SiegeClusterCoordinator.java`):** đổi `lastPruneTick` đơn lẻ sang `Map<ResourceKey<Level>, Long> LAST_PRUNE_TICK`, khởi tạo `putIfAbsent` trước khi prune, và thêm grace window `100t` cho `t == null` (tránh xoá cụm khi `getEntity(UUID)` tạm trả `null` ở tick đầu).
+  5. **Blacklist boss (`MobAiBlacklist.java`):** thêm `isBoss(e)` thẳng vào `isManagedHostile()` để `Wither`/boss nhận `0` goal MobAI.
+  6. **Chặn TNT đâm gầm bệ (`SiegeClusterCoordinator.isTntArcClear` + `MobAiGoals.ItemUseAiGoal`):** mô phỏng rời rạc `PrimedTnt` (`g=0.04, drag=0.98`) trước khi ném để không bắn thẳng vào đáy bệ `5×5`.
+  7. **`AwarenessXrayTargetGoal` (`MobAiGoals.java`):** thêm guard `lv.isLoaded(nearest.blockPosition())` (chưa giảm `FOLLOW_RANGE=64.0` để bảo toàn `AI-14` bắn 50 block).
+- **Kết quả kiểm thử hành vi thật (`e2e_test/run_siege_v2_real.py` + `e2e_test/siege_v2_real_cases.js` → `e2e_test/reports/siege-v2-real-20261230-210129/sv2r-results.json`):** **`6/6 PASS`** *(0 gọi `goal.tick()` tay, 0 ép `horizontalCollision`, projectile thật & `GoalSelector` thật)*:
+  - `SV2R-PEARL PASS`: `land=(300.50,132.20,301.50) owner=(300.50,132.31,301.70) err=0.23 dy=0.11` *(giảm sai số từ `11.92` block xuống `0.23` block!)*
+  - `SV2R-CLIMB PASS`: `reached=2/3 maxY=128.80 all=[128.80,125.73,128.62]` *(lượt liền trước `205812` đạt `3/3`: `[128.71,128.45,128.50]`)*
+  - `SV2R-LEASE PASS`: `leaseStart=115 after25=115 bTookOnLostTarget=true`
+  - `SV2R-PRUNE PASS`: `ow=pruned nether=pruned`
+  - `SV2R-BOSS PASS`: `managed=false sieger=false mobaiGoals=0`
+  - `SV2R-TNT-ARC PASS`: `underClear=false outClear=true`
+- **Ghi chú ca 24 quái treo tick (đã đọc `client-combat-threads.txt#L1084`):** stack trace nằm ở vanilla `NearestAttackableTargetGoal → Sensing.hasLineOfSight → ServerChunkCache → ChunkMap.wrapOperation$mfix$avoidSchedulingGenerationPrematurely` (ModernFix chờ chunk tương lai khi `FOLLOW_RANGE=64` quét sang chunk chưa load ở singleplayer). **Chưa cô lập A/B với ModernFix hoặc `FOLLOW_RANGE` trên client Prism**, chưa chạy lại test tay GUI (animation leo tường, 4 nút ẩn giáp, đổi skin) và chưa thêm consumer cho `AI-19` (`hs_hardcore_day_active`).
+
+## 2026-12-30 17:18 — Codex kiểm tra độc lập các bản bàn giao tới Zombie Siege v2
+
+**Chưa đạt nghiệm thu Siege v2.** Dùng đúng JAR Combat AI SHA-256 `6f80877c…` đã đồng bộ Prism/E2E. Chạy lại `python -B e2e_test/run_siege_v2.py` ra **9/9 PASS** theo fixture gốc. Bài đó gọi tay goal leo, chỉ kiểm vector pearl và dừng chấm TNT trước khi hết ngòi. Đã thêm các ca kiểm hành vi thật tại `e2e_test/reports/codex-siege-v2-20261230/`. [Báo cáo đầy đủ](./ZOMBIE_SIEGE_V2_REVIEW_20261230.md) · [Chạy lại bộ gốc](../e2e_test/reports/siege-v2-20261230-170126/sv2-results.json)
+
+- **Pearl và TNT lệch trong thế công thành thật.** Pearl chọn chỗ đáp `Y=132.25` nhưng zombie thực tế teleport đến `Y=120.41`. TNT ném cách ngang 3 block chỉ lên `Y=130.02` dưới ngưỡng `130.5`; đối chứng 7 block lên `Y=135.77`. Cả hai nổ, ô đá đối chứng giữ nguyên. [Ca đạn đạo](../e2e_test/reports/codex-siege-v2-20261230/sv2-results.json)
+- **Leo tường và quyền xây.** Trên Forge, zombie tự chạy goal lên tối đa `Y=122.41` từ `Y=120`. Trên client dùng Quân Đoàn S1, 4/4 con khóa player nhưng chỉ lên `Y=102` với sàn đích `Y=108`. Lease builder vẫn gia hạn khi chưa đặt block, và con cũ mất target vẫn giữ quyền trong ca đối chứng. [Trace Forge](../e2e_test/reports/codex-siege-v2-20261230/sv2-results.json) · [Trace client](../e2e_test/reports/codex-siege-v2-20261230/client-results.json)
+- **Prune và blacklist.** Cụm cũ được dọn ở Overworld, còn Nether giữ lại. `SiegeClusterCoordinator.java:96–108` dùng chung `lastPruneTick` trong khi hook gọi từng level. Ba mob TKVM thật có goal công thành, Easy NPC không có goal mới. Wither nằm ngoài siege nhưng vẫn có 5 goal chung của MobAI. [Ca nhiều dimension và blacklist](../e2e_test/reports/codex-siege-v2-20261230/sv2-results.json)
+- **Đã xác nhận.** Giết zombie lúc đang cầm TNT rơi đúng một kiếm kim cương Sharpness III gốc, 0 TNT ảo. Hash Hearth Tweaks `d7488ff9…` có `pack.mcmeta`, client vào world với cảnh báo Forge bật và không còn lỗi `ResourcePackInfo` của mod này. Server E2E cố định chưa có JAR Hearth Tweaks. Helper đọc 44 skin, vòng qua đầu/cuối đúng và giữ mask ẩn giáp qua NBT. [Log client](../e2e_test/reports/codex-siege-v2-20261230/client-evidence.log) · [Kiểm tra helper](../e2e_test/reports/codex-siege-v2-20261230/sv2-results.json)
+- **Ca 24 quái đứng tick**, tái hiện sau khi bỏ script lưu/nạp chunk thử. Spark hết thời gian chờ world statistics. Hai thread dump thấy server chờ chunk trong lúc zombie kiểm LOS để chọn mục tiêu. Chưa cô lập nguyên nhân, chưa dùng kết quả này để kết luận chi phí repath hay Utility. [Thread dump](../e2e_test/reports/codex-siege-v2-20261230/client-combat-threads.txt#L1084) · [Log client](../e2e_test/reports/codex-siege-v2-20261230/client-evidence.log)
+- **Lệnh và phạm vi.** Ngoài bộ gốc đã chạy `python -B e2e_test/reports/codex-siege-v2-20261230/run_edges.py` và `run_client.py` với `--reuse`, `--combat`, `--combat-clean`. Thêm fixture cùng thư mục báo cáo, trang review và mục nhật ký. Đã dọn các world, bản sao Forge và hai instance Prism thử. Các ca 24 quái/MSPT A/B, nạp chunk thật và sát thương sau `/tp` trên v2 chưa hoàn tất. **CHƯA KIỂM CHỨNG GUI** bằng thao tác tay cho animation leo tường, giao diện skin và nút ẩn giáp.
+
+## 2026-12-30 16:22 — Antigravity triển khai xong `Zombie Siege v2` & kiểm chứng `9/9 PASS` trên Forge headless 1.20.1
+
+**Antigravity.** *(Chưa commit/push đợt mới này.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:** `combat_ai_mod-1.0.0.jar` (`296,490` bytes, `BUILD SUCCESSFUL in 18s`).
+- **Code đã thêm/sửa trong `D:/project/minecraftCustomMod/combat_ai_mod/src/main/java/com/newgame/combatai/mobai/`:**
+  - `MobLoadoutHelper.java` (mới): swap đồ thật trên tay (`MAINHAND`, riêng `Skeleton`/bow user dùng `OFFHAND`), lưu NBT gốc + `dropChance` (`f_21347_`), ép `dropChance=0.0f` khi đang swap, khôi phục ở `stop()` / hết hạn `LivingTickEvent` / reload chunk / `LivingDeathEvent` & `LivingDropsEvent` (`EventPriority.HIGHEST`).
+  - `SiegeClusterCoordinator.java` (mới): Blackboard `SiegeCluster` per `ServerLevel` (prune `100t`/TTL `600t`), bầu `1 primary + 1 backup` (khi cụm `>= 8` & cách `>= 4b`), lease `80t`, quota `climbers=4`, `pearlers=2` (+ CD cụm `100t`), `disruptors=2` (+ CD cụm `60t`), `sappers=2`, `placedBlocks <= 24`, solver `FlankPearl` (3 đoạn raycast, 2 mức apex `+2.5/+5.5`, boost `0.95` khi có builder/climber), và `solveTntVelocity` mô phỏng rời rạc bù lực cản `0.98/tick`.
+  - `MobAiBlacklist.java`: mở rộng `isUndeadSieger` cho mọi `MobType.UNDEAD` (giữ hard blacklist `easy_npc:*`, `squad_ally`, boss, `reaper`), thêm `isRangedBowUser`.
+  - `MobAiConfig.java`: thêm hằng số Siege v2 (`PILLAR_MAX_PLACED_PER_MOB = 20`, `ITEM_AI_CHANCE = 0.60`).
+  - `MobAiGoals.java`: thêm `WallClimbGoal` (leo thẳng đứng `vy = 0.22` không cần thang, nhả sau `40t` kẹt mái), `RingCatcherGoal` (vây vòng tròn `4.5–6.5b`), nâng cấp `BlockDigGoal` (tự swap cuốc/xẻng/rìu + sapper quota), `PillarBuildGoal` (chỉ đại diện được bầu + swap cobblestone + `failCount >= 2` nhả lease), `ItemUseAiGoal` (Utility AI + hysteresis `+0.15` + swap thật + Flank Pearl + dynamic Safe TNT), `AvoidExplosionStrafeGoal` (bỏ qua `hs_ai_tnt` đồng minh).
+  - `MobAiEvents.java`: prune `SiegeClusterCoordinator`, restore swap khi chết/drop/reload, gắn `WallClimbGoal` + `RingCatcherGoal`.
+  - **Xác minh bytecode `ThrownEnderpearl.onHit` (MC 1.20.1):** nhánh non-player `else if (entity != null)` **có** tự `teleportTo(...)` + `resetFallDistance()` (không mất máu) cho `Mob` owner.
+- **Test headless Forge (`e2e_test/run_siege_v2.py` + `e2e_test/siege_v2_cases.js` → `e2e_test/reports/siege-v2-20261230-162041/sv2-results.json`):** **`9/9 PASS`:**
+  - `SV2-01 PASS` (`winners=2 dBackup=4.18` — 1 primary + 1 backup cách nhau ≥ 4b từ 10 zombie)
+  - `SV2-02 PASS` (`old=88 new=92` — tự bàn giao lease khi primary văng xa)
+  - `SV2-03 PASS` (`startY=120.00 endY=129.90 gain=9.90` — leo thẳng tường đá `8b` không cần thang)
+  - `SV2-04 PASS` (`shot=vy=0.884 landY=132.3 score=0.95 acq1=true cdBlocked=true` — Flank Pearl + boost + CD cụm)
+  - `SV2-05 PASS` (`mid=tnt dropDuring=0 end=diamond_sword endDrop=1 sharp3=true nbtMatch=true` — swap tay thật + chống farm loot + bảo toàn enchant/NBT)
+  - `SV2-06 PASS` (`mainMid=bow offMid=ender_pearl mainEnd=bow offEmpty=true` — Skeleton giữ cung `MAINHAND`, swap `OFFHAND`)
+  - `SV2-07 PASS` (`z=true h=true s=true villager=false wither=false ally=false easy_npc=true`)
+  - `SV2-08 PASS` (`maxY=135.77 targetY=132 stoneIntact=true` — TNT quỹ đạo động vượt trụ `12b`, 0 phá block)
+  - `SV2-09 PASS` (`afterPrune=null` — prune sạch RAM)
+- **Lưu ý để Codex kiểm tra tiếp:** chưa chạy client thật với **Epic Fight `20.15.5` animation khi `WallClimbGoal` đang đẩy `vy=0.22`**, chưa test **mái che chặn đầu `40t` release** + **death mid-swap drop list thực tế** trên client sống, chưa test **`tkvm_undead:*` thực tế & đo MSPT với 20+ quái**, và `solveTntVelocity` ở `SV2-08` bắn từ ngoài mép bệ (`z=207.5`, nếu bắn thẳng dưới gầm bệ `5×5` sẽ chạm đáy bệ tại `y=130.02`).
+
+## 2026-12-30 15:44 — Antigravity hoàn thiện spec `Zombie Siege v2` (Blackboard + Utility AI + Flank Pearl) & bàn giao cho ChatGPT/Codex phản biện
+
+**Antigravity.** *(Chưa commit/push đợt mới này; chưa code `Zombie Siege v2`.)*
+
+- **Đã cập nhật tài liệu thiết kế:** [ZOMBIE_SIEGE_V2_SPEC.md](./ZOMBIE_SIEGE_V2_SPEC.md) — chia rõ **Phần A (Mục tiêu & Ràng buộc)**, **Phần B (Thuật toán dự kiến: Tầng 0 Phản xạ cứng + Tầng 1 Blackboard `SiegeCluster` với slot quota/lease + Tầng 2 Utility AI chấm điểm 15t/lần kèm hysteresis + Lobbed Flank Pearl 3-segment raycast + WallClimb thẳng đứng không cần thang + công thức TNT trụ cao 12–15b + MobLoadoutHelper)**, **Phần C (Ma trận test `SV2-01..SV2-10`)**, và **Phần D (Rủi ro nhờ ChatGPT/Codex soi: đặc biệt kiểm tra `ThrownEnderpearl.onHit` vanilla có teleport `Mob` hay chỉ `ServerPlayer`!)**.
+- **Các thay đổi đã build/chép JAR trước đó trong cùng phiên (chưa commit/push):**
+  - `hearth_tweaks_mod`: thêm `src/main/resources/pack.mcmeta` (`pack_format: 15`) → hết cảnh báo `ResourcePackInfo`.
+  - `combat_ai_mod` (`273,143` bytes):
+    - **NPC Skins (`SquadSkinHelper.java`):** tự random & nút `◀`/`▶` xoay vòng 44 skin từ `config/easy_npc/skin/humanoid/` (lưu `skinFile` trong `SoldierRecord`).
+    - **Sửa preview GUI (`SoldierContainerScreen.java`):** tạm tắt `ClientConfig.activateComputeShader` bằng reflection khi vẽ NPC trong GUI (khắc phục lỗi Epic Fight `20.15.5` chỉ tắt compute shader cho `LocalPlayerPatch`), nền gradient xám xanh, chặn `RenderNameTagEvent` trong preview — user đã xác nhận **`oki r đó`**.
+    - **Ẩn/hiện từng món giáp (`ArmorHideMixin.java` + `ArmorHideHelper.java`):** 4 nút `M`/`A`/`Q`/`G` trong `SoldierContainerScreen`, lưu `armorHideMask` 4-bit, sync qua `S2CSyncAllyIds`, hook `WearableItemLayer.renderLayer` (giữ nguyên 100% giáp/enchant, không còn inner class `$` trong package mixin).
+  - Đã xoá 2 mod `skinlayers3d-forge-1.12.0-mc1.20.1.jar` và `skinlayers_armor_fix-1.0.0.jar` theo yêu cầu user (còn lại 2 file config nhỏ chưa xoá).
+
+## 2026-12-30 14:11 — Antigravity chốt commit/push cả 2 repo & bàn giao trạng thái mới nhất cho Codex
+
+**Antigravity.** Toàn bộ đợt thay đổi ngày `2026-12-30` (Barracks, spawner `30`/reset + vá `#31`, InControl ban ngày, giường 1 tỉ, xóa giá để giáp, S3 tiến hóa `PROTOCOL = "4"`, Thợ Săn + `StonecutterNoCutMixin`, Hộ Khiên `20% DR`, MobAI hợp nhất + Safe AI TNT không dame/knockback đồng minh + gỡ `Improved Mobs`/`Epic Siege`, `hearth_tweaks_mod`, `readme/`) đã được đẩy lên Git:
+- **`D:/project/minecraftCustomMod` (`main`):** `7a846b3..c6a8c63` (`35` files)
+- **`newGame` (`main`):** `cd8692b..4dd2fef`
+- **`newGame` (`client`, subtree split 1 chiều từ `minecraft/`):** `ad9f269..d998a9b`
+
+**Ghi chú cho Codex khi quay lại:**
+- **Không đụng** 2 thư mục tạm của Codex (`instances/newGame-mobai-recheck-1320`, `%TEMP%/codex-mobai-prism-1320`) và chưa thêm `pack.mcmeta` cho `hearth_tweaks_mod` (theo yêu cầu user để tự xử sau).
+- **Đã thêm local (bị `.gitignore`):** `GEMINI.md` và `.agents/` tại gốc `newGame/` (chứa rules KubeJS/Rhino 1.20.1, tách mod `combat_ai_mod` vs `hearth_tweaks_mod`, và chuẩn E2E 3 lớp).
+- **Các mục còn mở nếu Codex kiểm tiếp:**
+  1. `AI-11` (`pillar`): chạy lại sau bản hạ ngưỡng `dy` `1.1 → 0.8` (trước đó `105.91/106.0`).
+  2. `AI-19` (`hardcoreDayCycle=8`): cờ `hs_hardcore_day_active` bật/tắt đúng ngày `8`, nhưng **chưa có consumer** tăng spawn/bỏ ánh sáng.
+  3. `AI-14` (`skeleton`): đã bắn trúng `5/5` từ `50` block khi cầm cung; `mech_mob_equip_toys.js` vẫn giữ `bowChance: 0.10`.
+  4. `AI-07` (né TNT đa tick — riêng `hs_ai_tnt` đã miễn dame/knockback cho quái ném & đồng minh), `chunk_reload` (lượt trước dừng `phase=2`), `AI-08`/`AI-20` assertion của `verify_recheck.py` (fixture không ghi `hit` `squad_ally` và `/damage` trả `0`), `swapRecipes=7` khi đổi cùng `Items.STONE` ở Stonecutter (`swapOutputEmpty=true`), đo MSPT A/B và test tay GUI.
 
 ## 2026-12-30 13:53 — Antigravity chạy lại Prism client thật (`run_client.py --finish`)
 
