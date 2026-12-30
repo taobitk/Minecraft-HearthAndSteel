@@ -18,6 +18,7 @@
     const DAY_IMPACT_UUID = UUID.fromString('a1b2c3d4-1111-1111-1111-000000000005');
     const DAY_STUN_ARMOR_UUID = UUID.fromString('a1b2c3d4-1111-1111-1111-000000000006');
     const DAY_WEIGHT_UUID = UUID.fromString('a1b2c3d4-1111-1111-1111-000000000007');
+    const DAY_SPEED_UUID = UUID.fromString('a1b2c3d4-1111-1111-1111-000000000008');
 
     const targetMobs = [
         // --- Zombies (17 quái) ---
@@ -121,8 +122,18 @@
         'unique_mobs:skitterling', // Skitterling (Bọ Lắt Léo)
     ];
 
+    function calculateDaySpeedPenalty(day) {
+        // Offsets mech_monster_speed_boost.js (1.35x) smoothly across days 1-5:
+        // Day 1 (0): -25% (~1.01x vanilla), Day 2 (1): -19%, Day 3 (2): -13%, Day 4 (3): -6%, Day 5+ (4+): 0% (1.35x)
+        if (day <= 0) return -0.25;
+        if (day === 1) return -0.19;
+        if (day === 2) return -0.13;
+        if (day === 3) return -0.06;
+        return 0.0;
+    }
+
     function calculateDayBonuses(day) {
-        if (day <= 0) return { hp: 0, atk: 0, armor: 0, armorNeg: 0, impact: 0, stunArmor: 0, weight: 0 };
+        if (day <= 0) return { hp: 0, atk: 0, armor: 0, armorNeg: 0, impact: 0, stunArmor: 0, weight: 0, speedMult: -0.25 };
 
         let hpBonus = 0;
         if (day <= 5) {
@@ -182,7 +193,8 @@
             armorNeg: armorNegBonus,
             impact: impactBonus,
             stunArmor: stunArmorBonus,
-            weight: weightBonus
+            weight: weightBonus,
+            speedMult: calculateDaySpeedPenalty(day)
         };
     }
 
@@ -244,6 +256,18 @@
         updateAttrMod('epicfight:impact', DAY_IMPACT_UUID, 'Day Scaling Impact', bonuses.impact);
         updateAttrMod('epicfight:stun_armor', DAY_STUN_ARMOR_UUID, 'Day Scaling Stun Armor', bonuses.stunArmor);
         updateAttrMod('epicfight:weight', DAY_WEIGHT_UUID, 'Day Scaling Weight', bonuses.weight);
+
+        // 4. Hãm tốc độ quái ngày 1-5 (MULTIPLY_BASE) -> về 100% (1.35x) đúng ngày 5 (day >= 4)
+        let speedAttr = entity.getAttribute('minecraft:generic.movement_speed');
+        if (speedAttr) {
+            let existingSpd = speedAttr.getModifier(DAY_SPEED_UUID);
+            if (!existingSpd || Math.abs(existingSpd.amount - bonuses.speedMult) > 0.0001) {
+                speedAttr.removeModifier(DAY_SPEED_UUID);
+                if (bonuses.speedMult !== 0) {
+                    speedAttr.addTransientModifier(new AttributeModifier(DAY_SPEED_UUID, 'Day 1-5 Speed Ramp', bonuses.speedMult, Operation.MULTIPLY_BASE));
+                }
+            }
+        }
     }
 
     // 1. Áp dụng ngay khi thực thể mới được spawn ra

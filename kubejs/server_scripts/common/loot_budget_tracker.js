@@ -127,8 +127,8 @@
 
     // Per-structure diminishing-returns resource budgets: [base, refChests, minMult, maxMult]
     const RES_BUDGETS = {
-        2: { iron: [15, 10, 0.80, 1.80], gold: [3, 10, 0.80, 1.80], cIron: null, cGold: null },
-        3: { iron: [30, 25, 0.75, 1.85], gold: [24, 25, 0.75, 1.85], cIron: [1, 25, 0.50, 2.00], cGold: null },
+        2: { iron: [30, 10, 0.80, 1.80], gold: [3, 10, 0.80, 1.80], cIron: null, cGold: null },
+        3: { iron: [60, 25, 0.75, 1.85], gold: [24, 25, 0.75, 1.85], cIron: [1, 25, 0.50, 2.00], cGold: null },
         4: { iron: [55, 35, 0.70, 1.65], gold: [50, 35, 0.70, 1.65], cIron: [3, 35, 0.50, 1.80], cGold: [2, 35, 0.50, 1.80] },
         5: { iron: [75, 45, 0.80, 1.55], gold: [85, 45, 0.80, 1.55], cIron: [4, 45, 0.70, 1.75], cGold: [6, 45, 0.70, 1.55] }
     };
@@ -395,7 +395,7 @@
         if (rb) {
             let ironMax = scaledBudget(rb.iron, estChests);
             let goldMax = scaledBudget(rb.gold, estChests);
-            let maxPerChest = (tier >= 4) ? 10 : 6;
+            let maxPerChest = 10;
             let nIron = paceMetalIngots(ironMax - ironCur, remaining, isTreasure, estChests, maxPerChest);
             let nGold = paceMetalIngots(goldMax - goldCur, remaining, isTreasure, estChests, maxPerChest);
             if (nIron > 0) { loot.add(Item.of('minecraft:iron_ingot', nIron)); ironCur += nIron; }
