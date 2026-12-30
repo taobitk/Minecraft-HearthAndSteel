@@ -66,6 +66,16 @@
                 }
             }
         }
+
+        // Ensure Hunter starter Uchigatana and stat modifiers sync immediately when Origin is chosen/changed
+        if (global.HunterOrigin) {
+            if (tags.contains('origin_hunter')) {
+                global.HunterOrigin.ensureStarterUchigatana(player);
+            }
+            if (changed) {
+                global.HunterOrigin.applyModifiers(player);
+            }
+        }
         return changed;
     }
 
