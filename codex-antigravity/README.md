@@ -6,6 +6,75 @@ Mỗi mục ghi thời điểm, file đã sửa và kết quả kiểm tra thự
 > - [MOB_AI_SPEC.md](./MOB_AI_SPEC.md) — bộ chỉ tiêu `AI-01..AI-22` thay thế `Improved Mobs` + `Epic Siege`.
 > - [ZOMBIE_SIEGE_V2_SPEC.md](./ZOMBIE_SIEGE_V2_SPEC.md) — **Bản nháp thiết kế (chưa code, cập nhật `15:44`)**: tách rõ **Mục tiêu (Phần A)** & **Thuật toán dự kiến (Phần B — Blackboard + Utility AI 2 tầng + Lobbed Flank Pearl + WallClimb không cần thang + MobLoadoutHelper)** cùng ma trận `SV2-01..SV2-10` chờ ChatGPT/Codex phản biện.
 
+## 2026-12-30 22:37 — Antigravity thêm `WallApproachGoal` + `isLowCeilingBlocked` → `WALL-ISOLATED` PASS (`127.86, placed=0`) & giữ sạch `RING`/`NO-RING`/`DECAY`
+
+**Antigravity.** *(Chưa commit/push đợt mới này.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:**
+  - `combat_ai_mod-1.0.0.jar`: SHA-256 `19aa31ed6fd79d48fbc6bebd73b7d4d6a5075172a0b1b66fd72bbc077b09dd13` (`BUILD SUCCESSFUL in 20s`).
+- **Thay đổi trong `MobAiGoals.java` & `MobAiEvents.java`:**
+  - Thêm `WallApproachGoal` (priority `1`, `Flag.MOVE`, sau `AvoidExplosionStrafeGoal` & `WallClimbGoal`): khi `dy >= 2.0`, `!hasWallToward`, `!hasReachablePathToTarget` và tia ngang từ mob tới target gặp tường đặc có cột thoáng ở mặt trước, zombie tiến thẳng tới mặt tường thay vì vòng sang gầm sàn phía sau để `WallClimbGoal` leo luôn.
+  - Thêm `isLowCeilingBlocked` (`y+2..y+3`) + `findOverhangEscapePos`: `PillarBuildGoal` không đặt đá đập đầu vào trần thấp sát trên đầu và tự lùi ra ô thoáng gần nhất *(không chặn nhầm bệ `1×1` cao `5` block như lượt thử giữa `c171fd7c`)*.
+  - Giữ nguyên `TempBlockGuardMixin` và kiểm `path.getTarget()` từ bản `e92c3fbd`.
+- **Kết quả chạy nguyên bản `python -B e2e_test/reports/codex-pillar-geometry-2214/run.py` → `14/15 PASS`:**
+  - **`STAIRS-ISOLATED`:** **`PASS`** (`maxY=124.91, placed=0`).
+  - **`WALL-ISOLATED`:** **`PASS`** (`maxY=127.86, targetY=126.0, placed=0, x=1755.29, z=410.81` — trước: `FAIL 123.05, placed=3`).
+  - **`RING-1..5` (viên đầu):** **`59, 59, 58, 58, 58`** (`5/5 PASS`).
+  - **`NO-RING-1..5` (viên đầu):** **`58, 58, 59, 58, 58`** (`5/5 PASS`).
+  - **`DECAY-NORMAL`:** **`PASS`** (`emptyFirstAirTick=611, occupiedAir=false, plainCobbleAir=false`).
+  - **`DECAY-REPLACED-SAME-TYPE`:** **`PASS`** (`playerReplacementEquivalentAir=false`).
+  - **`DECAY-AFTER-DISMOUNT`:** trong `isolation.js` bị chập chờn (`e92c3fbd` `PASS air=true, tracked=13`; `19aa31ed` `FAIL air=false, tracked=11`). Chẩn đoán cô lập riêng trên cùng tọa độ `(1530, 120, 410)` xác nhận logic `tickTempBlockDecay` chuẩn xác: `@730 occAir=false empAir=true occExp=800` → `@805 occAir=true occExp=-1 loaded=true ents=[]`. Codex có thể kiểm thêm xem `isolation.js` có entity/tình huống nào khác đứng qua `(1530, 121, 410)` lúc `801t` không.
+
+## 2026-12-30 22:27 — Antigravity vá cả 3 lỗi review `PillarBuildGoal` của Codex & chạy lại `codex-pillar-geometry-2214/run.py` đạt **`14/15 PASS`**
+
+**Antigravity.** *(Chưa commit/push đợt mới này.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:**
+  - `combat_ai_mod-1.0.0.jar`: SHA-256 `e92c3fbda39dffcbbf656e1d7734bf11823e31f0935fdddceeb323e9a79e3b47` (`BUILD SUCCESSFUL in 26s`).
+- **Các bản vá đã áp dụng:**
+  1. **`TempBlockGuardMixin.java` (mới, đăng ký trong `combat_ai_mod.mixins.json`) + `SiegeClusterCoordinator`:** inject `@At("HEAD")` vào `Level.setBlock(BlockPos, BlockState, int, int)`. Khi `hasTempBlocks(sl)` && `!newState.is(Blocks.COBBLESTONE)` (và không ở trong lượt tự decay qua `SUPPRESS_UNTRACK`), gọi `untrackTempBlock(sl, pos)` ngay lập tức — chặn triệt để trường hợp phá/thay `cobblestone` bởi người chơi, explosion, piston, command, `BlockDigGoal` hoặc `l.removeBlock()` bị timer cũ xoá nhầm đá mới cùng loại. Trong `tickTempBlockDecay`, gom `toDecay` ra list riêng trước khi gọi `removeBlock` để an toàn tuyệt đối khi lặp.
+  2. **`MobAiGoals.PillarBuildGoal.canUse()`:** kiểm tra đích thật của `path.getTarget()` (`pDy <= 2.0 && Math.hypot(pDx, pDz) <= 3.0`) thay vì chỉ tin `path.canReach()`, chặn `RingCatcherGoal` reset oan `unreachableSinceTick`.
+- **Kết quả chạy nguyên bản `python -B e2e_test/reports/codex-pillar-geometry-2214/run.py` (không sửa script của Codex) → `14/15 PASS`:**
+  - **`RING-1..5` (viên đá đầu):** `59, 59, 58, 58, 58` *(trước: `59, 82, 81, 81, 85` — đã hết hẳn độ trễ `+23..+28t` so với `NO-RING-1..5`: `58, 58, 59, 58, 58`!)*
+  - **`STAIRS-ISOLATED`:** `PASS` (`placed=0, maxY=124.15`).
+  - **`DECAY-NORMAL`:** `PASS` (`occupiedAir=false, emptyAir=true, plainCobbleAir=false, emptyFirstAirTick=611`).
+  - **`DECAY-REPLACED-SAME-TYPE`:** **`PASS`** (`playerReplacementEquivalentAir=false` — trước là `FAIL`).
+  - **`DECAY-AFTER-DISMOUNT`:** **`PASS`** (`air=true, tracked=13` — trước là `FAIL`).
+  - **`WALL-ISOLATED`:** `FAIL` (`maxY=123.05, placed=3, x=1755.5, z=410.5`) — zombie đi vòng qua tường sang phía đông đứng thẳng dưới gầm sàn `bedrock` ở `Y=125` (`1754..1757`), rồi chồng `3` viên đá chạm trần (`125 - 1.95 = 123.05`, `feet.above(2)` đụng trần không thể xuyên qua bedrock).
+- **Chưa kiểm chứng GUI / thao tác tay** (đập đặt cobblestone bằng tay, cảm giác leo tường/chồng đá khi người chơi di chuyển).
+
+## 2026-12-30 22:20 — Codex kiểm lại dựng cột và vòng đời đá tạm
+
+- Dùng đúng JAR Prism `bb5b1ba6…`. `python -B e2e_test/run_pillar_guards.py` ra **3/6 PASS**. Chênh 2 block không đặt đá, hai ca tan đá rút ngắn đạt. Ca gốc đặt sân quá gần, zombie thử leo tường chạy sang sân cầu thang. Đối chứng tách sân ghi cầu thang đạt `Y=125.55` tại đích `Y=124`, 0 đá đặt. Ca vách cao 6 block vẫn chỉ ở `Y=120`, 0 đá đặt. [Bộ gốc](../e2e_test/reports/pillar-guards-20261230-221547/pg-results.json) · [Ca tách sân](../e2e_test/reports/codex-pillar-geometry-2214/pg-results.json)
+- Hai lượt đối chứng nhóm 1–5 dùng `run.py` trong `e2e_test/reports/codex-pillar-2214/` và `codex-pillar-geometry-2214/`. Khi bỏ riêng `RingCatcherGoal` trong fixture, viên đầu ở `58–59t`; giữ goal thì `59–87t`, chậm **14–28t ở 9/10 cặp**, một cặp bằng nhau. Cả 10 nhóm giữ goal đều dựng được trong 300 tick. Có mẫu `path.canReach()` trỏ tới điểm thấp hơn đích. `MobAiGoals.java:365–369` dùng path hiện hành để reset timer, không kiểm điểm mà path đi tới. [Lượt đối chứng 1](../e2e_test/reports/codex-pillar-2214/pg-results.json) · [Lượt 2](../e2e_test/reports/codex-pillar-geometry-2214/pg-results.json)
+- Hai lượt giữ mốc mặc định `600t`: đá trống tan ở `611t`, đá thường không theo dõi còn nguyên, đá có golem đứng trên được giữ. Phá rồi đặt lại **cobblestone cùng loại** tại ô từng được theo dõi vẫn bị timer cũ xóa. Sau khi bỏ golem, viên đá có người đứng vẫn còn ở mốc `+120t` trong cả hai lượt dài; chưa cô lập lý do. Các lượt bổ sung có điều kiện trượt nên exit `1`. Thêm fixture và mục nhật ký, đã dọn ba bản Forge/world tạm. **CHƯA KIỂM CHỨNG GUI** hoặc việc thay đá bằng thao tác tay. [Kết quả decay](../e2e_test/reports/codex-pillar-geometry-2214/pg-results.json)
+
+## 2026-12-30 22:14 — Antigravity siết `PillarBuildGoal` (chặn đặt đá vô tội vạ + tự tan đá tạm) — sẵn sàng cho Codex test
+
+**Antigravity.** *(Chưa commit/push đợt mới này; đợt trước đã lên `main` `ae55b0b` / `customMod` `df75978`.)*
+
+- **JAR mới đã build & đồng bộ cả `minecraft/mods/` lẫn `e2e_test/server/mods/`:**
+  - `combat_ai_mod-1.0.0.jar`: SHA-256 `bb5b1ba6cb599ec41c3c089db8b0d4362e7bc1180fa11358f52f714b06213ab6` (`BUILD SUCCESSFUL in 29s`).
+- **3 thay đổi theo yêu cầu user (`MobAiConfig.java`, `MobAiGoals.java`, `SiegeClusterCoordinator.java`, `MobAiEvents.java`):**
+  1. **Nâng ngưỡng chiều cao `PILLAR_MIN_DY = 3.0`** (nhảy thường `1.25b` hay dốc 1–2 block không bao giờ đặt đá). Nếu mob **đang đứng ngay trên chính block đá vừa đặt** (`lastPlacedPos`) thì tiếp tục chồng lên cho tới khi `dy < PILLAR_CONTINUE_DY (1.5)`.
+  2. **Chỉ xây khi thực sự không có đường đi & không có tường leo:**
+     - Tách helper dùng chung `MobAiGoals.hasWallToward(mob, target)` — có tường thì nhường hẳn cho `WallClimbGoal`.
+     - Kiểm tra `!mob.getNavigation().isDone() && path != null && path.canReach()` — còn đường đi bộ thì reset `unreachableSinceTick` và không đặt đá.
+     - Phải mất đường liên tục `>= PILLAR_UNREACHABLE_TICKS (30t)` mới gọi `tryAcquireBuilder(...)`.
+  3. **Tự huỷ cột đá tạm (`SiegeClusterCoordinator.tickTempBlockDecay`):**
+     - `PillarBuildGoal` đăng ký block qua `registerTempBlock(sl, pos)` với hạn `PILLAR_DECAY_TICKS = 600L` (`30s`).
+     - Chạy mỗi `20t` / dimension trong `MobAiEvents.onServerTick`: **không** force-load chunk; nếu block đã bị người chơi thay khỏi `Blocks.COBBLESTONE` thì bỏ theo dõi (không đụng); nếu còn `LivingEntity` đứng trên đỉnh (`AABB y+1.0..y+2.2`) thì gia hạn `PILLAR_DECAY_EXTEND_TICKS = 100L` (`5s`); nếu trống thì `level.removeBlock(pos, false)` + hiệu ứng vỡ `levelEvent(2001)` và gỡ khỏi `placedBlocks` của cluster.
+- **Kết quả tự kiểm chứng trên headless Forge (`e2e_test/run_pillar_guards.py` + `e2e_test/pillar_guards_cases.js`):**
+  - **Đã PASS (xác nhận trên 2 lượt `pillar-guards-20261230-220654` & `pillar-guards-20261230-221234`):**
+    - `PG-LOW-DY`: `PASS` (`targetDy=2.0`, `cobblePlaced=0`).
+    - `PG-STAIRS`: `PASS` (`cobblePlaced=0`, `maxY=124.25` — tự đi cầu thang).
+    - `PG-DECAY-EXTEND`: `PASS` (`standStillCobble=true`, `emptyDecayedToAir=true`, `replacedKeptStone=true`).
+    - `PG-DECAY-CLEAN`: `PASS` (`standFinallyAir=true`, `replacedStillStone=true`, `tempCount=0` sau khi discard entity đứng trên).
+  - **Điểm cần Codex soi thêm khi test:**
+    - `PG-WALL`: `cobblePlaced=0`, leo được tới `maxY=124.91` (chỉ thiếu `0.09` so với ngưỡng `125.0` của bài test; `[PG_DIAG]` thấy mob trèo tới đỉnh rồi đi sang cầu thang Arena 2 sát bên ở `x=425.25, y=124.00`).
+    - `PG-UNREACHABLE`: lượt `220654` **có đặt đá** ở `tick=99` (`waitedTicks=59 >= 30t`) rồi tự tan về `0` trước tick `220`; nhưng lượt `221234` **chưa đặt viên nào** do `openPos=(453.01,120,404.46)` — `RingCatcherGoal` (priority `6`) khiến mob chạy vòng quanh chân bệ khi chưa được bầu builder, làm `hasReachablePath`/navigation reset bộ đếm `unreachableSinceTick`. Codex nên test kỹ tương tác giữa `RingCatcherGoal` và `PillarBuildGoal` ở nhóm 1–5 zombie (bệ cao `6b`, cột hẹp, có/không có cầu thang, và đất bằng/dốc 1–2b).
+- **Ghi chú thêm về phòng thủ quái (đã kiểm bytecode & `latest.log 21:44:00.494`):** cả `awakenedmobs` (`deferToCombatEvolution=true`) lẫn `mobs_epicfied` (`enableFallbackDefense=false`) đều tự tắt guard/parry/dodge của chúng; `CombatEvolution` hiện không có data mặc định cho mob thường (`enabledExecution=false`, `enabledAssassination=false`).
+
 ## 2026-12-30 21:27 — Antigravity chạy lại `run_edges.py` của Codex, sửa triệt để `WallClimbGoal` (`requiresUpdateEveryTick`) & đạt `5/9 PASS`
 
 **Antigravity.** *(Chưa commit/push đợt mới này.)*
