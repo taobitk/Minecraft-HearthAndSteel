@@ -8,5 +8,5 @@
   "order": 3,
   "impact": 3,
   "name": "Độc Cô (S3)",
-  "description": "Khởi đầu 1 đồng đội (25 HP, đánh như S1, tự do lắp 5 ô đồ). Mở S3 (50 Sắt): Hủy đòn, né TNT (0 dame), step_backward, Parry 1.4s, Tốc 1.00×. Nâng dần: Ender Step (30 Sắt), Parry bị ép 1.4→1.2→1.0→0.5s & Tốc 1.0→1.15→1.25→1.35× (20 Sắt / 20 Vàng / 5 KC). Hồi sinh 90s."
+  "description": "Khởi đầu 1 đồng đội (25 HP, đánh như S1, tự do lắp 5 ô đồ). Mở S3 (20 Sắt): Hủy đòn, né TNT (0 dame), step_backward, Parry 1.4s, Tốc 1.00×. Nâng dần: Ender Step (30 Sắt), Parry bị ép 1.4→1.2→1.0→0.5s & Tốc 1.0→1.15→1.25→1.35× (20 Sắt / 20 Vàng / 5 KC). Hồi sinh 90s."
 }

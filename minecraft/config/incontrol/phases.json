@@ -21,6 +21,13 @@
     }
   },
   {
+    "name": "d1_5",
+    "conditions": {
+      "mindaycount": 0,
+      "maxdaycount": 4
+    }
+  },
+  {
     "name": "d4_6",
     "conditions": {
       "mindaycount": 3,

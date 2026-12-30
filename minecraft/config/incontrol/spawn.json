@@ -69,6 +69,17 @@
   },
   {
     "when": "position",
+    "phase": "d1_5",
+    "mob": [
+      "minecraft:enderman",
+      "unique_mobs:assassin_enderman",
+      "unique_mobs:enraged_enderman",
+      "unique_mobs:blossom_enderman"
+    ],
+    "result": "deny"
+  },
+  {
+    "when": "position",
     "phase": "e_locked",
     "mob": [
       "tkvm_undead:ironclad_zombie",
