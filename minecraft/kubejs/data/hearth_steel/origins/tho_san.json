@@ -8,5 +8,5 @@
   "order": 5,
   "impact": 2,
   "name": "Thợ Săn",
-  "description": "Quy đổi mọi quái/boss hạ gục thành điểm (quái nhỏ 1, trung 5, tinh anh 15, mini-boss 40, boss nhẹ 80, boss trung 100, boss đỉnh 150). Mỗi 10 điểm tăng ngẫu nhiên 1 chỉ số (máu, hồi thể lực, tốc đánh, dame, giáp, stamina) tới khi đạt trần. Gõ /thosan để xem."
+  "description": "Khởi đầu kèm 1 Uchigatana (Soulbound · cấm Stonecutter). Mỗi 10 điểm giết quái roll ngẫu nhiên 1 chỉ số tới trần. Riêng hạ Boss (tối đa 3 lần/loại) nhận thưởng độc lập (Nhẹ: 1×1.0, Trung: 2×0.8, Đỉnh: 2×1.2) với trần cứng 30 HP / 10 Dame / 10 Giáp / 10 Độ cứng / 2.0 Hồi TL. Gõ /thosan để xem."
 }

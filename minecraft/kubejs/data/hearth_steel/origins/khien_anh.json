@@ -8,5 +8,5 @@
   "order": 4,
   "impact": 2,
   "name": "Hộ Khiên (×2)",
-  "description": "Tốc độ hồi giáp ảo gấp đôi (×2) so với mặc định. Không đi kèm lính triệu hồi."
+  "description": "Tốc độ hồi giáp ảo gấp đôi (×2) so với mặc định và miễn cố định 20% sát thương vào giáp ảo (không cộng dồn với giáp/enchant). Không đi kèm lính triệu hồi."
 }

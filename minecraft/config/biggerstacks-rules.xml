@@ -13,6 +13,9 @@
 		<condition>class instanceof net.minecraft.world.item.ArmorItem</condition>
 	</rule>
 	<rule stacksize="1000000000">
+		<condition>class instanceof net.minecraft.world.item.BedItem</condition>
+	</rule>
+	<rule stacksize="1000000000">
 		<condition>stacksize gt 1</condition>
 	</rule>
 </ruleset>

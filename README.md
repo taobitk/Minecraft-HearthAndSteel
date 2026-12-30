@@ -2,6 +2,8 @@
 
 Modpack **Minecraft 1.20.1 — Forge 47.4.10** theo phong cách hành động RPG / Soulslike (**Epic Fight** + **KubeJS**), kết hợp chiến đấu parry theo nhịp, săn boss phân bậc **T1–T5**, hệ thống đồng đội **EasyNPC**, cùng trồng trọt, nấu ăn và câu cá.
 
+**Mới chơi Hearth & Steel?** Xem [wiki gameplay](readme/README.md) để biết buổi đầu nên làm gì, cách mạnh lên và những luật khác vanilla.
+
 ---
 
 ## Cấu trúc được theo dõi trong Git
@@ -11,7 +13,7 @@ Modpack **Minecraft 1.20.1 — Forge 47.4.10** theo phong cách hành động RP
 - `minecraft/kubejs/` — Toàn bộ script server/client/startup, data và assets ghi đè.
 - `minecraft/easy_npc/` — Dữ liệu NPC (đã loại trừ `backup/` và `cache/` phát sinh khi chơi).
 - `minecraft/CustomSkinLoader/` — Chỉ lưu `CustomSkinLoader.json` và `LocalSkin/` (đã loại trừ `caches/`, `Core/`, `CustomSkinAPIPlus-ClientID`, `*.log`).
-- `readme/` — Bộ tài liệu thiết kế & kỹ thuật chi tiết của dự án.
+- `readme/` — Wiki gameplay, hướng dẫn người chơi và tài liệu phát triển.
 
 > Các thư mục nặng/runtime như `saves/`, `logs/`, `crash-reports/`, `journeymap/`, `e2e_test/`, `base/` đều đã được chặn trong `.gitignore`.
 
@@ -26,8 +28,8 @@ Modpack **Minecraft 1.20.1 — Forge 47.4.10** theo phong cách hành động RP
 
 ---
 
-## Tài liệu chi tiết
+## Phát triển
 
-Xem mục lục đầy đủ tại [`readme/README.md`](readme/README.md).
+Xem [tài liệu phát triển](readme/phat-trien/README.md) để tra cấu hình, báo cáo kiểm thử và các đề xuất cân bằng.
 
 Bộ kiểm thử chung và cách chạy từng tầng nằm ở [`e2e_test/README.md`](e2e_test/README.md).

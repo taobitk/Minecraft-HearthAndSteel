@@ -92,6 +92,12 @@
   {
     "when": "position",
     "phase": "day_time",
+    "spawner": true,
+    "result": "default"
+  },
+  {
+    "when": "position",
+    "phase": "day_time",
     "hostile": true,
     "random": 0.8,
     "result": "deny"

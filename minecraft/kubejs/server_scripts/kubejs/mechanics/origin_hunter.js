@@ -22,6 +22,53 @@
     const TAG_HUNTER = 'origin_hunter';
     const DATA_KEY = 'hunter_origin_data';
     const POINTS_PER_ROLL = 10;
+    const BOSS_KILL_CAP_PER_TYPE = 3;
+    const NO_STONECUTTER_TAG = 'hs_no_stonecutter';
+
+    // Independent boss bonus pool (separate from the 10-point random roll table above).
+    // Capped hard at: 30 HP, 10 DMG, 10 Armor, 10 Armor Toughness, 2.0 Stamina Regen.
+    const BOSS_STATS = [
+        {
+            key: 'boss_hp',
+            label: 'Máu (Boss)',
+            baseStep: 1.0,
+            max: 30.0,
+            uuid: UUID.fromString('d5000002-1111-2222-3333-000000000001'),
+            getAttr: function () { return Attributes.MAX_HEALTH; }
+        },
+        {
+            key: 'boss_dmg',
+            label: 'Sát thương (Boss)',
+            baseStep: 0.2,
+            max: 10.0,
+            uuid: UUID.fromString('d5000002-1111-2222-3333-000000000002'),
+            getAttr: function () { return Attributes.ATTACK_DAMAGE; }
+        },
+        {
+            key: 'boss_stamina_regen',
+            label: 'Hồi thể lực (Boss)',
+            baseStep: 0.1,
+            max: 2.0,
+            uuid: UUID.fromString('d5000002-1111-2222-3333-000000000003'),
+            getAttr: function () { return EpicFightAttributes.STAMINA_REGEN.get(); }
+        },
+        {
+            key: 'boss_armor',
+            label: 'Giáp (Boss)',
+            baseStep: 0.5,
+            max: 10.0,
+            uuid: UUID.fromString('d5000002-1111-2222-3333-000000000004'),
+            getAttr: function () { return Attributes.ARMOR; }
+        },
+        {
+            key: 'boss_toughness',
+            label: 'Độ cứng giáp (Boss)',
+            baseStep: 0.5,
+            max: 10.0,
+            uuid: UUID.fromString('d5000002-1111-2222-3333-000000000005'),
+            getAttr: function () { return Attributes.ARMOR_TOUGHNESS; }
+        }
+    ];
 
     const STATS = [
         {
@@ -189,9 +236,101 @@
                 }
             }
         }
+        for (let i = 0; i < BOSS_STATS.length; i++) {
+            let bst = BOSS_STATS[i];
+            let bAttr = bst.getAttr();
+            if (!bAttr) continue;
+            let bInst = player.getAttribute(bAttr);
+            if (!bInst) continue;
+            bInst.removeModifier(bst.uuid);
+            if (isHunter) {
+                let bVal = getStatValue(data, bst);
+                if (bVal > 0.0001) {
+                    bInst.addTransientModifier(new AttributeModifier(bst.uuid, 'Hunter Boss ' + bst.key, bVal, Operation.ADDITION));
+                }
+            }
+        }
         if (player.getHealth() > player.getMaxHealth()) {
             player.setHealth(player.getMaxHealth());
         }
+    }
+
+    function getBossTierProfile(pts) {
+        if (pts >= 150) return { label: 'Boss Đỉnh', picks: 2, mult: 1.2 };
+        if (pts >= 100) return { label: 'Boss Trung', picks: 2, mult: 0.8 };
+        if (pts >= 80)  return { label: 'Boss Nhẹ', picks: 1, mult: 1.0 };
+        return null;
+    }
+
+    function getBossKillCounts(data) {
+        if (!data.contains('boss_kills', 10)) {
+            data.put('boss_kills', new CompoundTag());
+        }
+        return data.getCompound('boss_kills');
+    }
+
+    function grantBossBonus(player, entityId, pts) {
+        let prof = getBossTierProfile(pts);
+        if (!player || !prof) return { granted: false, reason: 'not_boss', gains: [] };
+        let data = getData(player);
+        let kills = getBossKillCounts(data);
+        let count = kills.getInt(entityId);
+        if (count >= BOSS_KILL_CAP_PER_TYPE) {
+            return { granted: false, reason: 'capped', count: count, gains: [] };
+        }
+        kills.putInt(entityId, count + 1);
+
+        let pool = [];
+        for (let i = 0; i < BOSS_STATS.length; i++) {
+            let bst = BOSS_STATS[i];
+            if (getStatValue(data, bst) + 0.0001 < bst.max) pool.push(bst);
+        }
+        if (pool.length === 0) {
+            return { granted: true, reason: 'all_maxed', count: count + 1, gains: [] };
+        }
+
+        let gains = [];
+        let picks = Math.min(prof.picks, pool.length);
+        for (let p = 0; p < picks; p++) {
+            let idx = Math.floor(Math.random() * pool.length);
+            let pick = pool.splice(idx, 1)[0];
+            let step = Math.round(pick.baseStep * prof.mult * 1000) / 1000;
+            let nextVal = Math.min(pick.max, Math.round((getStatValue(data, pick) + step) * 1000) / 1000);
+            data.putDouble(pick.key, nextVal);
+            gains.push({ stat: pick, step: step, value: nextVal, maxed: nextVal + 0.0001 >= pick.max });
+        }
+
+        applyModifiers(player);
+        if (gains.length > 0) {
+            player.tell(Text.of('§5✦ [Thợ Săn · ' + prof.label + '] §7Thưởng hạ gục §f(' + (count + 1) + '/' + BOSS_KILL_CAP_PER_TYPE + ')§7:'));
+            for (let g = 0; g < gains.length; g++) {
+                let item = gains[g];
+                player.tell(Text.of('  §a+' + item.step + ' ' + item.stat.label
+                    + ' §7(' + item.value + '/' + item.stat.max + ')' + (item.maxed ? ' §6[MAX!]' : '')));
+            }
+            player.playSound('minecraft:ui.toast.challenge_complete', 0.65, 1.15);
+        }
+        return { granted: true, reason: 'ok', count: count + 1, gains: gains };
+    }
+
+    function ensureStarterUchigatana(player) {
+        if (!player || !player.tags.contains(TAG_HUNTER)) return false;
+        let data = getData(player);
+        if (data.getBoolean('starter_uchigatana_given')) return false;
+        let weapon = Item.of('epicfight:uchigatana', {
+            Enchantments: [{ id: 'soulbound:soulbound', lvl: 1 }]
+        }).withLore([
+            Text.of('§7[Độc quyền Thợ Săn] Soulbound · Cấm cắt ở máy cắt đá')
+        ]);
+        weapon.getOrCreateTag().putBoolean(NO_STONECUTTER_TAG, true);
+        data.putBoolean('starter_uchigatana_given', true);
+        if (player.give) {
+            player.give(weapon);
+        } else {
+            player.getInventory().add(weapon);
+        }
+        player.tell(Text.of('§6✦ [Thợ Săn] §fĐã nhận vũ khí khởi đầu: §eUchigatana (Soulbound · Cấm Stonecutter)§f!'));
+        return true;
     }
 
     function pointsForEntity(entity) {
@@ -272,15 +411,29 @@
             let done = v + 0.0001 >= st.max;
             lines.push((done ? '§6✔ ' : '§7• ') + st.label + ': §f' + v + '§7/' + st.max + (done ? ' §6[MAX]' : ''));
         }
+        let kills = getBossKillCounts(data);
+        let bossTypes = kills.getAllKeys().size();
+        lines.push('§5─── Thưởng Boss (độc lập, tối đa ' + BOSS_KILL_CAP_PER_TYPE + ' lần/loại) ─── §8(' + bossTypes + ' loại đã hạ)');
+        for (let j = 0; j < BOSS_STATS.length; j++) {
+            let bst = BOSS_STATS[j];
+            let bv = getStatValue(data, bst);
+            let bdone = bv + 0.0001 >= bst.max;
+            lines.push((bdone ? '§d✔ ' : '§7• ') + bst.label + ': §f' + bv + '§7/' + bst.max + (bdone ? ' §d[MAX]' : ''));
+        }
         return lines;
     }
 
     // Export for headless tests
     global.HunterOrigin = {
         STATS: STATS,
+        BOSS_STATS: BOSS_STATS,
+        BOSS_KILL_CAP_PER_TYPE: BOSS_KILL_CAP_PER_TYPE,
         MOB_POINTS: MOB_POINTS,
         POINTS_PER_ROLL: POINTS_PER_ROLL,
         addPoints: addPoints,
+        grantBossBonus: grantBossBonus,
+        getBossTierProfile: getBossTierProfile,
+        ensureStarterUchigatana: ensureStarterUchigatana,
         applyModifiers: applyModifiers,
         getData: getData,
         isAllMaxed: isAllMaxed,
@@ -298,11 +451,17 @@
         if (!killer.tags.contains(TAG_HUNTER)) return;
 
         let pts = pointsForEntity(target);
-        if (pts > 0) addPoints(killer, pts);
+        if (pts > 0) {
+            addPoints(killer, pts);
+            if (pts >= 80) {
+                grantBossBonus(killer, String(target.getType()), pts);
+            }
+        }
     });
 
     PlayerEvents.loggedIn(event => {
         applyModifiers(event.player);
+        ensureStarterUchigatana(event.player);
     });
 
     PlayerEvents.respawned(event => {

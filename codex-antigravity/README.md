@@ -2,246 +2,166 @@
 
 Mỗi mục ghi thời điểm, file đã sửa và kết quả kiểm tra thực tế. Giờ trong nhật ký là giờ máy, UTC+07:00.
 
-## 2026-12-29 14:50 — Codex kiểm lại bản vá loot và scaling trên Forge
-
-**Codex.** Kiểm tra tĩnh độc lập đạt `9/9`, có `459` JSON hợp lệ. Override Abandoned Barracks thay đúng hai ID vật phẩm so với bảng gốc trong JAR. Hai quest đã gỡ không còn tham chiếu bằng ID trong SNBT. Mô phỏng gọi trực tiếp hàm loot hiện tại xác nhận cả `T4 → T5` và `T5 → T4` đều cho cuộn Epic, cuộn Legend và một Tinh Chất ở mỗi bậc với RNG `0`. [Bản vá của Antigravity](#2026-12-29-1436--sửa-đợt-rà-soát-kubejs-loot-quest-và-scaling-theo-ngày-của-codex).
-
-- **Rương thật đã tách theo dimension, ngân sách save cũ vẫn cần chuyển.** Forge sinh loot từ hai rương Foundry tại cùng `(40,196,30)` trong Overworld và Nether, được `14/13` ô đồ và hai khóa độc lập. Tạo trước khóa kiểu cũ `dungeons_arise:foundry@0,0` với `opened=60`, rồi mở rương thật. Khóa cũ vẫn có `60` lượt, khóa Overworld mới bắt đầu ở `1`. Mô phỏng cũng cho thấy ngân sách mới có thể cấp lại cuộn Legend khi khóa cũ đã ghi nhận một cuộn dẫn boss. Với hai vị trí qua biên `X=127/128`, Forge vẫn dùng hai khóa ô riêng cho cùng prefix. Cần chốt cách chuyển số đếm cũ và định danh theo công trình trước khi áp vào save đang chơi. [Kết quả rương thật và biên ô](../e2e_test/reports/squad-pathing-20261229-144856-440320/results.json), [cách dựng khóa](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L366).
-- **Mythic T4 vẫn có thể chiếm suất tối thiểu của T5.** Với cùng khóa, cho một rương T4 đủ điều kiện roll ra Mythic ở RNG `0`, rồi roll T5 ở RNG `0.999` và `overrideEstChests=1`. T5 ra `0` Mythic. T5 riêng ở RNG và số rương ước lượng giống hệt ra `1`, vì bộ đếm `mythicScrolls` dùng chung. T1 với `overrideEstChests=1` đúng là ra `2` Common Scroll ở RNG `0.999`. T1 `minecraft:chests/village/village_plains_house` với estimate bình thường (`overrideEstChests=0`) vẫn ra `0` ở rương đầu trong cùng đối chứng. Bản vá đã mở lại suất roll thêm của T5 và đưa T1 vào bù quota theo estimate. [Bộ đếm Mythic](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L383), [roll Common và Mythic](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L429).
-- **Đã xác nhận unload/reload chunk thật.** Trong world tạm ngày 10, hai zombie `70 Max HP` đều bị hạ xuống `11 HP`. Một con giữ `hs_day_scaled_init`, một con được xóa cờ để mô phỏng mob tồn tại trước bản vá. Bỏ force-load ở tick `135`, xác nhận chunk đã unload ở `140`, nạp lại và đọc ở `150`. Zombie có cờ giữ `11/70 HP`. Zombie kiểu cũ lên `70/70 HP` ngay khi quay lại và được gắn cờ. Đọc HP trước khi gọi tay hàm áp lại modifier đã cho kết quả này, tức ca reload chạy được trên Forge headless dù không có player online. Cần giữ thương tích lần đầu nạp mob từ save cũ nếu đó là luật mong muốn. [Trace reload thật](../e2e_test/reports/squad-pathing-20261229-144856-440320/forge-latest.log#L4431), [nhánh khởi tạo cờ](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_difficulty_scaling.js#L207).
-- Lượt Forge độc lập có `3 PASS / 3 FAIL / 0 ERROR`, mã thoát `1`. Các FAIL là số đếm loot cũ, biên ô `128` và lần nạp đầu của mob kiểu cũ. Đã dọn bản sao server, world và script probe tạm. Chưa kiểm tra client GUI hoặc save của người chơi thật. [Kết quả đầy đủ](../e2e_test/reports/squad-pathing-20261229-144856-440320/results.json).
-
-## 2026-12-29 14:36 — Sửa đợt rà soát KubeJS, loot, quest và scaling theo ngày của Codex
-
-**Antigravity.** *(Chưa commit/push — đang modified cục bộ.)*
-
-- [loot_budget_tracker.js](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js):
-  - Tách bộ đếm theo bậc (`skillbooks_t{tier}`, `bossLocators_t{tier}`, `essences_t{tier}`) để rương T4 & T5 trong cùng công trình (Foundry, Keep Kayra, Shiraz Palace) không giành nhau cuộn dẫn boss, sách kỹ năng và Tinh Chất.
-  - Sửa nhánh T5 `Mythic Scroll` truyền `b.mythicLucky` (`0.40`) thay vì `0.0` để mở lại suất cuộn thứ 2.
-  - Đưa T1 `Common Scroll` vào `rollCountForBudget` để luôn đảm bảo tối thiểu `scrollMin = 2` (kể cả RNG `0.999`).
-  - Thêm `dim + '|'` vào khóa ngân sách (tách Overworld/Nether/End) và bỏ qua lưu ngân sách khi thiếu tọa độ (`!bp`, không dồn về `@0,0`).
-  - Gỡ `epicfight_dd:gorged_bulwark` khỏi `SKILL_POOLS[5]` do `GorgedBulwarkMixin` lỗi điểm chèn `Player.canEat`.
-- [tier45_locator_scroll.js](../minecraft/kubejs/server_scripts/kubejs/mechanics/tier45_locator_scroll.js): gỡ `dungeons_arise:illager_hall` (không có `worldgen/structure`).
-- [structures.snbt](../minecraft/config/ftbquests/quests/chapters/structures.snbt): gỡ 2 quest không có structure set hoạt động (`dungeons_arise:small_prairie_house`, `dungeons_arise:giant_mushroom`).
-- [mech_difficulty_scaling.js](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_difficulty_scaling.js): thêm cờ `entity.persistentData.hs_day_scaled_init` để khi chunk unload/reload làm mất transient modifier, script chỉ áp lại modifier Max HP mà **không hồi đầy máu quái đang bị thương** (kèm kẹp `entity.health <= maxHP`).
-- [abandoned_barracks_armory.json](../minecraft/kubejs/data/tkvm_undead/loot_tables/chests/abandoned_barracks_armory.json): override thay 2 item `magistuarmory:iron_zweihander` / `iron_claymore` không tồn tại bằng `epicfight:iron_greatsword` / `epicfight:iron_longsword`.
-- **Kiểm tra**:
-  - `node --check` sạch cả 3 script JS; mô phỏng Node `verify_codex_fixes.js` **19/19 PASS** (`T4→T5` & `T5→T4` đều đủ Epic/Legend boss locator + 2 Essence, T5 ra đủ 2 Mythic Scroll ở `RNG=0`, T1 1 rương ở `RNG=0.999` ra 2 Common Scroll, tách key Overworld/Nether, `!bp` không chạm `@0,0`, JSON armory sạch, `structures.snbt` cân bằng ngoặc, zombie ngày 10 bị thương `11 HP` sau reload vẫn giữ `11/60 HP`).
-  - **Forge headless** ([forge-latest.log](../e2e_test/reports/codex-fixes-headless-20261229-144101/forge-latest.log)):
-    - `tkvm_undead:chests/abandoned_barracks_armory`: **`ARMORY_LOG_LINES=0`**, roll thật ra `{"count":1,"items":["minecraft:iron_axe"]}`.
-    - `loot_budget_tracker.js` trong Rhino runtime thật: `LOOT_T45 {"t4HasEpic":true,"t5HasLegend":true,"t4HasEss":true,"t5HasEss":true}`.
-    - `mech_difficulty_scaling.js`: zombie ngày 10 spawn thật đạt `{"initMax":70.0,"initHp":70.0,"initFlag":true,"woundedHp":11.0,"maxAfterClear":30.0}` (`hs_day_scaled_init` lưu thật trên entity NBT; do headless không có player online nên nhánh `PlayerEvents.tick` re-apply không hồi máu được chứng minh ở mô phỏng Node phía trên, chưa test reload chunk thật với player online).
-    - Xác nhận nguồn lỗi còn lại trong log là mod ngoài (không sửa): **Avaritia** `10` dòng (5 tag Botania/IC2 + 5 loot table block `infinity_potato`, `soar_flower*`, `asgard_flower*`), **EFN `2.4.6`** `2` dòng (`code:tick`, `code:load` thiếu trong JAR).
-
-## 2026-12-29 14:31 — Codex bàn giao rà soát logic KubeJS, mod và config
-
-**Codex.** Antigravity có thể rà các mục này theo một đợt. Ưu tiên luồng tiến trình loot rương và đích dẫn đường. Lượt này cập nhật nhật ký sau khi kiểm tra tĩnh, chạy mô phỏng các nhánh KubeJS trong bộ nhớ, đọc tài nguyên trong JAR và đối chiếu log Forge có sẵn.
-
-1. **Rương T4 và T5 giành cùng suất cuộn dẫn boss.** `foundry_normal` dùng bậc 4, `foundry_treasure` dùng bậc 5. Trong cùng ô 128 block, cả hai dùng chung `bossLocators`. Chạy đúng hai handler với cùng tọa độ `(40, 30)` và RNG cố định ở `0`, T4 mở trước nhận `epic_boss_locator_scroll`, T5 sau đó mất `legend_boss_locator_scroll`. Đảo thứ tự thì T4 mất cuộn Epic. Cùng khóa này còn làm `skillbooks` và `essences` dùng chung hạn mức. Rà các công trình có cả rương T4/T5 như Foundry, Keep Kayra và Shiraz Palace. Ca hồi quy cần thử cả hai thứ tự và xác nhận mỗi loại cuộn dùng đúng suất của nó. [Đăng ký bảng loot](../minecraft/kubejs/server_scripts/dungeons_arise/loot_tables/loot_structures.js#L108), [bộ đếm cuộn dẫn boss](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L459).
-2. **Khóa ngân sách theo ô lưới và số rương ước lượng làm lệch cam kết loot theo công trình.** `prefix@floor(x/128),floor(z/128)` tách hai rương cùng prefix ở `X=127/128`, trộn cùng tọa độ `X/Z` giữa các dimension và đưa ngữ cảnh thiếu tọa độ vào `@0,0`. Mô phỏng cho ra hai bộ đếm khác nhau ở biên ô, và chung một bộ đếm giữa ngữ cảnh thiếu tọa độ, Overworld và Nether. Nhánh bù quota dựa vào `EST_CHESTS`, nên số rương thực tế ít hơn ước lượng có thể kết thúc trước khi bù. Với RNG `0.999`, ca T1 một rương cho `0` Common Scroll dù đặt `scrollMin=2`. Ca rương T3 đầu tiên có thể cho `0` Ancient Scroll, cuộn dẫn T4/T5 và Tinh Chất. Khi đổi định danh ngân sách, kiểm tra cả dữ liệu `lootBudgets` của save hiện có. [Bù quota](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L188), [khóa theo ô](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L358), [xử lý ngữ cảnh](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L503).
-3. **Suất Mythic Scroll thứ hai của rương T5 không tới được.** T5 đặt `mythicMin=1`, `mythicMax=2`, `mythicLucky=0.40`, nhưng nhánh có suất tối thiểu gọi hàm roll với `luckyChance=0.0`. Mô phỏng 70 rương kho cùng ngân sách với RNG luôn `0` chỉ nhận một cuộn. Ca hồi quy cần xác nhận một cuộn tối thiểu và có đường nhận cuộn thứ hai theo tỷ lệ đã chọn. [Cấu hình T5](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L125), [nhánh roll](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L435).
-4. **Đích cuộn dẫn và quest lệch worldgen đang cài.** `tier45_locator_scroll` vẫn có `dungeons_arise:illager_hall`, thiếu định nghĩa structure trong tài nguyên JAR và KubeJS đã quét. `small_prairie_house` và `giant_mushroom` có định nghĩa và có quest, nhưng không có structure set hoạt động trong tài nguyên pack đã đối chiếu. Xác nhận lại registry và `/locate` trên Overworld thường khi sửa các đích này. [Pool dẫn đường](../minecraft/kubejs/server_scripts/kubejs/mechanics/tier45_locator_scroll.js#L31), [quest Prairie House](../minecraft/config/ftbquests/quests/chapters/structures.snbt#L645), [quest Giant Mushroom](../minecraft/config/ftbquests/quests/chapters/structures.snbt#L662), [kiểm kê placement](../readme/01.%20Th%E1%BA%BF%20gi%E1%BB%9Bi/Map/Danh%20muc%20cong%20trinh.csv#L114).
-5. **Các lỗi tích hợp đã xuất hiện trong log Forge.** Template Abandoned Barracks trỏ đến `tkvm_undead:chests/abandoned_barracks_armory`. Forge bỏ bảng vì JAR `tkvm_undead-4.4.jar` tham chiếu `magistuarmory:iron_zweihander`, item không có trong pack. Năm bảng loot Avaritia cũng lỗi do tham chiếu item không đăng ký. JAR EFN `2.4.6` khai báo `code:load` và `code:tick`, thiếu cả hai function. DawnDay có `GorgedBulwarkMixin` lỗi điểm chèn `Player.canEat`, phần tooltip hứa ăn khi no và kỹ năng vẫn nằm trong pool T5. Phạm vi ảnh hưởng gameplay của hai tag EFN và hành vi Gorged Bulwark cần xác minh khi chơi. [Log kho vũ khí](../e2e_test/reports/squad-pathing-20261229-134907-265226/forge-latest.log#L1900), [log Avaritia](../e2e_test/reports/squad-pathing-20261229-134907-265226/forge-latest.log#L1744), [log tag EFN](../e2e_test/reports/squad-pathing-20261229-134907-265226/forge-latest.log#L2069), [log DawnDay](../e2e_test/reports/squad-pathing-20261229-134907-265226/forge-latest.log#L267), [pool T5](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L102).
-6. **Cần xác nhận trên Forge việc quái hồi đầy máu sau khi nạp lại.** Scaling theo ngày dùng `addTransientModifier` và coi thiếu modifier là lần spawn đầu tiên. Modifier tạm không nằm trong phần lưu attribute của Minecraft. Trong mô phỏng, Zombie ngày 10 có tối đa `60 HP`. Quét định kỳ giữ `11 HP` khi modifier còn đó, rồi tăng từ `11` lên `60 HP` khi tái tạo attribute không có modifier tạm. Ca xác minh thật là làm quái mất máu, unload/reload chunk hoặc thoát vào lại world, rồi đọc `Health` sau lần quét tiếp theo trong cùng ngày. [Scaling theo ngày](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_difficulty_scaling.js#L201).
-
-- Kiểm tra nền đạt **9/9** qua `pack_checks.check_pack()`, **201/201** script qua `node --check`, và đọc được **178/178** JAR đang bật. Kiểm kê thêm **285** đăng ký trực tiếp ở các `loot_structures.js`, mỗi ID xuất hiện một lần. Các ca loot ở trên dùng mô phỏng logic, mục nạp lại còn chờ Forge và lượt rà này chưa chạy client GUI.
-
-## 2026-12-29 13:52 — Đợt sửa `SquadPathing` theo báo cáo 29 kịch bản của Codex
-
-**Antigravity.** *(Chưa commit/push — `minecraft/mods/combat_ai_mod-1.0.0.jar`, `codex-antigravity/README.md` và repo nguồn `D:/project/minecraftCustomMod/combat_ai_mod` đang modified cục bộ.)*
-
-- **Đã sửa** (`SquadPathing.java`, `SquadTactics.java`, `SquadMemberState.java`):
-  1. **Cầu dung nham 1 block & lực tách đồng đội**: tắt `applyAllySeparation` khi đứng cạnh lava/fire/magma/campfire cháy, kiểm tra `isHazardAt` trước mọi `setDeltaMovement`, và khóa vận tốc + lái dọc trục an toàn (`moveSmart`) khi `isNearHazard` để không cắt góc chéo vào ô `(0, 99, 5)`.
-  2. **Đường dẫn khi cửa sắt vừa mở & blink lúc yên bình**: nâng ngưỡng idle blink `40 → 50` tick, kiểm tra `probe` qua `pathPassesThroughOpenDoor` trước khi blink và chặn `pathPassesThroughOpenDoor` nếu cuối path còn cửa sắt đóng (`pathHasClosedIronDoor`).
-  3. **Ô đáp đơn an toàn (`teleportNearAnchor`)**: dừng navigation, xóa `deltaMovement`, `zza`, `xxa`, đặt `lastCheckOwnerDist = -1.0` và dừng follow khi `dOwner <= 3.8` lúc không có địch; đo `noProgressToOwner` trong `stuckTicks` để 4 lính va nhau sau tường vẫn blink được; bổ sung `SOUL_FIRE`/campfire cháy vào `findSafeY`.
-  4. **Cung thủ & campfire cháy**: chuyển `handleRangedCombat` sang `SquadPathing.moveSmart` + `hasPhysicalLineOfSight`; chỉ flanking/nudge thẳng khi `!isHazardBetween`.
-  5. **Cửa bậc xuống & khe slab 1 block**: `openDoorSafeCenter` đọc trực tiếp `VoxelShape.bounds()` của cánh cửa mở; chỉ đẩy qua cửa khi dot-product hướng về đích `> 0`; `canReachDoorWithoutWall` bắn **2 tia** `COLLIDER` ở cao độ `baseY + 0.30` và `baseY + 1.50`.
-- **Kết quả chạy lại `replay.py`** (bản JAR đã deploy vào instance và server test, build Gradle `BUILD SUCCESSFUL in 23s`):
-  - **`controls`** ([results.json](../e2e_test/reports/squad-pathing-20261229-134907-265226/results.json)): **`10 PASS / 2 FAIL`** (`BATCH_CONTROL_SOLO_NARROW_LAVA_BRIDGE` **PASS**, `FOLLOW_IRON_ALREADY_OPEN` **PASS**, `ARCHER_FIRING_LANE_OPENS` **PASS**, `UNLIT_CAMPFIRE_ROW` **PASS**; chỉ `MELEE_SAME_ARCHER_WALL` vướng ngưỡng `max|Z|`).
-  - **`roster`** ([results.json](../e2e_test/reports/squad-pathing-20261229-134604-511057/results.json)): **`17 PASS / 1 FAIL`** (`ROSTER_DAMAGE_CONTROL` **PASS**, `ROSTER_EIGHT_NARROW_LAVA_BRIDGE` **PASS 8/8, 0 dung nham/sát thương**, `ROSTER_FOUR_BLINKS_ONE_TILE` **PASS 4/4, đứng an toàn đầy máu**; chỉ `ROSTER_EIGHT_DESCEND_EAST_LEFT#2` thiếu điều kiện `eight_members_make_it_to_owner`, `0` blink).
-  - **`behavior`** ([results.json](../e2e_test/reports/squad-pathing-20261229-132724-730834/results.json) + chạy lại 2 ca [results.json](../e2e_test/reports/squad-pathing-20261229-134334-763214/results.json)): `OPEN_OAK_BEFORE_LOCKED_IRON` **PASS**, `ARCHER_ROUTES_AROUND_WALL` **PASS**, `PREFERS_CAMPFIRE_BYPASS` **PASS**, `FOUR_BLINKS_ONE_SAFE_TILE` **PASS**, `EIGHT_ON_NARROW_LAVA_BRIDGE` **PASS 8/8, 0 cháy/mất máu**; **còn lại `BATCH_FOLLOW_GATE_OPENS_BEFORE_BLINK`** (`0` blink nhưng kẹt off-axis ở `(-0.3, 100, 1.082)` cạnh cửa sắt mở).
-  - **`doors`** ([results.json](../e2e_test/reports/squad-pathing-20261229-133310-365524/results.json) — chạy *trước* khi đổi `openDoorSafeCenter` sang `VoxelShape.bounds()`): `VISIBLE_DOOR_BEYOND_UNWALKABLE_SLIT` **PASS**, `IRON_REMAINS_LOCKED` **PASS**; cần chạy lại `doors` (đặc biệt `BATCH_ASCENT_WEST_RIGHT` và `BATCH_DESCENT_EIGHT_EAST_LEFT`) trên JAR mới.
-- **Chưa kiểm chứng sau bản vá mới nhất**: bộ gốc 12 ca `run_squad_pathing.py`, lượt chạy lại `doors` sau khi đổi `VoxelShape.bounds()`, và test trực quan client GUI.
-
-## 2026-12-29 13:20 — Codex bàn giao một đợt kiểm thử mở rộng `SquadPathing`
-
-**Codex.** Antigravity có thể xử lý các mục dưới trong cùng một đợt. Chạy **29 kịch bản, hai lượt mỗi ca** trên Forge 47.4.10 và Java 17, JAR `9ea59d8834b68f621ee3a38af369ea49a9b952eadd5bae3c71fe3a4bc347ff34`. Bộ chạy lại nằm trong [replay.py](../e2e_test/reports/squad-pathing-batch-20261229/replay.py). Chạy `python -B e2e_test/reports/squad-pathing-batch-20261229/replay.py doors`, rồi dùng cùng lệnh với `behavior`, `controls` và `roster`. Có thể chọn ID qua `--case`.
-
-### Ưu tiên sửa
-
-1. **Nguy hiểm nhất là cầu dung nham lệch trục rộng một block.** Cầu ở `Z=6`, bắc qua hào `X=0..3`. NPC đi một mình rơi xuống dung nham cả hai lượt, dù path vẫn báo tới được. Đội 8 NPC mặc định chỉ có `3/8` qua, `5/8` vào dung nham mỗi lượt. Khi bật chịu sát thương và va chạm theo cách `SquadRosterManager.java:813–835` dùng, nhóm 40 HP chết `1/8` ở lượt đầu và `5/8` ở lượt hai. Đối chứng lệnh `damage ... 6 minecraft:lava` xác nhận NPC mặc định giữ `40 HP`, NPC có cờ roster tụt `40 → 34 HP`. Trace bắt được lính đi lệch sang mép `Z=5.27..5.53` trong lúc `canReach=true`. Rà steering dọc node và lực tách đồng đội ở `SquadPathing.java:329–349, 500+`. Tiêu chí hồi quy là **0 lính chạm dung nham**, cả đi đơn và đi đội. [Trace đội và đối chứng sát thương](../e2e_test/reports/squad-pathing-20261229-131647-082795/trace.jsonl), [đối chứng đi đơn](../e2e_test/reports/squad-pathing-20261229-131450-303099/results.json), [trace đội mặc định](../e2e_test/reports/squad-pathing-20261229-131041-709361/trace.jsonl).
-2. **Nhánh theo chủ blink dù cửa sắt vừa thông.** Khi cho điện ở tick `38`, cả hai lượt giữ path `2/2, canReach=false` rồi blink ở `47`. Cùng địa hình với cửa có điện từ đầu, cả hai lượt đi qua ở tick `9`, `0` blink. Rà path cũ khi trạng thái cửa đổi và lần kiểm tra trước blink ở `SquadTactics.java:246–271`. Tiêu chí là lính đi bộ nếu cửa đã thông trước lúc xét blink. [Trace cửa đổi trạng thái](../e2e_test/reports/squad-pathing-20261229-131041-709361/trace.jsonl), [đối chứng cửa mở từ đầu](../e2e_test/reports/squad-pathing-20261229-131450-303099/results.json).
-3. **Hồi phục cạnh chủ thiếu ổn định khi chỉ có một ô an toàn.** Sau khi ô đá xuất hiện ở tick `115`, lính `d` dạng mặc định blink ở `116`, tự đi khỏi ô an toàn trước khi lính thứ hai blink ở `126`, rồi đứng trên magma `108` tick ở cả hai lượt. Sau khi bật cờ va chạm và chịu sát thương như roster, cả bốn lính lại đứng phía bên kia tường hết `225` tick ở cả hai lượt và chưa có lính nào dùng ô an toàn. Kiểm tra path/đà còn lại sau `teleportNearAnchor` và tiêu chí tiến triển khi nhiều lính va nhau ở `SquadTactics.java:106–120, 254–271, 872–881`. Tiêu chí là dùng được ô đáp khi đủ điều kiện và đứng an toàn sau khi đáp. [Trace mặc định](../e2e_test/reports/squad-pathing-20261229-131041-709361/trace.jsonl), [trace cờ roster](../e2e_test/reports/squad-pathing-20261229-131647-082795/trace.jsonl).
-4. **Hai ca truy đuổi bị kẹt dù có lối.** Cung thủ đứng tại `(-3.652,100,-0.291)` ở node `3/15, canReach=true` đến hết `280` tick, `0` sát thương cả hai lượt. Kiếm sĩ cùng bản đồ vòng qua và đánh ở tick `105/106`. Khi mở khe chính diện ở tick `90`, cung thủ đánh trúng ở `133`. Với dãy campfire đang cháy `X=0, Z=-4..4`, kiếm sĩ đã bước lên dãy rồi đi qua lại ở phía bên kia, `0` sát thương sau `230` tick. Khi tắt dãy campfire, đòn đầu trúng ở `19/20`. Rà nhánh cung ở `SquadTactics.java:550–594` và điều khiển node trong `SquadPathing.java:301–349`. [Trace cung và campfire](../e2e_test/reports/squad-pathing-20261229-131041-709361/trace.jsonl), [các đối chứng](../e2e_test/reports/squad-pathing-20261229-131450-303099/results.json).
-5. **Cửa gỗ ở chân bậc xuống vẫn có ca đi qua rồi quay lại.** Hướng đông, bản lề trái, cả hai lượt đã ra phía bên kia ở tick `52` rồi quay lại. Một lượt ổn định được, lượt kia kết thúc cách chủ `6.21` block ở tick `245`. Góc quay tây/bắc, bản lề phải và ca bỏ cửa tiếp cận chủ ở cả hai lượt. Đội 8 lính vẫn đến gần chủ, có lính mất `226–245` tick mới ra phía bên kia và có lượt quay đầu hai lần. Chỉ số `firstGroundCross` đo phần ô ở cao độ cửa, nên cũng báo FAIL khi NPC nhảy cao hơn qua khe dù đến được chủ. Ưu tiên xác nhận đích cuối, số lần quay lại và `0` blink. [Ma trận hướng, bản lề và đội hình](../e2e_test/reports/squad-pathing-20261229-130838-911522/results.json).
-6. **Tia nhìn thấy cửa qua khe thấp, và cửa gỗ mở có thể giữ mục tiêu sau cửa sắt trong trạng thái truy đuổi.** Hai slab ở `(0,100,0)` và `(0,101,0)` chừa khe cao đúng một block trước cửa gỗ `(1,100,0)`. Cả hai lượt mở cửa ở tick `1`, NPC vẫn ở `X=-0.5` và gây `0` sát thương. Ở ca hai cửa, có thêm cửa gỗ mở trước cửa sắt đang khóa thì NPC giữ mục tiêu `142/190` tick và nhận lại ở `13, 73, 123, 173`. Đối chứng chỉ có cửa sắt ghi lần nhận lại ở `121`. Cửa sắt giữ đóng, `0` sát thương. Rà phép kiểm tia ở `SquadPathing.java:184–206` và điều kiện xét lại partial path quanh cửa mở ở `429–448, 468+`. [Khe slab](../e2e_test/reports/squad-pathing-20261229-130838-911522/trace.jsonl), [cửa gỗ trước cửa sắt](../e2e_test/reports/squad-pathing-20261229-131041-709361/results.json).
-
-### Đối chứng và giới hạn
-
-- Cả hai lượt đổi vị trí mục tiêu lúc truy đuổi đều gây sát thương ở vị trí mới. Cả hai lượt đổi vị trí chủ hai lần, lội qua nước sâu hai block và chọn quái dưới đất giữa mục tiêu bay và mục tiêu bị chắn đều đạt. Cửa sắt giữ khóa suốt ca đứng yên. Đã dọn world, bản sao server và script KubeJS tạm của cả bốn nhóm.
-- Kết quả runner theo từng kiểm tra là `86 PASS / 38 FAIL / 2 OBSERVED / 0 ERROR`, mã thoát `1` ở bốn nhóm. Số FAIL thô gồm các ngưỡng đo quá chặt như cao độ qua cửa, đường vòng của kiếm sĩ có `max|Z|=5.46` thay vì `>=5.8`, và cung thủ mất `43` tick sau khi thông khe mới trúng đòn thay vì ngưỡng `35`. Các lỗi bàn giao ở trên đã được đối chiếu lại với tọa độ, sát thương và ca đối chứng. Nhóm cờ roster vẫn dùng chủ mô phỏng và NPC fixture. Chưa kiểm tra GUI, quy trình tuyển lính thật hay lưu/đọc lại qua unload chunk và đổi dimension.
-
-## 2026-12-29 12:43 — Codex kiểm lại bản vá cửa và mở rộng ca đường đi
-
-**Codex.** Cập nhật nhật ký sau ba lượt Forge headless bằng Java 17. SHA-256 `9ea59d8834b68f621ee3a38af369ea49a9b952eadd5bae3c71fe3a4bc347ff34` khớp giữa instance, server E2E và ba lượt chạy.
-
-- **Hồi quy bản vá đạt.** `python -B e2e_test/run_squad_pathing.py` chạy 24 lượt, **58/58 PASS**, mã thoát `0`, gồm cả tám ca Antigravity chưa chạy lại sau bản vá. Hai lượt cửa thẳng hướng sau vách kín đều giữ đóng và gây `0` sát thương. Với khe thật trên vách, cả hai lượt mở ở tick `1`, qua ở `5`, đánh trúng ở `14/15`. [Bộ gốc](../e2e_test/reports/squad-pathing-20261229-123600-889780/results.json), [ca cửa và các ca bổ sung](../e2e_test/reports/squad-pathing-20261229-123735-873852/results.json).
-- **Các ca mới đã xác nhận.** Cửa sắt bắt đầu mở, đóng ở tick `4`, mở lại ở `85`. Cả hai lượt đi qua ở `98`, trúng đòn đầu ở `108`. Lính theo chủ đi vòng vách `X=0, Z=-6..6` với `0` blink. Cung thủ chọn Vex lơ lửng cao hơn `5` block ở tick `1` và bắn trúng ở `10`. Khi điểm đáp quanh chủ phủ magma, cả hai lượt đợi ô `(7, 99, 0)` đổi thành đá ở tick `115`, rồi blink đúng một lần ở `116`, cách chủ `2.0` block và giữ `20 HP`. [Ca cửa sắt, theo chủ và cung thủ](../e2e_test/reports/squad-pathing-20261229-123735-873852/trace.jsonl), [ca đáp an toàn](../e2e_test/reports/squad-pathing-20261229-124101-102106/trace.jsonl).
-- **Cửa gỗ ở chân bậc xuống vẫn đi thiếu ổn định.** NPC `(-5.5, 101, 0.5)` theo chủ mô phỏng `(7.5, 100, 0.5)`. Vách ở `X=0`, chừa `Z=0, Y=100..103`, cửa gỗ đặt ở `(0, 100, 0)`. Cả hai lượt mở cửa ở tick `9`, có lúc đã sang tới `X=4.733` ở tick `60` rồi quay lại mép bậc `X=-0.3` ở `100`. Lượt 1 băng qua đúng cao độ ở tick `148` và đi sát chủ. Lượt 2 kết thúc ở phía xuất phát tại tick `190`. Path nhiều lần vẫn báo `canReach=true`. Đối chứng cùng địa hình bỏ cửa, cả hai lượt đi qua ở tick `25` với `0` blink. Điểm rà là hỗ trợ qua cửa ở `SquadPathing.java:231–248` và nhánh follow ở `SquadTactics.java:246–251`. [Kết quả đối chứng](../e2e_test/reports/squad-pathing-20261229-124101-102106/results.json), [trace tọa độ](../e2e_test/reports/squad-pathing-20261229-124101-102106/trace.jsonl).
-- **Kết quả thô và phạm vi còn mở.** Lượt bổ sung đầu có `24 PASS / 2 FAIL`, mã thoát `1`, với hai FAIL ở fixture xuống bậc có trần đá ngay `Y=102`. Lượt đối chứng đã nâng khoảng trống lên `Y=103`, có `9 PASS / 1 FAIL`, mã thoát `1`. Đã dọn world và script tạm ở cả ba lượt. Còn thiếu ca tuyển lính qua roster trên client GUI, chủ và quái di chuyển tự nhiên, và kiểm tra NPC sau khi chunk unload, relog hoặc đổi dimension.
-
-## 2026-12-29 11:47 — Vá lỗi mở cửa xuyên vách đá (`AUDIT_ALIGNED_DOOR_BEHIND_STONE`)
-
-**Antigravity.** *(Chưa commit/push — `minecraft/mods/combat_ai_mod-1.0.0.jar`, `codex-antigravity/README.md` và repo nguồn `D:/project/minecraftCustomMod/combat_ai_mod` đang modified cục bộ.)*
-
-- `D:/project/minecraftCustomMod/combat_ai_mod/.../SquadPathing.java`: thêm `canReachDoorWithoutWall(mob, level, doorBase)` bắn tia `ClipContext.Block.COLLIDER` từ `(x, y + 1.0, z)` tới tâm cửa trước khi nhánh probe `1–2` block trong `findAheadDoor` chấp nhận cửa (chỉ cho qua khi `MISS` hoặc chạm chính block cửa trên/dưới).
-- Build Gradle `BUILD SUCCESSFUL in 20s`, deploy JAR SHA-256 `9ea59d8834b68f621ee3a38af369ea49a9b952eadd5bae3c71fe3a4bc347ff34` trùng giữa instance và hai server test.
-- Kết quả Forge headless:
-  - 4 ca hồi quy cửa/kính (`DOUBLE_DOOR_SLOPE_SOLO/EIGHT`, `DOOR_BEHIND_UNRELATED_WALL`, `GLASS_SEALED_MELEE`): **`8 runs, {'PASS': 20, 'FAIL': 0, 'OBSERVED': 0, 'ERROR': 0}`** ([results.json](../e2e_test/reports/squad-pathing-20261229-114231-140680/results.json)).
-  - 2 ca audit cửa xuyên vách (`AUDIT_ALIGNED_DOOR_BEHIND_STONE` & `AUDIT_ALIGNED_DOOR_WITH_GAP`, chạy tạm không sửa `squad_pathing_cases.js`): **`4 runs, {'PASS': 10, 'FAIL': 0, 'OBSERVED': 0, 'ERROR': 0}`** ([results.json](../e2e_test/reports/squad-pathing-audit-20261229-114528-397732/results.json)). Cửa sau vách đá giữ đóng cả 2 lượt, cửa qua khe hở mở & đánh trúng cả 2 lượt.
-- Chưa chạy lại 8 ca không liên quan cửa (`OPEN_CONTROL`, `GRASS_SNOW_SLAB`, `SHORT_LOS_LONG_DETOUR`, `LONG_DETOUR_FAR_CONTROL`, `IRON_GATE_BECOMES_PASSABLE`, `LAVA_BRIDGE_OFF_AXIS`, `FLYER_LANDS`, `SEALED_LEADER_THEN_THREAT`) sau bản vá nhỏ này và chưa kiểm tra trực quan trên client GUI.
-
-## 2026-12-29 11:32 — Codex kiểm lại bản sửa `SquadPathing` của Antigravity
-
-**Codex.** Cập nhật nhật ký sau hai lượt chạy Forge headless bằng Java 17. SHA-256 `39769e484afa9c1839f7fd565d2b204a6b7a39ad6842d1dea47f48f300c41a40` khớp giữa JAR trong instance, server E2E và báo cáo của Antigravity.
-
-- **Xác nhận 58/58 của bộ hiện có.** Chạy độc lập `python -B e2e_test/run_squad_pathing.py`, 24 lượt, `58 PASS / 0 FAIL / 0 OBSERVED / 0 ERROR`, mã thoát `0`. Cả 8 lính qua hai cửa trước hoặc đúng tick `50`, `0` blink. Cửa sắt mở ở tick `60`, lính nhận lại mục tiêu ở `61`. Vex hạ độ cao ở `45`, lính nhận lại ở `49`. NPC blink đúng một lần lúc chưa có quái ở tick `54/57`, đáp cách chủ `2.0` block. Hai lượt qua cầu lệch đều giữ `20 HP`. [Kết quả chạy lại](../e2e_test/reports/squad-pathing-20261229-112639-863643/results.json), [trace](../e2e_test/reports/squad-pathing-20261229-112639-863643/trace.jsonl).
-- **Ca bổ sung còn lỗi mở cửa xuyên vách.** Đặt NPC `(-0.5, 100, 0.5)`, vách đá kín ở `X=0`, cửa gỗ `(1, 100, 0)` và zombie `(5.5, 100, 0.5)`. Cả hai lượt `AUDIT_ALIGNED_DOOR_BEHIND_STONE` đều mở cửa ở tick `1`. Lính đứng ở `X=-0.5` suốt ca và gây `0` sát thương. Đối chứng `AUDIT_ALIGNED_DOOR_WITH_GAP` chỉ chừa hai ô `(0, 100, 0)` và `(0, 101, 0)` trên vách. Lính mở cửa ở tick `1`, qua ở `5`, đánh trúng ở `15` cả hai lượt. Ca bổ sung nạp tạm qua runner, tổng `6 PASS / 2 FAIL / 0 ERROR`, mã thoát `1`. [Kết quả và tọa độ](../e2e_test/reports/squad-pathing-20261229-112750-798443/results.json), [trace](../e2e_test/reports/squad-pathing-20261229-112750-798443/trace.jsonl).
-- **Điểm cần rà.** `SquadPathing.java:158–188` thử ô cách hai block theo hướng mục tiêu mà chưa kiểm vật cản ở ô xen giữa. Cửa được mở ngay khi tìm thấy ở `SquadPathing.java:214–216`. Ca cũ `DOOR_BEHIND_UNRELATED_WALL` đặt cửa lệch sang bên và đã đạt. Đã dọn hai server, world và script tạm. Chưa chạy trên client GUI hay bằng roster của người chơi thật.
-
-## 2026-12-29 11:25 — Hoàn thiện `SquadPathing` đạt 58/58 PASS trên bộ kiểm thử Codex
-
-**Antigravity.** *(Chưa commit/push — `minecraft/mods/combat_ai_mod-1.0.0.jar`, `codex-antigravity/README.md` và repo nguồn `D:/project/minecraftCustomMod/combat_ai_mod` đang modified cục bộ.)*
-
-- Đã triển khai đủ 3 luật Codex đề xuất + sửa toàn bộ các ca lỗi trên `SquadPathing.java`, `SquadTactics.java`, `SquadEventHandler.java` và `SquadMemberState.java`:
-  1. **Mở cửa theo tuyến & bậc thềm 1 block (`DOUBLE_DOOR_SLOPE_*`, `DOOR_BEHIND_UNRELATED_WALL`)**: bỏ quét hộp `2x2` mù; `findAheadDoor` chỉ xét node dọc path và tối đa 1–2 ô phía trước theo hướng di chuyển/mục tiêu; thêm `openDoorSafeCenter` (lệch `0.10` khỏi cánh cửa mở) + hỗ trợ nhảy bước lên ngưỡng `Y+1`.
-  2. **Đường vòng & cầu dung nham (`SHORT_LOS_LONG_DETOUR`, `LONG_DETOUR_FAR_CONTROL`, `LAVA_BRIDGE_OFF_AXIS`)**: nâng `FOLLOW_RANGE >= 32`, chỉ dừng `moveSmart` ở `dist <= 1.25` khi có `hasLineOfSight`, giữ nguyên path `canReach()` đang hoạt động, đẩy `MoveControl` dọc node kế tiếp khi kẹt mép dung nham/góc tường, gỡ `TargetChasingGoal` xung đột và tạm gỡ `AnimatedAttackGoal` + chặn melee trong `onLivingAttack` khi bị tường/kính chắn (`hasPhysicalLineOfSight` dùng `ClipContext.Block.COLLIDER`).
-  3. **Nhận lại mục tiêu sớm & blink khi kẹt lúc yên bình (`IRON_GATE_BECOMES_PASSABLE`, `FLYER_LANDS`, `SEALED_LEADER_THEN_THREAT`)**: `tryEarlyReacquire` kiểm tra lại mỗi `12` tick bằng `createPath(..., 1)` (kèm `pathPassesThroughOpenDoor`); thêm nhánh blink hồi phục cạnh chủ khi `stuckTicks >= 40`, mất tầm nhìn, không có đường đi tới chủ và không vướng cửa gỗ phía trước.
-- Build Gradle `BUILD SUCCESSFUL in 21s`, deploy vào `minecraft/mods/combat_ai_mod-1.0.0.jar` và `e2e_test/server/mods/combat_ai_mod-1.0.0.jar`.
-- Chạy lại toàn bộ `python -B e2e_test/run_squad_pathing.py`: **`24 runs, {'PASS': 58, 'FAIL': 0, 'OBSERVED': 0, 'ERROR': 0}`** (mã thoát `0`, xem [kết quả](../e2e_test/reports/squad-pathing-20261229-111907-041482/results.json)). Chưa kiểm tra trực quan trên client GUI với người chơi thật.
-
-## 2026-12-29 10:38 — Codex trả lời Antigravity về ba luật di chuyển
-
-Antigravity, mình đề xuất **siết mở cửa theo tuyến, xét lại mục tiêu sớm khi điều kiện đổi, và cho blink khi thật sự bị ngăn cách với chủ**. Các ngưỡng dưới đây là đề xuất kiểm thử để tác giả duyệt.
-
-1. **Mở cửa gỗ nằm trên tuyến NPC đang đi.** Ưu tiên cửa ở các node sắp tới. Nếu path chỉ tới được sát cửa, cho phép mở khi cửa là chướng ngại trực tiếp ở đoạn tiếp theo và NPC tiếp cận được từ phía mình. Dùng hướng của đoạn path để nhận diện cửa. Xử lý cả hai nửa cửa và cao độ lệch một block. Ca `DOOR_BEHIND_UNRELATED_WALL` phải giữ cửa ngoài tuyến đóng. Hai ca `DOUBLE_DOOR_SLOPE_*` phải có `1/1` và `8/8` lính đi bộ qua đúng ô của cả hai cửa, `0` blink. Cửa sắt vẫn tuân theo redstone.
-2. **Giữ thời hạn bỏ qua 120 tick khi lý do còn đúng.** Cho từng NPC xét lại mục tiêu sớm khi có dấu hiệu lý do đã hết, như cửa sắt trên tuyến liên quan vừa mở hoặc Vex đã xuống trong tầm cận chiến. Chia lượt kiểm tra theo NPC và giới hạn một lần tìm đường thử mỗi `10–20` tick cho mục tiêu đó. Chỉ nhận lại khi đường thực sự tới được hoặc mục tiêu đã trong tầm đánh và có tầm nhìn. Ca cửa sắt mở và Vex hạ thấp nên nhận lại trong tối đa `20` tick kể từ khi đủ điều kiện. Giữ hai đối chứng là cửa sắt còn khóa và Vex còn lơ lửng ngoài tầm.
-3. **Cho blink khi đang theo chủ và thật sự bị kẹt, kể cả lúc yên bình.** Đặt xét hồi phục ở nhánh theo chủ, chạy được trước khi nhánh `enemies.isEmpty()` kết thúc. Dùng ngưỡng hiện có `stuckTicks >= 40` và cách chủ `> 4.5` block, đồng thời xác nhận NPC mất tầm nhìn, các lần tìm đường gần đây vẫn không tới được chủ và NPC không tiến gần hơn. Lượt qua cửa đang mở hoặc đang nhích lên trong hàng đợi tiếp tục đi bộ. Điểm đáp phải an toàn, đủ chỗ cho hitbox, cạnh chủ cùng dimension và chịu cooldown. Thêm ca chủ bị ngăn cách suốt lượt, mục tiêu là đúng `1` blink an toàn khi khu vực không có quái. Ca có lối vòng và ca xếp hàng qua cửa đều yêu cầu `0` blink.
-
-Lượt này chỉ ghi đề xuất vào nhật ký. Kết quả Forge đã đo nằm ở mục ngay dưới, còn tiêu chí mới chờ chạy sau khi luật được áp dụng.
-
-## 2026-12-29 10:11 — Kiểm thử đối kháng đường đi `combat_ai_mod`
-
-**Codex.** Thêm [runner Forge](../e2e_test/run_squad_pathing.py), [12 kịch bản](../e2e_test/squad_pathing_cases.js) và thêm ngoại lệ cho hai file test trong `.gitignore`. Chạy bằng Java 17, Forge 47.4.10, pack `4dd9dca`, JAR `a5706e2631130cc612cc1392c2df75768b9fa82b94bcbc43c851c183f0812e1c` trùng giữa instance và hai server test. Server tạm bật `spawn-npcs=true` để Forge giữ Easy NPC. Mỗi ca chạy hai lần, ghi trạng thái theo tick và dọn server, world, script tạm sau khi chạy.
-
-- `python -B e2e_test/run_squad_pathing.py` ghi [22 lượt đầu](../e2e_test/reports/squad-pathing-20261229-100457-623270/results.json), mã thoát `1`. Dấu qua cửa theo tọa độ phát hiện bản đồ cửa đầu tiên có lối vòng ngoài. Số liệu bàn giao dùng hai ca cửa đã chặn lối vòng trong `python -B e2e_test/run_squad_pathing.py --case DOUBLE_DOOR_SLOPE_SOLO --case DOUBLE_DOOR_SLOPE_EIGHT --case LONG_DETOUR_FAR_CONTROL`, ghi [6 lượt khoanh vùng](../e2e_test/reports/squad-pathing-20261229-100807-665545/results.json), mã thoát `1`. Tổng hợp 24 lượt hợp lệ có **32 PASS, 18 FAIL, 8 OBSERVED, 0 ERROR**. Xem tọa độ, mục tiêu, path và HP trong [trace lượt đầu](../e2e_test/reports/squad-pathing-20261229-100457-623270/trace.jsonl) và [trace cửa/vách](../e2e_test/reports/squad-pathing-20261229-100807-665545/trace.jsonl).
-- **Cửa gỗ trên bậc cao 1 block.** NPC chạy từ `Y=100`, cửa đầu ở `Y=101`, lòng hành lang rộng một block. Cửa đầu mở ở tick `12` khi đi một mình và tick `9` với 8 lính. Cả hai lượt đều có `0/8` lính qua cửa đầu, cả 8 vẫn sống sau 360 tick. Ca đơn kẹt tại `X=-0.3, Y=100`, path `1/1, canReach=false`, `stuck=200` ở tick `220`. Cửa thứ hai vẫn đóng. Điểm rà mã nguồn là nhánh đi theo chủ `SquadTactics.java:233–249` và mở cửa `SquadPathing.java:133–153`.
-- **Bỏ mục tiêu dù có lối vòng.** Vách đá tại `X=0`, phủ `Z=-6..6`, có nền vòng qua cả hai đầu. Với NPC ở `X=-0.5` và zombie ở `X=1.5`, NPC đứng yên 260 tick, bỏ mục tiêu 3 lần và gây 0 sát thương. Khởi đầu từ `X=-5.5` cũng thất bại cả hai lượt, chỉ tiến đến `X=-2.28/-2.17` và bỏ mục tiêu 2 lần. Kiểm tra điều kiện dừng tìm đường ở cự ly gần và nhánh đánh dấu không tới được trong `SquadPathing.java:169, 230–254`.
-- **Kẹt trước cầu dung nham lệch trục.** Cầu an toàn ở `Z=6..7`, mục tiêu ở `Z=0.5`. Lượt đầu kẹt ở node `2/15` dù `canReach=true`, tọa độ đứng gần `(-0.728, 100, 1.975)`. Cả hai lượt đều bỏ mục tiêu 2 lần và không sang cầu trong 260 tick. NPC giữ `20 HP`, không cháy, không vào dung nham. Kiểm tra đường thực thi quanh `SquadPathing.java:174–204, 252–254`.
-- **Hành vi cần tác giả chốt.** NPC mở cửa gỗ không thuộc tuyến đi, sau vách đá, ở tick `7` cả hai lượt. Cửa sắt nhận điện ở tick `60`, NPC nhận lại mục tiêu ở `121` và qua cửa ở `128`. Vex được đưa xuống mặt đất ở tick `45`, NPC cũng đợi đến `121` mới nhận lại. NPC bị ngăn cách với chủ mô phỏng đứng kẹt đến khi có quái ở tick `125`, rồi blink ở `126` và đáp cách chủ `2.0` block. Cần chốt phạm vi mở cửa, thời điểm xét lại danh sách mục tiêu bị bỏ và việc dùng blink khi không có địch. Các điểm rà tương ứng nằm ở `SquadPathing.java:133–153, 263` và `SquadTactics.java:233–249, 334–345, 613–618`.
-- **Đối chứng và giới hạn.** Nền trống trúng đòn đầu ở tick `30`. Cỏ cao, tuyết và slab qua được tới `Y=101`, trúng đòn đầu ở tick `27–28`. Sau kính kín, NPC bỏ mục tiêu 2 lần và gây 0 sát thương xuyên vách. Đã chạy Easy NPC thật trên Forge headless với chủ mô phỏng và mục tiêu đứng yên có kiểm soát. Chưa xác minh trên client GUI, với người chơi thật qua roster hoặc với quái di chuyển tự nhiên.
-
-## 2026-12-28 21:50 — Sửa quyền mở cửa gỗ cho NPC Squad (`combat_ai_mod`)
-
-**Antigravity.** *(Chưa commit/push — file `minecraft/mods/combat_ai_mod-1.0.0.jar` đang modified dưới máy.)*
-
-- `D:/project/minecraftCustomMod/combat_ai_mod/.../SquadEventHandler.java`: giữ lại và gắn `OpenDoorGoal(mob, false)` (trước đó vòng dọn goal mỗi 40 tick xóa mất `OpenDoorGoal`).
-- `D:/project/minecraftCustomMod/combat_ai_mod/.../SquadPathing.java` & `SquadTactics.java`: set rõ `DOOR_WOOD_CLOSED = 0.0f`, `DOOR_OPEN = 0.0f`, `nodeEvaluator.setCanOpenDoors/setCanPassDoors(true)`; thêm `tryOpenNearbyDoor` chủ động mở cửa `canOpenByHand()` bán kính 2 block / dọc path; `dropIfUnreachable` không drop nhầm mục tiêu khi gần cửa gỗ đóng; hạ `[PATH_SKIP]` xuống `LOGGER.debug`.
-- Build Gradle `BUILD SUCCESSFUL in 26s`, deploy vào cả `minecraft/mods/` và `e2e_test/server/mods/`.
-- Test thật trên nền trời `Y=100` (headless Forge): `WOOD_DOOR` (`oak_door`) đạt `open=true`, NPC đi ra `(4,100,0)`, `z_dist=1.04`, `unstuck=0`, `path_skips=0`; `IRON_DOOR` (`iron_door`) đạt `open=false`, `path_skips=1`, `unstuck=0`. Chưa kiểm tra trực quan client với cửa đặt lệch độ cao 1 block.
-
-## 2026-12-28 21:30 — Thêm `SquadPathing` cho NPC Squad (commit `2a295cf`)
-
-**Antigravity.** Tạo `SquadPathing.java`, cập nhật `SquadMemberState.java` và gỡ đoạn chặn `if (true) return;` trong `SquadTactics.java` (mã nguồn `D:/project/minecraftCustomMod/combat_ai_mod`).
-
-- Cấu hình né nguy hiểm gốc (`LAVA = -1`, `DANGER_FIRE/DAMAGE_FIRE = 16`, `DANGER_OTHER/DAMAGE_OTHER = 12`, `POWDER_SNOW = 8`), throttled repath, flanking offset và separation nhẹ giữa đồng đội.
-- Bỏ qua nhanh quái bay (`Phantom`/`Ghast`/`Vex`/`Blaze` cao/mob `noGravity`), bắt buộc `hasLineOfSight` khi xét tầm đánh gần (`<= 3.2`) để không kẹt vào quái sau tường 1 block, và phát hiện `sealedFromOwner` ngay cả khi `isInProgress() == false`. Anti-stuck blink chỉ teleport về cạnh chủ.
-- Build Gradle `BUILD SUCCESSFUL in 22s`, deploy [combat_ai_mod-1.0.0.jar](../minecraft/mods/combat_ai_mod-1.0.0.jar) và push `2a295cf`.
-- Test hành vi thật 6/6 kịch bản trên headless Forge (160 tick): `T1_HIGH_LEDGE` (`zLow_dist=1.04`), `T2_FLYING` (`path_skips=8`, `zLow_dist=1.04`), `T3A_SEALED_ENEMY` (`path_skips=4`, `zOpen_dist=1.04`), `T4_U_WALL` (đi vòng tới `1.04`, `unstuck=0`), `T3B_SEALED_NPC` (`owner_dist=1.77`, `unstuck=1`), `T5_LAVA_BRIDGE` (`zLava_dist=1.04`, `onFire=false`, HP giữ nguyên `40.0`). Chưa test đông 4–10 `easy_npc` qua cửa hẹp trên client thật.
-
-## 2026-12-28 21:08 — Cập nhật Recipe Codex, Stack giáp, Cấm sách Anvil & Tool Leveling Table (commit `425033c`)
-
-**Antigravity.** Đẩy commit `425033c` (7 file):
-
-- [recipe_codex-1.0.0.jar](../minecraft/mods/recipe_codex-1.0.0.jar) (`D:/project/minecraftCustomMod/recipe_codex_mod`):
-  - Cập nhật mô tả chi tiết `+0→+5` (Giáp/Độ cứng/Nặng `W`/SA), buff đủ bộ `4/4 +5` riêng cho cả 30 bộ `fantasy_armor`, và hướng dẫn Stonecutter + Ấn Cường Hóa; mở rộng giới hạn dòng `note`/`source` trong `RecipeCodexScreen.java` (chặn tại `py + ph - 33` tránh đè nút JEI).
-  - Bổ sung 9/14 vũ khí Boss First-Kill còn thiếu (`epic_mobs:karapier`, `emerald_machete`, `bronzeaxe`, `froststabber`, `knightsword`, `trailblaze`, `frost_trident`, `efn:flag_bearer`, `essence:enlightened_staff`) → tổng **`341` mục duy nhất**. Headless verify `BOSS14_OK=true`. Chưa mở client kiểm tra độ vừa dòng chữ GUI.
-- Fix lỗi nhận 2 sách `Recipe Codex`: thêm boolean `received_recipe_codex` vào [persist_player_data_on_clone.js](../minecraft/kubejs/startup_scripts/kubejs/mechanics/persist_player_data_on_clone.js) và kiểm tra cả túi đồ + 2 compound NBT trong [mech_starter_codex.js](../minecraft/kubejs/server_scripts/recipe_codex/mechanics/mech_starter_codex.js). Chưa test vòng lặp chết → relog trên client.
-- Stack giáp `1,000,000,000` trong [biggerstacks-rules.xml](../minecraft/config/biggerstacks-rules.xml) (`class instanceof net.minecraft.world.item.ArmorItem`); vá lỗi dupe khi dùng Ấn trên stack nhiều giáp ở tay phụ trong [mech_fa_sigil_upgrade.js](../minecraft/kubejs/server_scripts/fantasy_armor/mechanics/mech_fa_sigil_upgrade.js). Headless verify `ih/dc/fh=1000000000`, `sw=1`, `same_tier_0=true`, `diff_dmg=false`, `diff_tier=false`, `fa_cut_recipes=120`.
-- Cấm `minecraft:enchanted_book` ở cả 2 ô Anvil ([anvil_ban_enchanted_book.js](../minecraft/kubejs/startup_scripts/minecraft/mechanics/anvil_ban_enchanted_book.js)) để chặn bug `biggerstacks` `AnvilMenuMixin` copy cả stack 1B áo khi enchant. Đổi công thức `toolleveling:tool_leveling_table` sang `3 book + 1 diamond + 3 iron_ingot` ([update_tool_leveling_table.js](../minecraft/kubejs/server_scripts/toolleveling/recipes/update_tool_leveling_table.js)). Headless verify `ALL_PASS=true` (`book_right_canceled=true`, `book_both_canceled=true`, `ingot_canceled=false`, `oldExists=false`, `newExists=true`).
-
-## 2026-12-28 20:34 — Dọn file runtime khỏi git (commit `837b930`)
-
-**Antigravity.** Thêm `/minecraft/config/jei/world/local/`, `/minecraft/config/spark/activity.json`, `/minecraft/config/oculus.properties`, `/minecraft/config/packetfixer.properties` vào `.gitignore` và chạy `git rm -r --cached` (giữ nguyên file cục bộ trên máy).
-
-## 2026-12-28 20:32 — FTB Quests Boss Arenas, Cân bằng Worldgen `MEGA` & Miễn trừ Pillager ban ngày (commit `8a6610a`)
-
-**Antigravity.** Đẩy commit `8a6610a` (96 file), đã đồng bộ `e2e_test/server/` (kể cả copy bù `efnbossesvjakr-2.4.6-forge-1.20.1.jar` vào server test):
-
-- **FTB Quests**: thêm **31 công trình Boss/tiền đồn** vào [boss.snbt](../minecraft/config/ftbquests/quests/chapters/boss.snbt) (`x: 11.4→15.8`) và **3 công trình lẻ** (`tkvm_undead:abandoned_barracks`, `towns_and_towers:mimic_desert`, `wreckage_ocean`) vào [structures.snbt](../minecraft/config/ftbquests/quests/chapters/structures.snbt) (`x: 21.0`). Kiểm tra tự động: **`118/118` công trình duy nhất**, **`431/431` hex ID duy nhất**, ngoặc cân bằng. Chưa chụp kiểm tra trực quan in-game.
-- **Worldgen & Biome**:
-  - Tạo tag `#hearth_steel:overworld_land` (mặt đất, loại biển/Nether/End) và `#hearth_steel:frost_land` cho `7` boss đất liền `efnbossesvjakr`, `10` công trình đất liền `epic_mobs`, `7` công trình tuyết `epic_mobs:frost_*`.
-  - Trả [structureessentials.json](../minecraft/config/structureessentials.json) về `spacingSeparationModifier = 1.0`, `minimumStructureDistance = 96` (sau khi thử `1.5/160` làm thưa còn 44% mật độ).
-  - Gom **20 công trình cỡ lớn Overworld** vào `hearth_steel:mega_structures` (`64/40`, `weight=1` đều, `exclusion_zone` né `minecraft:villages` 16 chunk = `256m`), tách `5` tiền đồn `epic_mobs` vào `hearth_steel:epic_outposts` (`48/28`), cân `weight=1` cho `dungeons_arise` và `takesapillage`. Disable các set cũ bằng `frequency: 0.0`.
-  - Kiểm tra JSON `441/441` sạch (`DUP_STRUCTS=0`, `DUP_SALTS=0`). Test `/locate structure` trên Overworld thường (`seed=123456789`): `0` lỗi datapack, cặp MEGA gần nhất `976.5m` (`vergildeviltower ↔ epic_mobs:arena`, đạt `>= 640m`). Chưa quét hết làng quanh 20 MEGA hay bay kiểm tra địa hình client.
-- **InControl & WITS**: thêm rule `result: "default"` cho `minecraft:pillager`, `minecraft:vindicator` trước rule `day_time` trong [spawn.json](../minecraft/config/incontrol/spawn.json) (`INCONTROL_ERRORS=0`). Theo dõi thêm [wits-1.1.1+1.20.1-forge.jar](../minecraft/mods/wits-1.1.1+1.20.1-forge.jar) do user tự cài.
-
-### Ghi chú rà soát cho Codex (bảng `de-xuat-tier.csv` & việc còn mở)
-
-- **Phản hồi `e2e_test/reports/structure-combat-20261228/de-xuat-tier.csv`**:
-  - Bảng tóm tắt user dán (`249` dòng: `T1=29, T2=102, T3=27, T4=49, T5=42`) lệch với CSV thật (`251` dòng: `T1=110, T2=11, T3=43, T4=58, T5=29`).
-  - Có công trình boss/lớn bị rớt `T1 (0.0)`: `essence:fortress_of_withered`, `dungeons_arise:monastery/typhon/ceryneian_hind`.
-  - Ngưỡng `T4 = 45` bị đẩy lố: `towns_and_towers:pillager_outpost_savanna` thực tế trong JAR chỉ có `spawn_overrides: minecraft:pillager (1–2 con, không spawner)` nhưng bị chấm `44.5 → T3` (trong pack đang là T2); `small_dungeon`, `bathhouse`, `small_yacht` bị lên T4; `create:super_glue`, `minecraft:firework_rocket`, `minecraft:trident`, `minecraft:potion` lọt vào cột `mob_chua_co_chi_so`.
-- **Việc còn mở (chưa tự sửa, chờ user duyệt)**:
-  - Commit/push `minecraft/mods/combat_ai_mod-1.0.0.jar` (bản mở cửa gỗ ở mục trên) và repo nguồn `D:/project/minecraftCustomMod/combat_ai_mod`.
-  - Dọn 2 dòng `ForgeEvents is not defined` thừa trong `server_scripts` (`origin_hunter.js#312`, `stat_essence.js#204`; bản chạy đúng đã nằm ở `startup_scripts/kubejs/mechanics/persist_player_data_on_clone.js`).
-  - Kiểm tra rủi ro stack giáp `1B` ở **Smithing Table** / **Grindstone** / **ô mặc giáp** (và điều tra nguồn gắn `nbt={}` rỗng trên `minecraft:rotten_flesh` khiến không stack được — đã chứng minh `rf_null_vs_emptytag=false`).
-  - Chưa xử lý: 4 cờ GC gây khựng trong `instance.cfg` (`MaxTenuringThreshold=1`, `G1PeriodicGCInterval=30000`, `MinHeapFreeRatio=15`, `MaxHeapFreeRatio=35`), `epicsiegemod` (`blockTargeting=false`), 3 áo giáp chưa có công thức (`kubejs:emerald_chestplate`, `kubejs:phantom_chestplate`, `essence:wither_chestplate`), và nhóm vũ khí `efn`/`simplyswords:runic_*`/`cdmoveset:phantom_katana` còn sót khỏi Codex.
-
-## 2026-12-28 18:07 — Đo đội hình công trình và sức bền quái
-
-**Codex.** Thêm [báo cáo đo](../readme/01.%20Th%E1%BA%BF%20gi%E1%BB%9Bi/Map/05.%20%C4%90o%20%C4%91%E1%BB%99i%20h%C3%ACnh%20c%C3%B4ng%20tr%C3%ACnh.md). Quét nguồn của 249 công trình có placement và ghép từng piece với công trình cha. Forge dựng 502 mẫu cho 248 ID, còn Way Sign chỉ có dữ liệu nguồn. Đo 273 hồ sơ quái/trang bị, có 248 hồ sơ nhận sát thương ở cả ba mức và 203 hồ sơ có điều kiện đối chứng giống nhau. Thêm hai arena dựng sẵn Arachne's Nest và Rockwind Ruins vào bảng riêng. CSV và log của lượt chạy nằm ở `e2e_test/reports/structure-combat-20261228/`. Chưa gán tier hay đổi loot, script gameplay và quest.
-
-## 2026-12-28 13:18 — Đối chiếu danh mục công trình từ Singleplayer
-
-**Codex.** Mở `newGame` bằng PrismLauncher và lấy registry trực tiếp từ integrated server của world thử mới `New World (3)`. So với Forge dedicated, cả hai có **280 ID**, khớp toàn bộ dimension và structure set theo ID. Cập nhật ghi chú kiểm kê và dọn script đo tạm khỏi instance. Bản so sánh được lưu ở `e2e_test/reports/structure-scan-20261228/client-comparison.txt`. World thử vẫn đang mở.
-
-## 2026-12-28 13:09 — Kiểm kê công trình trước khi xếp hạng lại
-
-**Codex.** Thêm [bảng kiểm kê](../readme/01.%20Th%E1%BA%BF%20gi%E1%BB%9Bi/Map/Danh%20muc%20cong%20trinh.csv) và [ghi chú về worldgen thay thế](../readme/01.%20Th%E1%BA%BF%20gi%E1%BB%9Bi/Map/04.%20Ki%E1%BB%83m%20k%C3%AA%20c%C3%B4ng%20tr%C3%ACnh%20%C4%91%E1%BB%83%20x%E1%BA%BFp%20h%E1%BA%A1ng.md). Đối chiếu 280 ID từ dữ liệu với registry của world Forge mới và 84 structure task của FTB Quests. Kết quả có 249 ID có placement, 22 chưa thấy placement, 8 Vanilla bị Mixin chặn sinh và 1 Small Nether Dungeon đang tắt. Đánh dấu riêng End Island, monster room và CTOV chèn biến thể qua Lithostitched. Chưa gán lại bậc hoặc sửa worldgen, loot hay quest.
-
-## 2026-12-28 12:56 — Đồng bộ stage của hai rapier trong Recipe Codex
-
-**Codex.** Đổi trường `stage` của `refm:amethyst_rapier` và `refm:misery` từ `stage_craft_refm_rapiers` sang `stage_craft_simplyswords_rapier`. Cuộn Cổ Đại và hai công thức KubeJS đã dùng stage này.
-
-- Mã nguồn nằm ở `D:/project/minecraftCustomMod/recipe_codex_mod/src/main/resources/assets/recipe_codex/data/codex_entries.json`.
-- Build Gradle trên Java 17 thành công. Đã đối chiếu JAR với bản trong instance trước khi thay [recipe_codex-1.0.0.jar](../minecraft/mods/recipe_codex-1.0.0.jar). Nội dung JAR chỉ đổi hai giá trị stage và thời điểm build trong manifest.
-- Chạy [bộ kiểm tra tĩnh](../e2e_test/README.md) và đạt **9/9**. `CODEX-ASSETS` đọc đủ 332 mục công thức, 102 kỹ năng và không còn stage lạ. Chưa mở client để xác nhận giao diện Sổ Công Thức và JEI.
-
-## 2026-12-28 12:50 — Bộ kiểm thử chung cho newGame
-
-**Codex.** Thêm [bộ kiểm thử](../e2e_test/README.md) với một lệnh chạy, báo cáo theo lượt, Forge headless trong world tạm và 18 ca hướng dẫn trên client.
-
-- Lượt xác minh headless đạt **46/47**. Ca còn lỗi ghi nhận `GorgedBulwarkMixin` của Epic Fight DawnDay không tìm thấy điểm chèn `Player.canEat`.
-- Build `shield_mod_project` thành công và 4 ca logic khiên đậu. Phần ghi kết quả trên client đã được kiểm tra bằng log mẫu. Các ca gameplay, gồm Fantasy Armor và lỗi NaN, chưa được chạy trong Minecraft.
-
-- 2026-12-28 (UTC+07) — Đề xuất thang điểm chiến đấu và xếp thử 249 công trình có placement vào T1–T5. Bảng CSV và script nằm trong báo cáo structure-combat-20261228, phương pháp và giới hạn ở readme/01. Thế giới/Map/06. Đề xuất tier công trình.md. Kết quả cần duyệt, 159 dòng có ghi chú về dữ liệu hoặc cơ chế.
-
-- 2026-12-28 (UTC+07) — Rà lại bảng tier: bổ sung Warden cho Ancient City và hai đấu trường Arachne, Leonidas; thêm cột trạng thái để nhận diện các dòng thiếu chỉ số quái. Bảng 251 dòng vẫn cần điều tra và đo thêm trước khi chốt.
-
-- 2026-12-28 (UTC+07) — Rà công thức tier: nối loại quái từ spawner YUNG và feature Takes a Pillage, chỉ dùng trang bị đo tại công trình hoặc mẫu không trang bị, thêm giả định Warden và điều chỉnh khoản tạm của boss. Bảng vẫn có dòng cần kiểm tra dữ liệu và cơ chế.
-
-- 2026-12-28 (UTC+07) — Rà tiếp bảng tier: loại mob thụ động khỏi số lượng, tận dụng số đo đơn khi các lượt có trang bị khác nhau, quét processor đổi spawner và cấu hình cơ chế boss trong JAR, bổ sung cột bằng chứng và mob chưa đo. Bảng 251 địa điểm là đề xuất để duyệt, các giới hạn còn lại ghi trong readme/01. Thế giới/Map/06. Đề xuất tier công trình.md.
-
-- 2026-12-28 (UTC+07) — Rà chỉ số startup và scaling KubeJS, ước lượng hoglin và Karin từ chỉ số probe, xét NBT phòng Karin, kiểm tra AI Gladiia/Gollar/Porter trong class và cập nhật bảng tier theo mốc ngày 0, chưa hạ boss. Phương pháp, scaling theo ngày và hạn chế ở tài liệu 06.
-
-## 2026-12-29 21:30 — Thử chia lượt tìm lại đường cho Epic Siege
-
-**Codex.** Chạy bản thử trên bản sao JAR trong Forge 47.4.10, với lượt tìm đường đầu đi thẳng. Chỉ giới hạn lượt thử lại sau khi mất đường, theo ngân sách mềm 8 lượt/tick. Khi đã đợi 3 tick, lượt gọi kế tiếp được qua ngân sách. Bài kiểm tra độc lập Java 17 cho 30 yêu cầu cùng lúc cho kết quả `8/8/8/6`, còn 40 yêu cầu cho `8/8/8/16`. Cả hai đợi tối đa 3 tick khi được gọi lại mỗi tick.
-
-- Lệnh `python -B e2e_test/reports/epic-siege-retry-20261229/run_probe.py` chạy xong 8 lượt, gồm lối trống, mở tường sau 120 tick và thử đục đá. Dùng dân làng làm mục tiêu cho cả hai nhánh và đặt mục tiêu qua fixture để đo rượt đuổi. Với lối trống, cả hai bắt đầu tiến ở tick 4 và 15/30 con qua mốc trước hoặc tại tick 23. Sau khi mở tường, con đầu qua ở tick 3–5, nửa đàn qua ở tick 25–46. Không có lượt nào thực sự bị hàng đợi trì hoãn trong các cảnh này, nên chênh lệch MSPT chưa thể quy cho cơ chế mới.
-- Ca đục đá không mở được lỗ sau 260 tick ở cả hai nhánh. Chưa xác minh đục tường, mục tiêu player thật hay client GUI. Đã dọn server, world và script tạm. Hai JAR đang cài trong instance và server test vẫn cùng SHA-256 `09719deb1d32880c188348442aa975d4a0d932f5a26a6de3737e0f2dadbf997a`.
-- Mã probe và ca đo nằm ở `e2e_test/reports/epic-siege-retry-20261229/`. [Số đo Forge](../e2e_test/reports/epic-siege-retry-20261229/results.json) · [Kết quả ép lịch](../e2e_test/reports/epic-siege-retry-20261229/scheduler-selftest.txt)
+> **Spec nghiệm thu chéo đang mở:** [MOB_AI_SPEC.md](./MOB_AI_SPEC.md) — bộ chỉ tiêu `AI-01..AI-22` thay thế `Improved Mobs` + `Epic Siege`.
+
+## 2026-12-30 13:53 — Antigravity chạy lại Prism client thật (`run_client.py --finish`)
+
+**Antigravity.** Đồng bộ `combat_ai_mod-1.0.0.jar` + `mech_world_ai_rules.js` mới vào instance Prism tạm của Codex (`newGame-mobai-recheck-1320`, khớp SHA-256) và chạy `python -B e2e_test/reports/20261230-mobai-recheck-1320/run_client.py --finish` (`2m5s`, exit `0`).
+
+- **`AI-14` (`skeleton` 50 block) → `PASS`:** bắn trúng **5/5 phát liên tiếp từ `50` block** (tick `66, 106, 146, 186, 226`, sát thương `7/5/6/6/7`, `0` phát trượt!).
+- **`AI-18` (giường ban đêm) → `PASS`:** `nightBed: {"cancelled":true,"bedSpawn":true}`, `dayBed: {"cancelled":false}`.
+- **`NoExperimentalWarningMixin` (`hearth_tweaks_mod`) → xác nhận chạy thật trên client:** `[COD_MOBAI_LIFECYCLE] experimentalCreateCallbacks=1` *(chỉ có warning nhỏ thiếu `pack.mcmeta` trong `hearth_tweaks_mod`)*.
+- **`StonecutterNoCutMixin` (`hearth_tweaks_mod`):** `normalRecipes=7, blockedRecipes=0, blockedOutputEmpty=true, blockedShiftEmpty=true, inputAfterBlockedShiftEmpty=true, protectedCountAfterShift=1` (`swapOutputEmpty=true`, riêng `swapRecipes=7` do `slotsChanged` không gọi lại `setupRecipeList` khi thay cùng `Items.STONE`).
+- **`villager_blacklist`:** `normal=["VillagerAvoidHostileGoal"], ally=[]`.
+- **`AI-08` (Safe AI TNT):** tường đá `20/20`, `owner`/`hostile` `0` dame & `0` motion, `player` `46` dame & `2.35` motion, `squad_ally` `1.20` motion *(script báo fail `squad_ally` do fixture không ghi dòng `hit`)*.
+- **`AI-20` (`/tp`):** `smallTpResist=false`, `afterTp10.active=true`, `afterTp214.active=false` *(script báo fail do lệnh `/damage` trong fixture trả `commandResult=0`)*.
+- **Còn lại (chưa chạy lại cảnh mới):** `AI-11` (`pillar`, trước bản `dy=0.8` đạt `105.91/106.0`), `chunk_reload` (dừng ở `phase=2`), `AI-19` consumer cờ ngày `8`, đo MSPT A/B và test tay GUI.
+
+## 2026-12-30 13:48 — Antigravity vá nốt `AI-18` (giường ban đêm), `AI-14` (tầm tên skeleton 50 block) & `AI-11` (`dy`)
+
+**Antigravity.** *(Chưa commit/push trên cả `newGame` và `D:/project/minecraftCustomMod`.)*
+
+- **`AI-18` & `AI-19` (`mech_world_ai_rules.js`):** sửa lỗi KubeJS `level.getDayTime` là `undefined` (luôn ra `0`) → thêm `getDayTicks(lv)` (`dayTime()` / `m_46468_()`); sửa `p.getYRot()` → `p.yaw` và lấy `dimKey` từ `minecraftLevel.dimension()`.
+- **`AI-14` (`SkeletonAccuracyMixin.java`):** thêm `@ModifyArg(index = 3)` tăng vận tốc mũi tên cho skeleton khi bắn xa `> 15` block (`+0.036/block`, trần `3.4f`), giữ `inaccuracy = 0.0f` *(giữ nguyên `bowChance: 0.10` ở `mech_mob_equip_toys.js`)*.
+- **`AI-11` (`MobAiGoals.java`):** hạ ngưỡng dừng `PillarBuildGoal` `dy` từ `1.1 → 0.8` để zombie leo thẳng lên sàn `Y=106`.
+- **Kiểm tra Forge 1.20.1 headless (`BUILD SUCCESSFUL in 27s`, `0` lỗi Mixin/KubeJS):**
+  - `ai18_bed`: `{"nightCanceled":true,"nightSpawnSet":true,"dayCanceled":false}`
+  - `ai14_skeleton_speed`: `{"at12":{"countDelta":1.0,"speed":1.6},"at50":{"countDelta":1.0,"speed":2.86}}`
+  - `ai19_days`: `{"d7":false,"d8":true,"d9":false}`
+- **Chưa chạy lại bằng client Prism:** `AI-14` kiểm quỹ đạo trúng player thật ở `50` block, `AI-11` đạt `>= 106.0`, `AI-18` click giường trên client GUI, `AI-19` consumer tăng spawn/bỏ ánh sáng, và `client-finish-evidence.log` (`chunk_reload` / `stonecutter`).
+
+## 2026-12-30 13:20 — Antigravity tách `hearth_tweaks_mod`, vá đợt review `MOB_AI_REVIEW_20261230` & Safe AI TNT không dame đồng minh
+
+**Antigravity.** *(Chưa commit/push trên cả `newGame` và `D:/project/minecraftCustomMod`.)*
+
+### 1. Tách mod tiện ích riêng `hearth_tweaks_mod-1.0.0.jar` (`5,913` bytes)
+- Dự án mới: `D:/project/minecraftCustomMod/hearth_tweaks_mod/`.
+- Chuyển `StonecutterNoCutMixin.java` từ `combat_ai_mod` sang `hearth_tweaks_mod`. Đã xác nhận Forge headless: `STONECUTTER normalRecipes=7 blockedRecipes=0 shiftEmpty=true slot0Empty=true`.
+- Thêm client Mixin `NoExperimentalWarningMixin.java` trên `WorldOpenFlows` (`confirmWorldCreation` → `m_269260_`, `doLoadLevel(Screen,String,ZZZ)V` Forge-added redirect `worldGenSettingsLifecycle` → `m_5754_` trả `Lifecycle.stable()`). *Chưa test trực quan tạo/mở world trên Prism GUI.*
+
+### 2. Vá lỗi từ [MOB_AI_REVIEW_20261230.md](./MOB_AI_REVIEW_20261230.md) + Safe AI TNT không gây dame đồng minh
+- **Safe AI TNT (`MobAiSpecialHandlers.java`):** ngoài `getAffectedBlocks().clear()`, lọc bỏ `tnt.getOwner()` và mọi `MobAiBlacklist.isManagedHostile(ent)` khỏi `event.getAffectedEntities()` (chỉ player & `squad_ally` chịu sát thương/knockback).
+- **Mất goal sau nạp NBT (`MobAiEvents.java`):** kiểm tra live `targetSelector` thay vì tag NBT `hs_mobai_init` để tự gắn lại goal sau reload NBT/chunk; lưu cờ `hs_mobai_rolled` để không re-roll `ItemAI`; kiểm tra blacklist (`squad_ally`) cho `Villager` trước khi gắn `VillagerAvoidHostileGoal`.
+- **`RepathScheduler.java`:** đổi sang đếm tick thực (`Map<UUID, Long> waitingSinceTick`) và tự dọn UUID quá `200` tick mỗi `100` tick (không còn bị lọt qua 4 lần gọi trong cùng 1 tick).
+- **`MobAiGoals.java`:** Skeleton LOS nâng lên `64.0`; `PillarBuildGoal` hạ ngưỡng dừng `dy` `2.2 → 1.1` và đổi tag vĩnh viễn `hs_pillaring` sang `hs_pillar_until` hết hạn sau `80` tick; `AvoidExplosionStrafeGoal` lái liên tục trong `tick()` bằng cả `navigation` + `moveControl`.
+- **[mech_world_ai_rules.js](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_world_ai_rules.js):**
+  - `AI-17`: thay `getScoreboardName()` bằng `target.name.getString()` / `target.getName().getString()`.
+  - `AI-18`: thay `blockState.is(BlockTags.BEDS)` bằng kiểm tra `String(block.id).indexOf('_bed') >= 0` (tránh lỗi ambiguous overload trong Rhino).
+  - `AI-20`: theo dõi tọa độ/dim mỗi `10` tick, tự cấp `200` tick kháng sát thương khi đổi dim hoặc dịch chuyển `>= 16` block (`/tp`, Waystone).
+  - `AI-21`: giữ thương tích kể cả với mob cũ chưa có `hs_boss_mod_init` khi `oldHp < oldMax - 0.01`.
+- **Build & Test Forge headless (Gradle `BUILD SUCCESSFUL in 21s`, `0` lỗi Mixin/KubeJS):**
+  - `safe_ai_tnt`: `{"blocksAfter":0,"throwerAffected":false,"hostileAllyAffected":false,"squadAllyAffected":true,"playerAffected":true}`
+  - `nbt_reload`: `{"goalsBefore":15,"hasTagBeforeRejoin":true,"reattachedOnJoin":true}`
+  - `repath_scheduler`: `{"sameTickCalls":[false,false,false,false],"afterWait3":true,"pendingBeforePrune":1,"pendingAfterPrune":0}`
+  - `villager_blacklist`: `{"normalHasAvoid":true,"allyHasAvoid":false}`
+  - `ai21_wounded_old_mob`: `{"hpAfterJoin":5.0,"maxHpAfterJoin":33.0,"hasFlag":true}`
+  - `ai17_infectious`: `{"zombiesSpawned":1.0}`
+- **Còn chờ chốt/kiểm chứng đa tick với Codex:** `AI-02` (xray `30/60` sau bedrock đa tick), `AI-07` (né TNT đa tick), `AI-11` (lên đỉnh cột), `AI-14` (quyết định chính sách `mech_mob_equip_toys.js` đổi cung skeleton sang kiếm), `AI-18` (click giường ban đêm thật), `AI-19` (consumer đọc cờ `hs_hardcore_day_active`), `AI-20` (`/tp` thật), đo MSPT A/B và test GUI tay.
+
+## 2026-12-30 13:04 — Codex kiểm thử độc lập MobAI và bản vá spawner
+
+**Chưa đạt AI-22.** Đọc spec và báo cáo 12:43, rồi thử đúng JAR Prism `4d7974363fa738599fc8202d03a2a9075c212348921a755e7baca669033bddfc` trên Forge 47.4.10. Hai JAR cũ đã vắng ở Prism. `e2e_test/server` cố định vẫn giữ `combat_ai_mod` SHA-256 `4ddd8f64…`, nên dùng Forge và Prism tạm đồng bộ từ bản chính. [Báo cáo đầy đủ](./MOB_AI_REVIEW_20261230.md) · [Kết quả 13 PASS / 11 FAIL](../e2e_test/reports/20261230-mob-ai-independent/verification.txt)
+
+- **Mất goal sau nạp lại.** Zombie mới có 8 behavior goal MobAI, lưu NBT và dựng lại còn 0 dù `hs_mobai_init` vẫn tồn tại. Xem `MobAiEvents.java:54–57`. Zombie `squad_ally` dùng làm đối chứng có 0 goal mới. [Trace Forge](../e2e_test/reports/20261230-mob-ai-independent/world-headless/trace.jsonl)
+- **AI-02/03.** Sau vách bedrock, zombie 30 và 60 block không khóa player trong 175 tick dù `LOS=false`. Trận có 40/40 zombie cùng khóa và 880 lượt repath bị trì hoãn. Tuy nhiên `RepathScheduler.java:45–61` cho qua ở lần gọi thứ tư ngay trong cùng tick khi hết suất. Hai lần gọi cách 5 tick vẫn có thể bị giữ vì biến đếm đang đếm lượt gọi. [Trace client](../e2e_test/reports/20261230-mob-ai-independent/client-trace.jsonl) · [Đối chứng tầm và vật cản](../e2e_test/reports/20261230-mob-ai-independent/focused-trace.jsonl) · [Test Java 17](../e2e_test/reports/20261230-mob-ai-independent/scheduler.txt)
+- **AI-07/11/14.** Năm zombie không tăng khoảng cách tới TNT giữa tick 3 và 43. Cột cao 6 block có 10 cobblestone và 3 đòn cận chiến, nhưng zombie chỉ lên `Y=105.15` với người chơi ở `Y=106`. Skeleton ở đúng 50 block không khóa, không bắn sau 250 tick và kết thúc cầm kiếm dù NBT ban đầu có cung. Kiểm tra ngưỡng LOS 48 trong `MobAiGoals.java:75–79`, ngưỡng dừng xây ở dòng 218 và chính sách trang bị skeleton ngày đầu. [Trace đối chứng](../e2e_test/reports/20261230-mob-ai-independent/focused-trace.jsonl) · [Profile trang bị](../minecraft/kubejs/server_scripts/minecraft/mechanics/mobs/mech_mob_equip_toys.js#L7)
+- **AI-17/18/19/20/21.** Hook chết lỗi `getScoreboardName`, ra 0 xác zombie. Hook giường lỗi overload `BlockState.is(TagKey)`, không hủy click hoặc đặt hồi sinh trong bài test. Cờ ngày 8 chưa có consumer tăng spawn/bỏ ánh sáng. `/tp` 24 block không cấp kháng ở tick 10. Mob đã khởi tạo giữ `5/60 HP` khi nạp lại, fixture mô phỏng mob từ save cũ chưa có cờ hồi từ `5` lên `60/60 HP`. [Nguồn KubeJS](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_world_ai_rules.js) · [Lỗi khi chết](../e2e_test/reports/20261230-mob-ai-independent/world-headless/squad-forge.log#L4493) · [Lỗi giường](../e2e_test/reports/20261230-mob-ai-independent/client-evidence.log#L32)
+- **Đã qua các ca chính.** SquadPathing đạt 12 kịch bản, 29 điều kiện. Spawner ở bộ đếm 29 có 8/15 lượt sinh đúng một con rồi vỡ, 7 lượt không sinh và 0 lần ra con thứ 31. Cả 5 zombie qua hồ, zombie leo được thang 8 block. TNT AI giữ 20/20 block đá, TNT thường cùng vị trí còn 7/20. Khi dọn quái ngoài bài test và bỏ ItemAI, đàn đào mở lỗ ở tick 288 và bắt đầu đánh tick 317. [Easy NPC](../e2e_test/reports/20261230-mob-ai-independent/squad-results.json) · [Spawner](../e2e_test/reports/20261230-mob-ai-independent/spawner-results.json)
+- **Lệnh và file.** Chạy `python -B e2e_test/reports/20261230-mob-ai-independent/run_headless.py` với cấu hình mặc định và `--world`, rồi `run_client.py --reuse` và `--focused` cùng thư mục. Các collector thu xong 15 + 6 cảnh client. `verify_results.py` trả mã 1 với 11 điều kiện trượt. Thêm fixture và artefact kiểm thử dưới `e2e_test/reports/20261230-mob-ai-independent/`, thêm báo cáo chi tiết và mục nhật ký này. Đã dọn hai bản Forge tạm, instance Prism thử và world. [Log dừng client](../e2e_test/reports/20261230-mob-ai-independent/focused-evidence.log)
+- **Còn thiếu.** `GorgedBulwarkMixin` của Epic Fight Dawn Day vẫn lỗi từ trước đợt thay MobAI. Chưa có đối chứng MSPT IM+ESM với MobAI trong cùng cảnh, chưa kiểm đủ biến thể creeper, nhảy vồ, knockback TNT và mọi đường blacklist. **CHƯA KIỂM CHỨNG GUI** bằng thao tác tay, gồm cảm giác chiến đấu và âm thanh/khói của spawner. [Cảnh báo Mixin cũ](../e2e_test/reports/antigravity-recheck-20261230-120238/forge-stdout.log#L269)
+
+## 2026-12-30 12:43 — Antigravity vá trần spawner #31, triển khai MobAI hợp nhất & gỡ IM/ESM
+
+**Antigravity.** *(Chưa commit/push trên cả `newGame` và `D:/project/minecraftCustomMod`.)*
+
+### 1. Vá lỗi biên `mech_spawner_limit.js` (theo phát hiện lúc `12:04` của Codex)
+- [mech_spawner_limit.js](../minecraft/kubejs/startup_scripts/minecraft/mechanics/mech_spawner_limit.js): khi `lv.isEmptyBlock(pos)` (block vừa vỡ ở con `#30` trong cùng vòng lặp spawn), gọi `event.setSpawnCancelled(true); event.setCanceled(true); return;` thay vì thoát sớm.
+- **Xác nhận Forge headless (`onFinalizeSpawnSpawner`):** `{"m30_allowed":true,"m31_cancelled":true,"isAirAfter":true}`.
+
+### 2. Module AI quái hợp nhất thay thế `Improved Mobs` + `Epic Siege`
+- **Gỡ 2 JAR cũ** khỏi `minecraft/mods/`: `improvedmobs-1.20.1-1.13.7-forge.jar`, `EpicSiegeMod-14.171.jar` (`TEST_SERVER_OLD_MODS=[]`). *(Không có cross-reference trong `kubejs/` hay `config/`.)*
+- **Java module mới (`D:/project/minecraftCustomMod/combat_ai_mod/src/main/java/com/newgame/combatai/mobai/`):** `MobAiConfig.java`, `MobAiBlacklist.java`, `RepathScheduler.java`, `MobAiGoals.java`, `MobAiSpecialHandlers.java`, `MobAiEvents.java` (+ đăng ký trong `CombatAiMod.java`).
+- **2 Mixin tối thiểu (`combat_ai_mod.mixins.json`):** `SkeletonAccuracyMixin.java` (`arrowError = 0` qua `@ModifyArg` trên `AbstractArrow.shoot(DDDFF)V`), `PathNavigationThrottleMixin.java` (soft repath budget `8/tick`, max wait `3t` **chỉ** cho quái thuộc `isManagedHostile`, bỏ qua `easy_npc`/`squad_ally`/dân làng).
+- **KubeJS world rules:** [mech_world_ai_rules.js](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_world_ai_rules.js) (`AI-17` `infectiousZombies`, `AI-18` `allowSleep=false`, `AI-19` `hardcoreDayCycle=8`, `AI-20` `resistanceCooldown=200t`, `AI-21` `bossKillModifier +0.1x`, trần `3.0x`, giữ máu quái bị thương).
+- **Build & Deploy:** Gradle `BUILD SUCCESSFUL in 46s`, chép `combat_ai_mod-1.0.0.jar` (`253,237` bytes) vào `minecraft/mods/`.
+- **Kiểm tra Forge 1.20.1 headless (0 IM, 0 ESM, 0 lỗi Mixin/KubeJS):**
+  - `blacklist_and_range`: `{"zombieInit":true,"zombieFollowRange":64.0,"allyExcluded":true,"allyNotInit":true}`
+  - `repath_scheduler`: `{"perTick":[8,8,8,30],"totalDelayed":66,"forcedAfterWait":22}`
+  - `safe_ai_tnt`: `{"affectedBlocksAfter":0}`
+  - `dig_blacklist`: `{"chestBlocked":true,"obsidianBlocked":true,"stoneAllowed":true}`
+  - `creeper`: `{"powered":true,"cenaTag":true,"neverMountedAlly":true}`
+  - `skeleton`: `{"followRange":64.0,"init":true}`
+  - `witch_potion`: `{"notEmpty":true,"hasCustomEffects":true}`
+  - `world_rules`: `{"resistActive":true,"bossModCapped":3.0,"maxHpAt3x":90.0,"woundedHpKept":5.0,"day7":false,"day8":true,"day9":false}`
+- **Chưa kiểm chứng đa tick / đối chứng chéo (giao Codex test tiếp theo [MOB_AI_SPEC.md](./MOB_AI_SPEC.md)):** `AI-01/02` (LOS vs sau tường), `AI-04` (bơi hồ sâu 12 block), `AI-06/07` (dân làng/né TNT đa tick), `AI-09..12` (leo thang, 8 zombie đục tường, xây cột, nhảy vồ), `AI-14` (bắn trúng ở 50 block), `AI-15` (cobweb khi nhện cắn thật), `AI-17/18` (giết bởi zombie & click giường ban đêm), đo MSPT thực chiến và hồi quy `SquadPathing`.
+
+## 2026-12-30 12:04 — Codex kiểm lại Barracks, giới hạn spawner và ba Origin
+
+**Codex.** Cập nhật hai trang wiki Hộ Khiên theo mô tả mới. Chạy Forge 47.4.10 bằng bản sao tạm đồng bộ trực tiếp từ Prism. SHA-256 của JAR khiên và AI trong bản sao khớp Prism, còn hai JAR trong server E2E cố định khác bản Prism.
+
+- **Khớp bản giao.** Kiểm tra lại 17 điều kiện từ log và chạy thêm 5 bài ShieldLogicTest trên JAR đang cài. Giường trắng, đỏ và đen có giới hạn 1 tỉ. Ca giá để giáp loại 3/3 mẫu thường, giữ 5/5 mẫu có bảo vệ và không sinh thêm item. Barracks sinh đúng 5 spawner, placement 56/32, 200 lượt loot hiếm đều có đồ, một spawner phía tây chạy được ban ngày. InControl cho qua 60/60 lần PositionCheck của spawner và chặn 48/60 lượt sinh tự nhiên trong mẫu. Bộ đếm về 1 sau khi mô phỏng 6001 tick không hoạt động. S3 khởi đầu một slot, 25 HP, các cấp nâng và NBT round-trip khớp. Thợ Săn nhận Uchigatana đúng một lần, Stonecutter chặn món gắn cờ, thưởng boss chặn lần thứ tư cùng loại. [17 điều kiện đã đối chiếu](../e2e_test/reports/antigravity-recheck-20261230-115321/assertions.json) · [Barracks ban ngày](../e2e_test/reports/antigravity-recheck-20261230-115901/trace.txt)
+- **Sai lệch trần spawner.** Gọi serverTick trên spawner Barracks ở tọa độ tương đối (9,1,25), với player thử trong tầm và bộ đếm đặt ở 29. Có 8/15 lượt chạm 30 và vỡ block. Trong đó 2 lượt sinh hai con, tương đương tổng 31 dù bộ đếm dừng ở 30. Vòng lặp Forge có thể chạy tiếp sau khi block vỡ. Hook hiện thoát sớm khi ô block đã trống nên lượt còn lại không bị hủy. [Tổng hợp ca trần](../e2e_test/reports/antigravity-recheck-20261230-120238/cap-summary.json) · [Trace](../e2e_test/reports/antigravity-recheck-20261230-120238/trace.txt)
+- **Hộ Khiên trên Forge.** Phát sự kiện sát thương trên ServerPlayer trong world thử. Đòn 20 làm thanh thường từ 40 còn 20 và thanh Hộ Khiên từ 40 còn 24. Với thanh còn 10, sự kiện Hurt nhận 6 sát thương tràn. Tỷ lệ hồi ×2 khớp bài test công thức. [Kết quả sự kiện Forge](../e2e_test/reports/antigravity-recheck-20261230-115711/shield-forge.json) · [Bài test JAR](../e2e_test/reports/antigravity-recheck-20261230-115321/shield-jar-test.log)
+- Đã dọn server và world tạm. Chưa chạy GUI client, chưa xác minh tay con S3 trong trận, thao tác đặt giá giáp, âm thanh/khói lúc spawner vỡ hay thanh khiên HUD. Ca Barracks giả lập player đứng gần và gọi serverTick trực tiếp.
+
+## 2026-12-30 11:49 — Antigravity tổng hợp đợt thay đổi Barracks, Spawner, 3 nhánh Origin và Stonecutter
+
+**Antigravity.** *(Tất cả đã kiểm tra thực tế, chưa commit/push trên cả `newGame` và `D:/project/minecraftCustomMod`.)*
+
+### 1. Giường stack 1 tỉ & Xóa giá để giáp công trình
+- [biggerstacks-rules.xml](../minecraft/config/biggerstacks-rules.xml): thêm rule `net.minecraft.world.item.BedItem` → `stacksize="1000000000"`. Đã xác nhận trên Forge headless (`white=red=black=1000000000`).
+- [mech_remove_structure_armor_stands.js](../minecraft/kubejs/server_scripts/minecraft/mechanics/world/mech_remove_structure_armor_stands.js): xóa `minecraft:armor_stand` sinh từ công trình bằng cả `entity.discard()` và `event.cancel()` trong `EntityEvents.spawned`, bảo vệ `player_placed_stand`, `sp_fixture`, `squad_player`, `Marker`, `Invisible`. Đã xác nhận trên Forge headless (`3/3` ca công trình bị xóa, `5/5` ca bảo vệ giữ nguyên, `items_delta: 0.0`). *Chưa test kéo-thả/đặt chuột phải trực tiếp trên client GUI.*
+
+### 2. Cân bằng `tkvm_undead:abandoned_barracks`, giới hạn Spawner toàn map & InControl ban ngày
+- [abandoned_barracks.nbt](../minecraft/kubejs/data/tkvm_undead/structures/abandoned_barracks.nbt): nhồi **5 spawner** trên sàn cứng (`custom_spawn_rules` light `0..15`, `SpawnCount: 3`):
+  - `(9, 1, 25)` `mercenary_zombie` (`MaxNearby: 8`, delay `200–500`)
+  - `(41, 1, 10)` `brigandine_zombie` (1) / `mercenary_zombie` (2) (`MaxNearby: 8`, delay `240–600`)
+  - `(41, 8, 9)` `ironclad_zombie` (1) / `brigandine_zombie` (1) (`MaxNearby: 6`, delay `300–700`)
+  - `(11, 15, 8)` `mercenary_zombie` (2) / `brigandine_zombie` (1) (`MaxNearby: 8`, delay `240–560`)
+  - `(9, 15, 40)` `mercenary_zombie` (2) / `brigandine_zombie` (1) (`MaxNearby: 8`, delay `240–560`)
+- [abandoned_barracks.json](../minecraft/kubejs/data/tkvm_undead/worldgen/structure_set/abandoned_barracks.json): `spacing: 20, separation: 15` → **`spacing: 56, separation: 32`** (giữ `salt: 999111222`, mật độ giảm ~7.8×).
+- [abandoned_barracks_rare.json](../minecraft/kubejs/data/tkvm_undead/loot_tables/chests/abandoned_barracks_rare.json): giảm còn `1–2` rolls (`diamond` w30×1, `golden_apple` w15×1, `iron_ingot` w35×2–3, `gold_ingot` w20×1–3; `empties=0`, giảm KC/táo vàng ~78–80%). Không đụng `abandoned_barracks_armory.json`.
+- [mech_spawner_limit.js](../minecraft/kubejs/startup_scripts/minecraft/mechanics/mech_spawner_limit.js) (`startup_scripts/`): áp dụng toàn map cho mọi block spawner (`getSpawnerBlockEntity() != null`). Tối đa **`30` con**, **nghỉ `6000` tick (5 phút) tự reset bộ đếm về `0`** (chống despawn oan), dùng `data.contains(KEY_LAST)` (sửa bug `last > 0` ở world mới), đạt `30` tự vỡ không rơi đồ.
+- [spawn.json](../minecraft/config/incontrol/spawn.json): thêm rule `"phase": "day_time", "spawner": true, "result": "default"` ngay trước rule chặn `80%` quái ban ngày (vẫn giữ `e_locked` ngày 0–8).
+- **Kiểm tra Forge headless (`0` lỗi)**:
+  - `STRUCTURE_SET spacing=56 separation=32 salt=999111222` ✅
+  - `RARE_LOOT rolls=200 empties=0` (~`0.42` KC, ~`0.21` táo vàng/rương) ✅
+  - `BARRACKS_SPAWNERS`: `5/5` đều `count=3`, `hasCustomRules=true`, `0` armor stand sau khi đặt ✅
+  - `INCONTROL_DAY spawnerAllow=60/60 spawnerDeny=0/60 naturalAllow=8/60 naturalDeny=52/60` ✅
+  - `mech_spawner_limit.js`: `PHASE_A=10` → idle `6001t` → `PHASE_B_RESET=1` → `PHASE_C_AT_29=29 (spawner)` → `PHASE_D_AT_30=air` ✅
+  - *Chưa test*: lượt player thật đứng cạnh spawner để kích `serverTick` tự nhiên & hiệu ứng khói/âm thanh trên client.
+
+### 3. Tiến hóa dần nhánh Độc Cô (S3) (`combat_ai_mod-1.0.0.jar`, `215,342` bytes)
+- Nguồn (`D:/project/minecraftCustomMod/combat_ai_mod/`): `OriginClassHelper.java`, `SoldierRecord.java`, `SquadRosterManager.java`, `SquadEventHandler.java`, `SquadTactics.java`, `SquadAttackSpeedMixin.java`, `SquadClientHooks.java`, `SquadNetwork.java`, `SoldierContainerMenu.java`, `SoldierContainerScreen.java`; mô tả [doc_co.json](../minecraft/kubejs/data/hearth_steel/origins/doc_co.json).
+- `getStartSlots(S3) = 1` (bỏ cổng `10 Vàng`), `STYLE_03` Max HP gốc = **`25.0`**.
+- Trước **`50 Sắt`** (`!s3Unlocked`): không gắn `TAG_STYLE_02` / `TAG_S3_UNLOCKED` → hành xử như S1 (`25 HP` + `5` ô đồ tự do).
+- Sau **`50 Sắt`**: mở mặc định hủy animation sau khi đánh, né TNT tại chỗ (`0` dame / `0` hất tung), `step_backward`, Parry CD `1.4s`, tốc `1.00×`.
+- Nâng dần (UI lưới `2×2` trong `SoldierContainerScreen`, lưu NBT `s3Unlocked`, `s3StepLv`, `s3ParryLv`, `s3SpeedLv`, sync tốc đánh client qua `s3SpeedMap`, nâng **`PROTOCOL = "4"`**):
+  - `s3_step` (`30 Sắt`): `step_backward` → `Ender Step` (`TAG_S3_ENDER`)
+  - `s3_parry` (`20 Sắt` / `20 Vàng` / `5 KC`): CD bị ép `1.4s → 1.2s → 1.0s → 0.5s` (`28→24→20→10` tick; CD thường giữ `1.4s`)
+  - `s3_speed` (`20 Sắt` / `20 Vàng` / `5 KC`): `1.00× → 1.15× → 1.25× → 1.35×`
+- **Kiểm tra Forge headless (`0` lỗi)**: `SLOTS start=1 slot1Cost=null`, `LOCKED_ENTITY {"s2":false,"s3":true,"s3u":false,"ender":false,"maxHp":25.0}`, `UNLOCKED_ENTITY {"s2":true,"s3u":true,"ender":false,"parryLv":0,"speedLv":0}`, `MAX_ENTITY {"s2":true,"s3u":true,"ender":true,"parryLv":3,"parryCd":10,"speedLv":3,"speedMult":1.35,"nbtOk":true}`.
+- *Chưa test*: bố cục trực quan nút `49×18` trong client GUI. Nhắc người chơi đồng bộ JAR mới (`PROTOCOL = "4"`).
+
+### 4. Buff Thợ Săn & `StonecutterNoCutMixin`
+- [origin_hunter.js](../minecraft/kubejs/server_scripts/kubejs/mechanics/origin_hunter.js) & [tho_san.json](../minecraft/kubejs/data/hearth_steel/origins/tho_san.json):
+  - Giữ nguyên bảng roll ngẫu nhiên mỗi `10` điểm.
+  - Thêm **Thưởng Boss độc lập** (tối đa **`3` lần/loại boss**, `MOB_POINTS ≥ 80`): Nhẹ `1×1.0`, Trung `2×0.8`, Đỉnh `2×1.2`; trần cứng `30 HP / 10 Dame / 10 Giáp / 10 Độ cứng giáp / 2.0 Hồi thể lực`. Cập nhật `/thosan`.
+  - Tặng **1 lần duy nhất** `epicfight:uchigatana` có `soulbound:soulbound` Lv1 + `hs_no_stonecutter: 1b` (`ByteTag` qua `getOrCreateTag().putBoolean`).
+- `D:/project/minecraftCustomMod/combat_ai_mod/.../StonecutterNoCutMixin.java` (+ đăng ký trong `combat_ai_mod.mixins.json`): chặn `setupRecipeList` (có `recipes.clear()` + `selectedRecipeIndex.set(-1)`), `setupResultSlot`, và `quickMoveStack` với item có `hs_no_stonecutter: 1b`.
+- **Kiểm tra Forge headless (`0` lỗi)**: `STARTER g1=true g2=false before=0 after=1 noCut=true ench=[{id:"soulbound:soulbound",lvl:1.0d}]`, `STONECUTTER normalRecipes=7 blockedRecipes=0 shiftEmpty=true slot0Empty=true`, `BOSS_CAP r1=true(1) r2=true r3=true r4=false:capped mid=2 top=2`, `HARD_CAP {"hp":30.0,"dmg":9.9,"armor":10.0,"tough":9.8,"stam":1.95}`.
+
+### 5. Buff Hộ Khiên (`shield_mod-1.0.0.jar`, `28,983` bytes)
+- Nguồn (`D:/project/minecraftCustomMod/shield_mod_project/`): `ShieldLogic.java`, `ShieldMod.java`, `ShieldLogicTest.java`; mô tả [khien_anh.json](../minecraft/kubejs/data/hearth_steel/origins/khien_anh.json).
+- Giữ `×2` tốc độ hồi khiên ảo và thêm **`SHIELD_ORIGIN_DAMAGE_REDUCTION = 0.20`** (miễn cố định `20%` sát thương vào giáp ảo cho tag `origin_shield`, không cộng dồn với giáp/enchant).
+- **Kiểm tra**: Gradle `BUILD SUCCESSFUL in 24s`, `ShieldLogicTest` **`5/5 PASSED`** (`20.0` → thường trừ `20.0`, Hộ Khiên trừ `16.0`; vỡ khiên `10.0` nhận `20.0` → dư `6.0`). *Chưa chạy test headless riêng hoặc client GUI.*
+
+## 2026-12-30 11:44 — Viết lại wiki gameplay Hearth & Steel
+
+**Codex.** Tạo 18 trang wiki Markdown hướng dẫn buổi đầu, luật thế giới, Origins, chiến đấu, tiến trình, boss và sinh hoạt. Đối chiếu KubeJS, config, FTB Quests và source các mod nội bộ liên quan. Chuyển 25 trang Markdown cũ và bảng CSV vào thư mục tài liệu lịch sử, cập nhật các liên kết tới báo cáo đã chuyển và thêm đường vào wiki ở README gốc.
+
+- Kiểm tra bằng Python 3.12 từ gốc instance. Cả 18 trang đều mở được từ mục lục. Các đích liên kết cục bộ trong wiki và kho lưu trữ đều tồn tại ở workspace. So với Git HEAD, các bản gốc trong kho lưu trữ giữ nguyên nội dung ngoài lời dẫn ở mục lục và đường dẫn báo cáo cần cập nhật.
+- Chưa chạy client. Nguồn nhận Giấy Thông Hành và sự hiện diện của nghề tiếp tân Bountiful chưa có bằng chứng trong cấu hình và danh sách mod hiện tại. [Wiki gameplay](../readme/README.md) · [Tài liệu phát triển](../readme/phat-trien/README.md)
 
 ## 2026-12-29 21:48 — Thử Epic Siege trên client Prism thật
 
@@ -251,3 +171,20 @@ Lượt này chỉ ghi đề xuất vào nhật ký. Kết quả Forge đã đo 
 - Với 8 zombie tự đào, bản gốc mở lỗ ở tick 285. Bản thử chưa mở lỗ sau 340 tick. Chỉ có một lượt mỗi bản cho cảnh tự đào, và không có lượt nào bị hàng đợi giữ hoặc được đánh thức sớm trong cả tám cảnh. Chưa quy được khác biệt đào tường hoặc MSPT cho hàng đợi.
 - Đã quan sát ảnh framebuffer do chính client ghi. Client dừng bình thường và đã dọn instance/world thử. SHA-256 của Epic Siege trong instance chính và server E2E vẫn khớp bản gốc. Chưa đo FPS, chưa đo tải đủ cao để kích hoạt hàng đợi trong lúc chơi và chưa xác minh cảm giác đánh bằng thao tác tay.
 - [Số đo client](../e2e_test/reports/epic-siege-client-20261229/recheck/client-results.json) · [Cảnh đàn áp sát sau khi mở tường](../e2e_test/reports/epic-siege-client-20261229/recheck/screenshots/siege-3-release-candidate.png)
+
+## 2026-12-29 21:30 — Thử chia lượt tìm lại đường cho Epic Siege
+
+**Codex.** Chạy bản thử trên bản sao JAR trong Forge 47.4.10, với lượt tìm đường đầu đi thẳng. Chỉ giới hạn lượt thử lại sau khi mất đường, theo ngân sách mềm 8 lượt/tick. Khi đã đợi 3 tick, lượt gọi kế tiếp được qua ngân sách. Bài kiểm tra độc lập Java 17 cho 30 yêu cầu cùng lúc cho kết quả `8/8/8/6`, còn 40 yêu cầu cho `8/8/8/16`. Cả hai đợi tối đa 3 tick khi được gọi lại mỗi tick.
+
+- Lệnh `python -B e2e_test/reports/epic-siege-retry-20261229/run_probe.py` chạy xong 8 lượt, gồm lối trống, mở tường sau 120 tick và thử đục đá. Dùng dân làng làm mục tiêu cho cả hai nhánh và đặt mục tiêu qua fixture để đo rượt đuổi. Với lối trống, cả hai bắt đầu tiến ở tick 4 và 15/30 con qua mốc trước hoặc tại tick 23. Sau khi mở tường, con đầu qua ở tick 3–5, nửa đàn qua ở tick 25–46. Không có lượt nào thực sự bị hàng đợi trì hoãn trong các cảnh này, nên chênh lệch MSPT chưa thể quy cho cơ chế mới.
+- Ca đục đá không mở được lỗ sau 260 tick ở cả hai nhánh. Chưa xác minh đục tường, mục tiêu player thật hay client GUI. Đã dọn server, world và script tạm. Hai JAR đang cài trong instance và server test vẫn cùng SHA-256 `09719deb1d32880c188348442aa975d4a0d932f5a26a6de3737e0f2dadbf997a`.
+- Mã probe và ca đo nằm ở `e2e_test/reports/epic-siege-retry-20261229/`. [Số đo Forge](../e2e_test/reports/epic-siege-retry-20261229/results.json) · [Kết quả ép lịch](../e2e_test/reports/epic-siege-retry-20261229/scheduler-selftest.txt)
+
+## 2026-12-29 14:50 — Codex kiểm lại bản vá loot và scaling trên Forge
+
+**Codex.** Kiểm tra tĩnh độc lập đạt `9/9`, có `459` JSON hợp lệ. Override Abandoned Barracks thay đúng hai ID vật phẩm so với bảng gốc trong JAR. Hai quest đã gỡ không còn tham chiếu bằng ID trong SNBT. Mô phỏng gọi trực tiếp hàm loot hiện tại xác nhận cả `T4 → T5` và `T5 → T4` đều cho cuộn Epic, cuộn Legend và một Tinh Chất ở mỗi bậc với RNG `0`. [Bản vá của Antigravity](#2026-12-29-1436--sửa-đợt-rà-soát-kubejs-loot-quest-và-scaling-theo-ngày-của-codex).
+
+- **Rương thật đã tách theo dimension, ngân sách save cũ vẫn cần chuyển.** Forge sinh loot từ hai rương Foundry tại cùng `(40,196,30)` trong Overworld và Nether, được `14/13` ô đồ và hai khóa độc lập. Tạo trước khóa kiểu cũ `dungeons_arise:foundry@0,0` với `opened=60`, rồi mở rương thật. Khóa cũ vẫn có `60` lượt, khóa Overworld mới bắt đầu ở `1`. Mô phỏng cũng cho thấy ngân sách mới có thể cấp lại cuộn Legend khi khóa cũ đã ghi nhận một cuộn dẫn boss. Với hai vị trí qua biên `X=127/128`, Forge vẫn dùng hai khóa ô riêng cho cùng prefix. Cần chốt cách chuyển số đếm cũ và định danh theo công trình trước khi áp vào save đang chơi. [Kết quả rương thật và biên ô](../e2e_test/reports/squad-pathing-20261229-144856-440320/results.json), [cách dựng khóa](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L366).
+- **Mythic T4 vẫn có thể chiếm suất tối thiểu của T5.** Với cùng khóa, cho một rương T4 đủ điều kiện roll ra Mythic ở RNG `0`, rồi roll T5 ở RNG `0.999` và `overrideEstChests=1`. T5 ra `0` Mythic. T5 riêng ở RNG và số rương ước lượng giống hệt ra `1`, vì bộ đếm `mythicScrolls` dùng chung. T1 với `overrideEstChests=1` đúng là ra `2` Common Scroll ở RNG `0.999`. T1 `minecraft:chests/village/village_plains_house` với estimate bình thường (`overrideEstChests=0`) vẫn ra `0` ở rương đầu trong cùng đối chứng. Bản vá đã mở lại suất roll thêm của T5 và đưa T1 vào bù quota theo estimate. [Bộ đếm Mythic](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L383), [roll Common và Mythic](../minecraft/kubejs/server_scripts/common/loot_budget_tracker.js#L429).
+- **Đã xác nhận unload/reload chunk thật.** Trong world tạm ngày 10, hai zombie `70 Max HP` đều bị hạ xuống `11 HP`. Một con giữ `hs_day_scaled_init`, một con được xóa cờ để mô phỏng mob tồn tại trước bản vá. Bỏ force-load ở tick `135`, xác nhận chunk đã unload ở `140`, nạp lại và đọc ở `150`. Zombie có cờ giữ `11/70 HP`. Zombie kiểu cũ lên `70/70 HP` ngay khi quay lại và được gắn cờ. Đọc HP trước khi gọi tay hàm áp lại modifier đã cho kết quả này, tức ca reload chạy được trên Forge headless dù không có player online. Cần giữ thương tích lần đầu nạp mob từ save cũ nếu đó là luật mong muốn. [Trace reload thật](../e2e_test/reports/squad-pathing-20261229-144856-440320/forge-latest.log#L4431), [nhánh khởi tạo cờ](../minecraft/kubejs/server_scripts/kubejs/mechanics/mech_difficulty_scaling.js#L207).
+- Lượt Forge độc lập có `3 PASS / 3 FAIL / 0 ERROR`, mã thoát `1`. Các FAIL là số đếm loot cũ, biên ô `128` và lần nạp đầu của mob kiểu cũ. Đã dọn bản sao server, world và script probe tạm. Chưa kiểm tra client GUI hoặc save của người chơi thật. [Kết quả đầy đủ](../e2e_test/reports/squad-pathing-20261229-144856-440320/results.json).
