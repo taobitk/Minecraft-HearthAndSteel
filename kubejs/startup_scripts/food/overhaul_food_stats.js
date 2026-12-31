@@ -125,7 +125,6 @@ ItemEvents.modification(event => {
     setFood('farmersdelight:vegetable_soup', 8, 10.4, {
         alwaysEat: true,
         effects: [
-            ['minecraft:regeneration', 2.0, 0],
             ['farmersdelight:comfort', 2.5, 0]
         ]
     });
@@ -169,9 +168,9 @@ ItemEvents.modification(event => {
     setFood('farmersdelight:chicken_soup', 9, 11.2, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:speed', 3.0, 0],
-            ['minecraft:regeneration', 3.0, 0],
-            ['farmersdelight:comfort', 3.0, 0]
+            ['minecraft:speed', 2.0, 0],
+            ['minecraft:regeneration', 1.5, 0],
+            ['farmersdelight:comfort', 2.5, 0]
         ]
     });
     setFood('farmersdelight:ratatouille', 9, 11.2, {
@@ -185,33 +184,27 @@ ItemEvents.modification(event => {
     setFood('farmersdelight:bacon_and_eggs', 9, 10.8, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:strength', 2.5, 0],
-            ['minecraft:haste', 2.5, 0],
             ['farmersdelight:nourishment', 2.5, 0]
         ]
     });
     setFood('farmersdelight:steak_and_potatoes', 10, 11.6, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:strength', 3.0, 0],
-            ['food_overhaul:vitality', 3.0, 0],
             ['farmersdelight:nourishment', 3.0, 0]
         ]
     });
     setFood('farmersdelight:roasted_mutton_chops', 10, 11.6, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:strength', 3.0, 0],
-            ['food_overhaul:fortify', 3.0, 0],
             ['farmersdelight:nourishment', 3.0, 0]
         ]
     });
     setFood('farmersdelight:beef_stew', 10, 12.0, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:strength', 3.5, 0],
-            ['food_overhaul:fortify', 3.5, 0],
-            ['farmersdelight:nourishment', 3.5, 0]
+            ['minecraft:strength', 2.0, 0],
+            ['food_overhaul:fortify', 2.0, 0],
+            ['farmersdelight:nourishment', 2.5, 0]
         ]
     });
     setFood('farmersdelight:pasta_with_meatballs', 10, 12.0, {
@@ -233,17 +226,16 @@ ItemEvents.modification(event => {
     setFood('minecraft:rabbit_stew', 10, 11.6, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:speed', 3.0, 0],
-            ['minecraft:jump_boost', 3.0, 0],
-            ['minecraft:resistance', 3.0, 0], // capped Lv1!
-            ['farmersdelight:comfort', 3.0, 0]
+            ['minecraft:speed', 2.0, 0],
+            ['minecraft:jump_boost', 2.0, 0],
+            ['minecraft:resistance', 1.5, 0], // capped Lv1!
+            ['farmersdelight:comfort', 2.5, 0]
         ]
     });
     setFood('farmersdelight:apple_cider', 4, 4.8, {
         alwaysEat: true,
         effects: [
-            ['minecraft:speed', 2.5, 0],
-            ['minecraft:haste', 2.5, 0]
+            ['farmersdelight:comfort', 2.5, 0]
         ]
     });
     setFood('farmersdelight:hot_cocoa', 4, 4.8, {
@@ -304,10 +296,10 @@ ItemEvents.modification(event => {
     setFood('farmersdelight:roast_chicken', 12, 14.4, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:speed', 4.0, 1],
-            ['minecraft:haste', 4.0, 1],
-            ['minecraft:regeneration', 4.0, 0],
-            ['farmersdelight:comfort', 4.0, 0]
+            ['minecraft:speed', 2.5, 0],
+            ['minecraft:haste', 2.5, 0],
+            ['minecraft:regeneration', 2.0, 0],
+            ['farmersdelight:comfort', 3.0, 0]
         ]
     });
     setFood('farmersdelight:honey_glazed_ham', 14, 15.6, {
@@ -321,18 +313,18 @@ ItemEvents.modification(event => {
     setFood('farmersdelight:shepherds_pie', 14, 15.6, {
         meat: true, alwaysEat: true,
         effects: [
-            ['minecraft:strength', 4.5, 1],
-            ['food_overhaul:fortify', 4.5, 1],
-            ['farmersdelight:comfort', 4.5, 0]
+            ['minecraft:strength', 2.5, 0],
+            ['food_overhaul:fortify', 2.5, 0],
+            ['farmersdelight:comfort', 3.0, 0]
         ]
     });
     setFood('farmersdelight:stuffed_pumpkin', 14, 16.0, {
         alwaysEat: true,
         effects: [
-            ['food_overhaul:vitality', 5.0, 1],
-            ['minecraft:resistance', 5.0, 0], // strictly capped Lv1!
-            ['food_overhaul:venom_ward', 5.0, 0],
-            ['farmersdelight:comfort', 5.0, 0]
+            ['food_overhaul:vitality', 3.0, 0],
+            ['minecraft:resistance', 2.0, 0], // strictly capped Lv1!
+            ['food_overhaul:venom_ward', 2.5, 0],
+            ['farmersdelight:comfort', 3.0, 0]
         ]
     });
 

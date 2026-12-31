@@ -106,7 +106,7 @@ LootJS.modifiers(event => {
             Item.of('minecraft:gunpowder', 1)
         ]);
 
-    // 7. TOÀN BỘ 28 LOẠI XÁC SỐNG & XƯƠNG (Thả phôi đồng, loại bỏ sắt rác/cà rốt/khoai tây/hành):
+    // 7. Loại bỏ sắt rác/cà rốt/khoai tây/hành/đồng cũ cho 28 undead
     undeadTypes.forEach(mob => {
         event.addEntityLootModifier(mob)
             .removeLoot([
@@ -117,14 +117,49 @@ LootJS.modifiers(event => {
                 'farmersdelight:onion',
                 'minecraft:copper_ingot'
             ]);
-
-        event.addEntityLootModifier(mob)
-            .addWeightedLoot([
-                Item.of('minecraft:copper_ingot', 1).withChance(50), // 50% Rơi 1 phôi đồng
-                Item.of('minecraft:copper_ingot', 2).withChance(30), // 30% Rơi 2 phôi đồng
-                Item.of('minecraft:copper_ingot', 3).withChance(20)  // 20% Rơi 3 phôi đồng
-            ]);
     });
+
+    // 7b. Quái thường (trừ 3 con Elite trùng bảng ở loot_tiered_mob_rewards.js): rơi 2-3 đồng
+    const ELITE_OVERLAP = {
+        'unique_mobs:armored_zombie': true,
+        'unique_mobs:ender_skeleton': true,
+        'unique_mobs:wither_zombie': true
+    };
+    const extraNormalCopperMobs = [
+        // Creepers (10)
+        'minecraft:creeper',
+        'unique_mobs:burrowing_creeper',
+        'unique_mobs:ender_creeper',
+        'unique_mobs:lightning_creeper',
+        'unique_mobs:sculk_creeper',
+        'unique_mobs:frost_creeper',
+        'unique_mobs:magma_creeper',
+        'unique_mobs:toxic_creeper',
+        'unique_mobs:wither_creeper',
+        'unique_mobs:blossom_creeper',
+        // Spiders (8)
+        'minecraft:spider',
+        'minecraft:cave_spider',
+        'unique_mobs:jumping_spider',
+        'unique_mobs:spitting_spider',
+        'unique_mobs:web_spinner_spider',
+        'unique_mobs:ice_spider',
+        'unique_mobs:magma_spider',
+        'unique_mobs:wither_spider',
+        // Endermen thường (2)
+        'minecraft:enderman',
+        'unique_mobs:blossom_enderman',
+        // tkvm_undead thường (9)
+        'tkvm_undead:brute_skeleton',
+        'tkvm_undead:crawler',
+        'tkvm_undead:engarde_skeleton',
+        'tkvm_undead:horde_skeleton',
+        'tkvm_undead:horde_zombie',
+        'tkvm_undead:landsknecht_skeleton',
+        'tkvm_undead:mercenary_skeleton',
+        'tkvm_undead:mercenary_zombie',
+        'tkvm_undead:sprinter'
+    ];
 
     // 8. Chặn hành (farmersdelight:onion) rơi từ toàn bộ Illager / cướp bóc
     const illagerTypes = [
@@ -151,7 +186,23 @@ LootJS.modifiers(event => {
     ];
     illagerTypes.forEach(mob => {
         event.addEntityLootModifier(mob)
-            .removeLoot(['farmersdelight:onion']);
+            .removeLoot(['farmersdelight:onion', 'minecraft:copper_ingot']);
+    });
+
+    const normalCopperMobs = undeadTypes
+        .filter(id => !ELITE_OVERLAP[id])
+        .concat(extraNormalCopperMobs)
+        .concat(illagerTypes);
+
+    normalCopperMobs.forEach(mob => {
+        if (!ELITE_OVERLAP[mob]) {
+            event.addEntityLootModifier(mob)
+                .removeLoot(['minecraft:copper_ingot'])
+                .addWeightedLoot([
+                    Item.of('minecraft:copper_ingot', 2).withChance(60), // 60% rơi 2 đồng
+                    Item.of('minecraft:copper_ingot', 3).withChance(40)  // 40% rơi 3 đồng
+                ]);
+        }
     });
 
     // 9. Chặn cứng epicfight:skillbook khỏi toàn bộ mob (phòng hờ ngoài epicfight-common.toml = -100)

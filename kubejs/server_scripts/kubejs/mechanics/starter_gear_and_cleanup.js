@@ -8,6 +8,7 @@
     const MinecraftForge = Java.loadClass('net.minecraftforge.common.MinecraftForge');
     const EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
     const FLAG_LEATHER = 'starter_leather_equipped';
+    const FLAG_TOOLS = 'starter_iron_tools_given';
 
     const BOSS_TEAMS = [
         'sungandshadows',
@@ -59,25 +60,34 @@
         // Belt-and-suspenders flag so EFNBOSSES_WARNING never triggers
         pd.putBoolean('tellyouparticles', true);
 
-        if (pd.getBoolean(FLAG_LEATHER)) return;
-
-        let pieces = [
-            [EquipmentSlot.HEAD, 'minecraft:leather_helmet'],
-            [EquipmentSlot.CHEST, 'minecraft:leather_chestplate'],
-            [EquipmentSlot.LEGS, 'minecraft:leather_leggings'],
-            [EquipmentSlot.FEET, 'minecraft:leather_boots']
-        ];
-        let equipped = 0;
-        for (let i = 0; i < pieces.length; i++) {
-            let slot = pieces[i][0];
-            let id = pieces[i][1];
-            let cur = player.getItemBySlot(slot);
-            if (cur == null || cur.isEmpty()) {
-                player.setItemSlot(slot, Item.of(id));
-                equipped++;
+        if (!pd.getBoolean(FLAG_LEATHER)) {
+            let pieces = [
+                [EquipmentSlot.HEAD, 'minecraft:leather_helmet'],
+                [EquipmentSlot.CHEST, 'minecraft:leather_chestplate'],
+                [EquipmentSlot.LEGS, 'minecraft:leather_leggings'],
+                [EquipmentSlot.FEET, 'minecraft:leather_boots']
+            ];
+            let equipped = 0;
+            for (let i = 0; i < pieces.length; i++) {
+                let slot = pieces[i][0];
+                let id = pieces[i][1];
+                let cur = player.getItemBySlot(slot);
+                if (cur == null || cur.isEmpty()) {
+                    player.setItemSlot(slot, Item.of(id));
+                    equipped++;
+                }
             }
+            pd.putBoolean(FLAG_LEATHER, true);
+            console.info('[StarterCleanup] Auto-equipped ' + equipped + ' leather armor pieces on ' + player.name.string);
         }
-        pd.putBoolean(FLAG_LEATHER, true);
-        console.info('[StarterCleanup] Auto-equipped ' + equipped + ' leather armor pieces on ' + player.name.string);
+
+        if (!pd.getBoolean(FLAG_TOOLS)) {
+            let pick = Item.of('minecraft:iron_pickaxe').enchant('soulbound:soulbound', 1);
+            let axe = Item.of('minecraft:iron_axe').enchant('soulbound:soulbound', 1);
+            player.give(pick);
+            player.give(axe);
+            pd.putBoolean(FLAG_TOOLS, true);
+            console.info('[StarterCleanup] Granted Soulbound iron pickaxe + iron axe to ' + player.name.string);
+        }
     });
 })();
