@@ -71,14 +71,14 @@ LootJS.modifiers(event => {
     const bossWeaponEntries = makeWeaponEntries(BOSS_WEAPON_IDS);
 
     // =================================================================
-    // 2. TINH ANH (ELITE - HP 40-60)
+    // 2. TINH ANH (ELITE - HP 40-60) -> 3-4 đồng (không trùng bảng thường)
     // =================================================================
     ELITE_MOBS.forEach(mob => {
         event.addEntityLootModifier(mob)
+            .removeLoot(['minecraft:copper_ingot'])
             .addWeightedLoot([
-                Item.of('minecraft:copper_ingot', 2).withChance(45),
-                Item.of('minecraft:copper_ingot', 3).withChance(35),
-                Item.of('minecraft:copper_ingot', 4).withChance(20)
+                Item.of('minecraft:copper_ingot', 3).withChance(60),
+                Item.of('minecraft:copper_ingot', 4).withChance(40)
             ]);
 
         event.addEntityLootModifier(mob)
@@ -98,9 +98,16 @@ LootJS.modifiers(event => {
     });
 
     // =================================================================
-    // 3. MINI-BOSS (HP 80-120)
+    // 3. MINI-BOSS (HP 80-120) -> 3-4 đồng + thưởng cũ
     // =================================================================
     MINI_BOSS_MOBS.forEach(mob => {
+        event.addEntityLootModifier(mob)
+            .removeLoot(['minecraft:copper_ingot'])
+            .addWeightedLoot([
+                Item.of('minecraft:copper_ingot', 3).withChance(60),
+                Item.of('minecraft:copper_ingot', 4).withChance(40)
+            ]);
+
         event.addEntityLootModifier(mob)
             .addLoot(LootEntry.of('minecraft:iron_ingot').limitCount(1, 2));
 
@@ -128,9 +135,16 @@ LootJS.modifiers(event => {
     });
 
     // =================================================================
-    // 4. BOSS TỰ NHIÊN (siêu hiếm, chưa tới tầm Wither 1800 HP)
+    // 4. BOSS TỰ NHIÊN (siêu hiếm, chưa tới tầm Wither 1800 HP) -> 3-4 đồng + thưởng cũ
     // =================================================================
     BOSS_MOBS.forEach(mob => {
+        event.addEntityLootModifier(mob)
+            .removeLoot(['minecraft:copper_ingot'])
+            .addWeightedLoot([
+                Item.of('minecraft:copper_ingot', 3).withChance(60),
+                Item.of('minecraft:copper_ingot', 4).withChance(40)
+            ]);
+
         event.addEntityLootModifier(mob)
             .addLoot(LootEntry.of('minecraft:iron_ingot').limitCount(2, 3))
             .addLoot(LootEntry.of('minecraft:gold_ingot').limitCount(1, 2));
