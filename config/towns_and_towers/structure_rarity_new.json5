@@ -17,27 +17,27 @@ GitHub Repository: [NEED TO MAKE ONE]
 {
 	// Here you can find all pillager outposts.
 	"towers": {
-		// DEFAULT 48
-		"spacing": 48,
+		// DEFAULT 48 (with StructureEssentials 0.75 modifier -> net 42/21)
+		"spacing": 56,
 		// DEFAULT 24
-		"separation": 24,
+		"separation": 28,
 		"frequency": 0.2,
 		"salt": 205745294
 	},
 	// Here you can find all structures that aren't villages or outposts.
 	"other": {
-		// DEFAULT 32
-		"spacing": 32,
+		// DEFAULT 32 (with StructureEssentials 0.75 modifier -> net ~28/14)
+		"spacing": 38,
 		// DEFAULT 16
-		"separation": 16,
+		"separation": 19,
 		"salt": 30084234
 	},
 	// Here you can find all villages.
 	"towns": {
-		// DEFAULT 48 (Modified to 192 so that with StructureEssentials 0.5 modifier, net spacing is 96, reducing density by 2x)
-		"spacing": 192,
-		// DEFAULT 24 (Modified to 96 so that with StructureEssentials 0.5 modifier, net separation is 48)
-		"separation": 96,
+		// DEFAULT 48 (Modified to 128/64 so that with StructureEssentials 0.75 modifier, net spacing/separation is 96/48)
+		"spacing": 128,
+		// DEFAULT 24
+		"separation": 64,
 		"salt": 10587309
 	}
 }

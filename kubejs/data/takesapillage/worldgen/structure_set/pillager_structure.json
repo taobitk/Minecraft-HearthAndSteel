@@ -11,11 +11,11 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 46,
-    "separation": 22,
+    "spacing": 52,
+    "separation": 26,
     "salt": 10520565,
     "exclusion_zone": {
-      "chunk_count": 10,
+      "chunk_count": 6,
       "other_set": "minecraft:villages"
     }
   }
