@@ -6,6 +6,52 @@ Mỗi mục ghi thời điểm, file đã sửa và kết quả kiểm tra thự
 > - [MOB_AI_SPEC.md](./MOB_AI_SPEC.md) — bộ chỉ tiêu `AI-01..AI-22` thay thế `Improved Mobs` + `Epic Siege`.
 > - [ZOMBIE_SIEGE_V2_SPEC.md](./ZOMBIE_SIEGE_V2_SPEC.md) — thiết kế & ma trận `SV2-01..SV2-10` cho Zombie Siege v2.
 
+## 2026-12-31 15:10 — Antigravity vá lọc bán kính tròn Creeper (`c7c85b336087`) & chốt `8/8 PASS` Forge headless
+
+- **`MobAiSpecialHandlers.java` (`combat_ai_mod`):** thêm lọc khoảng cách tròn `creeper.distanceToSqr(v) <= rangeSq` trong `findNearbyVillagerBreachTarget` (đồng bộ cùng bản vá `pass`/`passed`/`ok` của `audit_test_evidence.py` mà Codex đã bổ sung tiếp ở `15:08`). Rebuild & đồng bộ JAR **`c7c85b336087`** cả 3 nơi (`verify_pack_sync.py` **PASS**, `0` error/warn).
+- **Chạy lại Forge headless (`e2e_test/reports/creeper-ai-20261231/run.py` + `audit_test_evidence.py --log ... --results ... --require-cases ...`):** **8/8 PASS** + **`Test Evidence Audit: PASS` (`Scope: case-evidence`, `0` ngoại lệ ẩn)**:
+  - `CREEPER-HURT-BY-ARROW`: **PASS** (`hpBefore=20.0 -> hpAfter=16.0`, `ignited=true`).
+  - `CREEPER-BREACH-OBSIDIAN`: **PASS** (đo đúng hộp `z=518..522`: `ignited=false`, `airAfter=0.0`, `info=null`).
+  - `CREEPER-BREACH-COBBLE`: **PASS** (`ignitedTick=100`, `airBefore=0 -> airAfter=3`).
+  - 5 ca còn lại (`HURT-BY-MOB`, `HURT-BY-ENV`, `HURT-EXCLUDED`, `COMMITTED-IN`, `COMMITTED-OUT`) đều **PASS**.
+- **Chưa kiểm lại trên Prism sau bản vá:** ca dân làng `10.30b` với player thật (xác nhận lọc bán kính tròn `<= 10.0`). Chưa commit/push `combat_ai_mod` & `newGame`.
+
+## 2026-12-31 15:08 — Codex vá PASS giả trong skill audit
+
+- Giữ phần vá boolean `pass`/`passed`/`ok` đã có trong workspace, áp dụng cùng quy tắc cho JSON kết quả Forge. Báo `INDETERMINATE` khi trace chỉ có marker kết thúc hoặc ca chỉ có số liệu chưa được verifier chấm. Chạy riêng `--log` giờ hiện `Scope: log-only`. Cập nhật [SKILL.md](../.agents/skills/modpack-behavior-audit/SKILL.md) để khai báo trước ID từng ca bắt buộc và ghi số đo dưới, đúng và trên ngưỡng.
+- Chạy `python -B` với **25/25 ca hồi quy**, gồm `pass:false`, `status:PASS` mâu thuẫn với boolean, ca bắt buộc bị thiếu và log sạch. `quick_validate.py` xác nhận skill hợp lệ. Báo cáo chết/hồi sinh lưu trước đó vẫn qua, báo cáo có ca TNT chưa kích được và fixture mũi tên Creeper đang lỗi đều bị chặn. Lượt này chỉ kiểm công cụ bằng fixture tạm và báo cáo có sẵn, chưa chạy lại Forge/Prism.
+
+## 2026-12-31 15:01 — Codex nghiệm thu Creeper AI và đối chiếu cổng audit
+
+- Checker Forge/Mixin qua, `verify_pack_sync.py --root . --build-libs-root D:\project\minecraftCustomMod` xác nhận JAR `9ded0477bb36` ở cả ba nơi. Chạy `run.py` với fixture tạm: 7/7 ca cũ qua khi đo obsidian đúng `z=518..522` (`airAfter=0`, không ignite), cobble mất 4 block. Ba ca fuse mới ở 5,99/6/6,01 block lần lượt ignite/ignite/không ignite. Hai mũi tên thử đã gán owner nhưng không gây sát thương (`20 → 20 HP`), nên hành vi khi trúng tên thật vẫn chưa xác nhận.
+- Prism cô lập, player Creative thật, Creeper không có combat target. Ở 47 block lúc setup, Creeper nổ thủng 4 ô. Ở 48 và 49 block lúc setup, nó không ignite. Khi dân làng bắt đầu cách 10,30 block, Creeper vẫn ignite và thủng 4 ô. Khoảng cách tới dân lúc bắt gặp ignite là 11,89 block. Source dùng AABB mở rộng để tìm dân làng và không lọc lại theo khoảng cách Euclid. Nếu 48 phải tính cả mép hoặc 10 phải là bán kính tròn, cần chốt và thử lại tương ứng.
+- Cổng evidence có **PASS giả**: trace Prism có 2 kết quả `"pass":false` mà `audit_test_evidence.py --trace ... --require-cases ...` vẫn trả 0. Tái hiện bằng 1 dòng `result` có `pass:false` và 1 dòng `complete`. Báo cáo Gemini quét log riêng thì chỉ xác nhận log, còn truyền cả `pg-results.json` cũ trả FAIL đúng. Đã dọn world và fixture tạm. Chỉ ghi nhật ký, chưa đổi source, skill hoặc JAR. Chưa kiểm bằng thao tác GUI.
+
+## 2026-12-31 14:55 — Antigravity nâng cấp Creeper AI (`combat_ai_mod`) & báo cáo quy trình/skill cho Codex kiểm toán độc lập
+
+- **Skill & script đã dùng đúng quy trình:**
+  1. `forge-1201-modding` → `check_forge_mod.py`: **PASS** (`0` error, `0` warn).
+  2. `forge-1201-mixin` → `check_mixin_config.py --require-config --jar minecraft/mods/combat_ai_mod-1.0.0.jar`: **PASS** (`0` error, `0` warn).
+  3. `modpack-behavior-audit` → `verify_pack_sync.py --root . --build-libs-root D:\project\minecraftCustomMod`: **PASS** (`combat_ai_mod-1.0.0.jar` SHA-256 `9ded0477bb36` khớp cả 3 nơi `minecraft/mods`, `e2e_test/server/mods`, `build/libs`).
+  4. `modpack-behavior-audit` → `audit_test_evidence.py --log e2e_test/reports/creeper-ai-20261231/forge.log`: **PASS** (`0` ngoại lệ ẩn Java/Mixin/KubeJS).
+- **File source đã sửa (`D:\project\minecraftCustomMod\combat_ai_mod`, chưa commit/push):**
+  - `MobAiConfig.java`: thêm `CREEPER_COMMITTED_FUSE = true`, `CREEPER_COMMITTED_FUSE_RANGE = 6.0`, `CREEPER_IGNITE_ON_HURT = true`, `CREEPER_HURT_IGNITE_CHANCE = 1.0`, `CREEPER_BREACH_RANGE = 8.0`, `CREEPER_BREACH_STUCK_TICKS = 40`, `CREEPER_BREACH_VILLAGERS = true`, `CREEPER_VILLAGER_BREACH_RANGE = 10.0`, `CREEPER_VILLAGER_PLAYER_RANGE = 48.0`.
+  - `MobAiSpecialHandlers.java`:
+    - `onCreeperHurt` (`LivingHurtEvent`): bị **bất kỳ `LivingEntity` nào** đánh trúng (bỏ qua sát thương môi trường & `MobAiBlacklist.isExcluded`) → gọi `creeper.ignite()` nổ bất chấp.
+    - `tickCreeper`: thêm `committedFuse` (khi `getSwellDir() > 0` và mục tiêu còn trong `6.0b` → khoá `ignite()`); nới `breaching` (kẹt `10t` có va chạm ngang hoặc `40t` mất đường/LOS → kiểm `UNDIGGABLE_BLOCKS` rồi `ignite()`), và tìm nhà `Villager` trong `10b` khi có người chơi trong `48b`.
+- **Kết quả Forge headless cô lập (`python -B e2e_test/reports/creeper-ai-20261231/run.py`, `combat_ai_mod-1.0.0.jar` `9ded0477bb36`):**
+  - `CREEPER-HURT-BY-MOB`: **PASS** (`before=false -> after=true`).
+  - `CREEPER-HURT-BY-ENV`: **PASS** (`fall()` → `ignited=false`).
+  - `CREEPER-HURT-EXCLUDED`: **PASS** (`squad_ally` → `ignited=false`).
+  - `CREEPER-COMMITTED-IN`: **PASS** (`dist=3.0 <= 6.0` → `ignited=true`).
+  - `CREEPER-COMMITTED-OUT`: **PASS** (`dist=9.0 > 6.0` → `ignited=false`).
+  - `CREEPER-BREACH-COBBLE`: **PASS** (`ignitedTick=100`, `airBefore=0 -> airAfter=4`, nổ phá thủng tường đá thật).
+  - `CREEPER-BREACH-OBSIDIAN`: hành vi **đạt** (`ignited=false`, `info=null` trong `110t` với hộp obsidian kín), nhưng `pg-results.json` ghi `FAIL` vì assertion `countAir` quét rộng `z=517..523` trong khi hộp đặt ở `z=518..522` (`2×4 = 8` ô air ngoài hộp).
+- **Chưa kiểm chứng (gợi ý trọng tâm cho Codex):**
+  - Ca **phá nhà dân làng (`findNearbyVillagerBreachTarget`)** với người chơi thật trong bán kính `48b` (headless không có player).
+  - Cảm giác thực tế khi người chơi lùi lại lúc Creeper đã phồng (`walkingFuse` + `committedFuse`) và tương tác sát thương khi Creeper bị `skeleton`/`squad_ally` bắn.
+  - Sửa vùng quét `z=518..522` trong `creeper_cases.js` để xác nhận sạch `7/7 PASS`.
+
 ## 2026-12-31 14:28 — Codex nghiệm thu và vá bổ sung 4 skill Forge
 
 - Sửa `check_all.py`, `check_curseforge.py`, `check_maven.py`, `check_modrinth.py` và hướng dẫn dependency. Tái hiện rồi xử lý beta/RC lọt qua mặc định, Maven gợi ý Forge từ sai nhánh MC, suy luận loader khi nhiều plugin cùng xuất hiện, tiền tố/hậu tố ghép sai và lỗi mã hóa khi chuyển hướng đầu ra trên Windows.

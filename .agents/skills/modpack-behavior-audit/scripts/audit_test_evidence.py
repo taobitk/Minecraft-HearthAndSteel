@@ -42,6 +42,7 @@ BUILTIN_ALLOW_PATTERNS: tuple[re.Pattern[str], ...] = (
 )
 
 INLINE_COD_MOBAI_RE = re.compile(r"\[COD_MOBAI\]\s+(\{.+\})")
+RESULT_FLAGS = ("pass", "passed", "ok")
 
 
 def total_item_counts(inv_map: dict) -> dict[str, int]:
@@ -98,8 +99,21 @@ def audit_result_row(
                 )
                 row_ok = False
 
+    for flag in RESULT_FLAGS:
+        if flag in row and row.get(flag) is not True:
+            failures.append(f"{source_label} [{name}]: {flag}={row.get(flag)!r}")
+            row_ok = False
+
     if "status" in row and str(row["status"]).upper() != "PASS":
-        failures.append(f"{source_label} [{name}]: status={row['status']!r}")
+        detail = row.get("detail")
+        message = f"{source_label} [{name}]: status={row['status']!r}"
+        failures.append(f"{message} ({detail})" if detail else message)
+        row_ok = False
+
+    has_verdict = "status" in row or any(flag in row for flag in RESULT_FLAGS)
+    has_lifecycle_evidence = "died" in row and "respawned" in row
+    if not has_verdict and not has_lifecycle_evidence:
+        indeterminate.append(f"{source_label} [{name}]: no explicit verdict or death/respawn evidence")
         row_ok = False
 
     if row_ok:
@@ -173,13 +187,16 @@ def audit_results(
                     failures.append(f"RESULTS {results_path.name} [{case_id}]: malformed case payload")
                     continue
                 status = str(info.get("status", "")).upper()
-                if status == "PASS":
-                    passed_cases.add(str(case_id))
-                elif status in ("SKIP", "UNVERIFIED", "INDETERMINATE"):
+                if status in ("SKIP", "UNVERIFIED", "INDETERMINATE"):
                     indeterminate.append(f"RESULTS {results_path.name} [{case_id}]: status={status}")
                 else:
-                    detail = info.get("detail", "")
-                    failures.append(f"RESULTS {results_path.name} [{case_id}]: status={status or 'MISSING'} ({detail})")
+                    audit_result_row(
+                        {**info, "name": case_id},
+                        f"RESULTS {results_path.name}",
+                        passed_cases,
+                        failures,
+                        indeterminate,
+                    )
         elif len(data) == 0:
             failures.append(f"RESULTS {results_path.name}: empty JSON object (0 cases executed)")
         else:
@@ -206,6 +223,7 @@ def audit_trace(
     indeterminate: list[str],
 ) -> int:
     rows = 0
+    result_rows = 0
     saw_complete = False
     with trace_path.open("r", encoding="utf-8", errors="replace") as handle:
         for line_no, raw_line in enumerate(handle, start=1):
@@ -226,11 +244,15 @@ def audit_trace(
             elif rtype == "complete":
                 saw_complete = True
             elif rtype == "result":
+                result_rows += 1
                 audit_result_row(obj, f"{trace_path.name}:{line_no}", passed_cases, failures, indeterminate)
     if rows == 0:
         failures.append(f"TRACE {trace_path.name}: empty trace file (0 events recorded)")
-    elif not saw_complete:
-        indeterminate.append(f"TRACE {trace_path.name}: missing terminal 'complete' marker")
+    else:
+        if not saw_complete:
+            indeterminate.append(f"TRACE {trace_path.name}: missing terminal 'complete' marker")
+        if result_rows == 0:
+            indeterminate.append(f"TRACE {trace_path.name}: no case results recorded")
     return rows
 
 
@@ -284,6 +306,7 @@ def main() -> int:
         )
 
     required = [c.strip() for c in args.require_cases.split(",") if c.strip()]
+    log_only = args.results is None and args.trace is None and not required
     for req_id in required:
         if req_id not in passed_cases:
             failures.append(f"REQUIRED case missing or did not PASS: {req_id}")
@@ -300,6 +323,7 @@ def main() -> int:
 
     payload = {
         "verdict": verdict,
+        "scope": "log-only" if log_only else "case-evidence",
         "stats": stats,
         "passed_cases": sorted(passed_cases),
         "failures": failures,
@@ -309,12 +333,15 @@ def main() -> int:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
     else:
         print(f"=== Test Evidence Audit: {verdict} ===")
+        print(f"  Scope: {payload['scope']}")
         print(f"  Passed cases ({len(passed_cases)}): {', '.join(sorted(passed_cases)) or '(none)'}")
         for msg in failures:
             print(f"[FAIL]          {msg}")
         for msg in indeterminate:
             print(f"[INDETERMINATE] {msg}")
-        if verdict == "PASS":
+        if verdict == "PASS" and log_only:
+            print("[PASS]          Log scan completed. Provide case evidence and --require-cases to verify behavior.")
+        elif verdict == "PASS":
             print("[PASS]          Zero hidden exceptions, zero duplication, all required checks satisfied.")
     return exit_code
 
