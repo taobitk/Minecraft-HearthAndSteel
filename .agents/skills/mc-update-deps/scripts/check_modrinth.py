@@ -19,7 +19,7 @@ import urllib.error
 API_BASE = "https://api.modrinth.com/v2"
 
 
-def fetch_versions(slug, mc_version="1.21.1", loader="neoforge"):
+def fetch_versions(slug, mc_version="1.20.1", loader="forge"):
     """获取项目的所有兼容版本。"""
     url = (
         f"{API_BASE}/project/{slug}/version"
@@ -59,14 +59,14 @@ def format_version(v):
 def main():
     parser = argparse.ArgumentParser(description="查询 Modrinth 最新兼容版本")
     parser.add_argument("slug", help="Modrinth 项目 slug")
-    parser.add_argument("--mc", default="1.21.1", help="Minecraft 版本 (默认 1.21.1)")
-    parser.add_argument("--loader", default="neoforge", help="加载器 (默认 neoforge)")
+    parser.add_argument("--mc", default="1.20.1", help="Minecraft 版本 (默认 1.20.1)")
+    parser.add_argument("--loader", default="forge", help="加载器 (默认 forge)")
     parser.add_argument(
         "--type",
         dest="vtype",
-        default="any",
+        default="release",
         choices=["release", "beta", "alpha", "any"],
-        help="版本类型过滤 (默认 any)",
+        help="版本类型过滤 (默认 release)",
     )
     parser.add_argument("--top", type=int, default=1, help="显示前 N 个版本 (默认 1)")
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
@@ -94,4 +94,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

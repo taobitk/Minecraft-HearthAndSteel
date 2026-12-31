@@ -26,16 +26,68 @@ import xml.etree.ElementTree as ET
 from cf_api import LOADER_TYPES, RELEASE_TYPES, MissingApiKey, auth_headers
 from cf_api import files_url as cf_files_url
 from cf_api import get_api_key, pick_newest
+from check_maven import extract_latest, extract_versions, is_prerelease
 
-# 默认值，可被 --mc / --loader 覆盖（main() 里回写这两个全局量）
-MC_VERSION = "1.21.1"
-LOADER = "neoforge"
+# 默认值，可被 --mc / --loader 覆盖（main() 优先从项目文件自动推断）
+MC_VERSION = "1.20.1"
+LOADER = "forge"
+INCLUDE_PRERELEASE = False
 REQUEST_DELAY = 0.3  # 请求间隔，避免触发限流
+
+_GRADLE_COMMENT_RE = re.compile(
+    r"//[^\n]*|/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'"
+)
+
+
+def strip_gradle_comments(text):
+    """移除 Gradle // 与 /* ... */ 注释，保留字符串字面量与换行。"""
+
+    def _repl(m):
+        tok = m.group(0)
+        if tok.startswith(('"', "'")):
+            return tok
+        return re.sub(r"[^\n]", " ", tok)
+
+    return _GRADLE_COMMENT_RE.sub(_repl, text)
+
+
+def detect_project_target(props, build_gradle_path):
+    """从 gradle.properties 与 build.gradle(.kts) 推断 MC 版本与加载器。"""
+    mc = props.get("minecraft_version", "").strip()
+    if not mc or "${" in mc:
+        mc = None
+
+    loader = None
+    if build_gradle_path and os.path.exists(build_gradle_path):
+        with open(build_gradle_path, encoding="utf-8", errors="replace") as f:
+            bg = strip_gradle_comments(f.read())
+        plugins = {
+            "forge": r"(?:net\.minecraftforge\.gradle|net\.neoforged\.moddev\.legacyforge)",
+            "neoforge": r"net\.neoforged\.(?:moddev|gradle\.userdev)",
+            "fabric": r"(?:net\.fabricmc\.)?fabric-loom",
+            "quilt": r"org\.quiltmc\.loom",
+        }
+        matches = [name for name, pattern in plugins.items() if re.search(rf"['\"]{pattern}['\"]", bg)]
+        if not matches:
+            matches = [
+                name for name, coordinate in (
+                    ("forge", "net.minecraftforge:forge:"),
+                    ("neoforge", "net.neoforged:neoforge:"),
+                    ("fabric", "net.fabricmc:fabric-loader:"),
+                    ("quilt", "org.quiltmc:quilt-loader:"),
+                ) if coordinate in bg
+            ]
+        if len(matches) == 1:
+            loader = matches[0]
+    return mc, loader
 
 # Modrinth maven 支持的 loader 后缀。若版本表达式以这些后缀结尾（如 "${ver}-neoforge"），
 # 输出时也给新版本附上同样的后缀，避免让人误以为该后缀可以删去。
 # 详见 SKILL.md "Modrinth 的 -<loader> 后缀" 段。
 MODRINTH_LOADER_SUFFIXES = ("-neoforge", "-forge", "-fabric", "-quilt")
+_LOADER_DECORATION_RE = re.compile(
+    r"(-neoforge|-forge|-fabric|-quilt)(?:,\d+(?:\.\d+)*)?$", re.I
+)
 
 
 # ─── 网络请求 ───
@@ -139,23 +191,41 @@ def find_version_prop_key(version_expr, props):
     for k in keys:
         if k not in skip:
             return k
-    return keys[0] if keys else None
+    return None
 
 
 def parse_dependencies(build_gradle_path, props):
-    """从 build.gradle 提取依赖声明，返回结构化列表。
-    props 用于解析 artifact 名中的变量（如 ${minecraft_version}）。"""
+    """从 build.gradle(.kts) 提取依赖声明（兼容 Groovy/Kotlin、单双引号及 fg.deobf）。
+    自动忽略注释行；对 local (blank:*) 与动态未解析表达式返回标记条目。"""
     deps = []
-    with open(build_gradle_path, encoding="utf-8") as f:
-        content = f.read()
+    with open(build_gradle_path, encoding="utf-8", errors="replace") as f:
+        content = strip_gradle_comments(f.read())
 
-    # 匹配所有 implementation/compileOnly/runtimeOnly 声明
     dep_pattern = re.compile(
-        r'(?:implementation|compileOnly|runtimeOnly)\s*\(\s*"([^"]+)"\s*\)'
+        r'\b(?:implementation|compileOnly|runtimeOnly|annotationProcessor|minecraft)\s*'
+        r'(?:\(\s*|\s+)(?:fg\.deobf\s*\(\s*)?(["\'])([^"\']+)\1'
     )
 
     for m in dep_pattern.finditer(content):
-        coord = m.group(1)
+        coord = m.group(2).strip()
+
+        if coord.startswith("blank:"):
+            parts = coord.split(":", 2)
+            artifact = parts[1] if len(parts) >= 2 else coord
+            ver = parts[2] if len(parts) >= 3 else ""
+            deps.append(
+                {
+                    "source": "local",
+                    "group": "blank",
+                    "artifact": artifact,
+                    "version_expr": ver,
+                    "prop_key": None,
+                    "compare_version": ver,
+                    "display_version": resolve_expr(ver, props),
+                    "_skip_reason": "local flatDir dependency",
+                }
+            )
+            continue
 
         if coord.startswith("maven.modrinth:"):
             # maven.modrinth:slug:version_expr
@@ -165,7 +235,19 @@ def parse_dependencies(build_gradle_path, props):
                 version_expr = parts[2]
                 prop_key = find_version_prop_key(version_expr, props)
                 resolved = resolve_expr(version_expr, props)
-                # 检测 Modrinth loader 后缀（如 "-neoforge"），用于输出回显
+                if "${" in resolved:
+                    deps.append(
+                        {
+                            "source": "unresolved",
+                            "slug": slug,
+                            "version_expr": version_expr,
+                            "prop_key": prop_key,
+                            "compare_version": props.get(prop_key, ""),
+                            "display_version": resolved,
+                            "_skip_reason": "unresolved Gradle expression",
+                        }
+                    )
+                    continue
                 loader_suffix = ""
                 for suffix in MODRINTH_LOADER_SUFFIXES:
                     if resolved.endswith(suffix):
@@ -177,7 +259,6 @@ def parse_dependencies(build_gradle_path, props):
                         "slug": slug,
                         "version_expr": version_expr,
                         "prop_key": prop_key,
-                        # 实际用于比较的版本值（仅属性值，非拼接后的完整字符串）
                         "compare_version": props.get(prop_key, "")
                         if prop_key
                         else resolved,
@@ -195,11 +276,21 @@ def parse_dependencies(build_gradle_path, props):
                 mod_id = match.group(2)
                 version_expr = match.group(3)
                 prop_key = find_version_prop_key(version_expr, props)
-                raw_value = (
-                    props.get(prop_key, "")
-                    if prop_key
-                    else resolve_expr(version_expr, props)
-                )
+                resolved = resolve_expr(version_expr, props)
+                if "${" in resolved:
+                    deps.append(
+                        {
+                            "source": "unresolved",
+                            "slug": name,
+                            "version_expr": version_expr,
+                            "prop_key": prop_key,
+                            "compare_version": props.get(prop_key, ""),
+                            "display_version": resolved,
+                            "_skip_reason": "unresolved Gradle expression",
+                        }
+                    )
+                    continue
+                raw_value = props.get(prop_key, "") if prop_key else resolved
                 deps.append(
                     {
                         "source": "curseforge",
@@ -208,20 +299,34 @@ def parse_dependencies(build_gradle_path, props):
                         "version_expr": version_expr,
                         "prop_key": prop_key,
                         "compare_version": raw_value,
-                        "display_version": resolve_expr(version_expr, props),
+                        "display_version": resolved,
                     }
                 )
 
         else:
-            # 标准 Maven: group:artifact:version
-            parts = coord.split(":", 2)
-            if len(parts) == 3:
+            # 标准 Maven: group:artifact:version[:classifier]
+            parts = coord.split(":")
+            if len(parts) >= 3:
                 group = parts[0]
                 artifact_expr = parts[1]
                 version_expr = parts[2]
-                # 解析 artifact 中的变量
                 artifact = resolve_expr(artifact_expr, props)
+                resolved_ver = resolve_expr(version_expr, props)
                 prop_key = find_version_prop_key(version_expr, props)
+                if "${" in artifact or "${" in resolved_ver:
+                    deps.append(
+                        {
+                            "source": "unresolved",
+                            "group": group,
+                            "artifact": artifact,
+                            "version_expr": version_expr,
+                            "prop_key": prop_key,
+                            "compare_version": props.get(prop_key, ""),
+                            "display_version": resolved_ver,
+                            "_skip_reason": "unresolved Gradle expression",
+                        }
+                    )
+                    continue
                 deps.append(
                     {
                         "source": "maven",
@@ -232,8 +337,8 @@ def parse_dependencies(build_gradle_path, props):
                         "prop_key": prop_key,
                         "compare_version": props.get(prop_key, "")
                         if prop_key
-                        else resolve_expr(version_expr, props),
-                        "display_version": resolve_expr(version_expr, props),
+                        else resolved_ver,
+                        "display_version": resolved_ver,
                     }
                 )
 
@@ -243,8 +348,10 @@ def parse_dependencies(build_gradle_path, props):
 # ─── API 查询 ───
 
 
-def check_modrinth(slug, mc_version):
-    """查询 Modrinth 最新兼容版本。"""
+def check_modrinth(slug, mc_version, include_prerelease=None):
+    """查询 Modrinth 最新兼容版本；默认仅返回 release。"""
+    if include_prerelease is None:
+        include_prerelease = INCLUDE_PRERELEASE
     url = (
         f"https://api.modrinth.com/v2/project/{slug}/version"
         f"?loaders=%5B%22{LOADER}%22%5D"
@@ -266,13 +373,21 @@ def check_modrinth(slug, mc_version):
             "date": v["date_published"][:10],
         }
 
-    # 优先 release，其次 beta
-    for vtype in ("release", "beta", "alpha"):
+    for v in data:
+        if v.get("version_type") == "release":
+            return make_result(v)
+
+    if not include_prerelease:
+        LAST_QUERY_REASON["_"] = (
+            "skip",
+            "Modrinth only has prerelease versions (pass --include-prerelease to include)",
+        )
+        return None
+
+    for vtype in ("beta", "alpha"):
         for v in data:
             if v.get("version_type") == vtype:
                 return make_result(v)
-    if data:
-        return make_result(data[0])
     return None
 
 
@@ -295,7 +410,14 @@ def check_curseforge(mod_id, mc_version):
         return None
 
     # 服务端已按 gameVersion + modLoaderType 筛过，这里不再本地过滤
-    newest = pick_newest(data.get("data", []))
+    files = data.get("data", [])
+    candidates = [file for file in files if file.get("releaseType") == 1]
+    if not candidates and INCLUDE_PRERELEASE:
+        candidates = [file for file in files if file.get("releaseType") in (2, 3)]
+    if files and not candidates:
+        LAST_QUERY_REASON["_"] = ("skip", "No CurseForge release (use --include-prerelease for beta/alpha)")
+        return None
+    newest = pick_newest(candidates)
     if not newest:
         LAST_QUERY_REASON["_"] = ("fail", f"CurseForge 无 {mc_version}/{LOADER} 文件")
         return None
@@ -318,16 +440,14 @@ MAVEN_METADATA_URLS = {
     "vazkii.patchouli": "https://maven.blamejared.com/vazkii/patchouli/{artifact}/maven-metadata.xml",
     "io.wispforest": "https://maven.wispforest.io/releases/io/wispforest/{artifact}/maven-metadata.xml",
     "net.neoforged": "https://maven.neoforged.net/releases/net/neoforged/{artifact}/maven-metadata.xml",
+    "net.minecraftforge": "https://maven.minecraftforge.net/net/minecraftforge/{artifact}/maven-metadata.xml",
+    "org.spongepowered": "https://repo.spongepowered.org/repository/maven-public/org/spongepowered/{artifact}/maven-metadata.xml",
     "top.theillusivec4.curios": "https://maven.theillusivec4.top/top/theillusivec4/curios/{artifact}/maven-metadata.xml",
 }
 
 
-def check_maven(group, artifact, mc_version, version_prefix=None):
-    """查询 Maven 仓库最新版本。
-
-    version_prefix: 可选的版本前缀过滤（如 "21.1." 用于 NeoForge），
-                    当依赖的版本号不包含 MC 版本字符串时使用。
-    """
+def check_maven(group, artifact, mc_version, version_prefix=None, current_version=""):
+    """Select a release without falling back outside an explicit Minecraft branch."""
     template = MAVEN_METADATA_URLS.get(group)
     if not template:
         # 不是"查询失败"，是这个 group 压根没有已知的 metadata 源
@@ -341,51 +461,32 @@ def check_maven(group, artifact, mc_version, version_prefix=None):
         LAST_QUERY_REASON["_"] = ("fail", LAST_HTTP_ERROR.get(url, "未知错误"))
         return None
 
-    versioning = root.find("versioning")
-    if versioning is None:
+    info = extract_latest(root)
+    versions = extract_versions(root)
+    if info.get("release") and info["release"] not in versions:
+        versions.append(info["release"])
+
+    mc_boundary = re.compile(r"(?<![.\d])" + re.escape(mc_version) + r"(?![.\d])")
+    loader_marker = re.compile(r"(?:^|[.+_-])(neoforge|forge|fabric|quilt)(?=$|[.+_,-])", re.I)
+    if (group, artifact) == ("net.minecraftforge", "forge"):
+        version_prefix = f"{mc_version}-"
+    if version_prefix:
+        versions = [v for v in versions if v.startswith(version_prefix)]
+    elif mc_boundary.search(current_version):
+        versions = [v for v in versions if mc_boundary.search(v)]
+    versions = [
+        v for v in versions
+        if all(marker.lower() == LOADER for marker in loader_marker.findall(v))
+    ]
+    releases = [v for v in versions if not is_prerelease(v)]
+    if releases:
+        info["compatible_latest"] = releases[0]
+    elif versions and INCLUDE_PRERELEASE:
+        info["compatible_latest"] = versions[0]
+    else:
+        LAST_QUERY_REASON["_"] = ("skip", f"No Maven release matches MC {mc_version}/{LOADER}")
         return None
-
-    info = {}
-    release_elem = versioning.find("release")
-    latest_elem = versioning.find("latest")
-    if release_elem is not None and release_elem.text:
-        info["release"] = release_elem.text
-    if latest_elem is not None and latest_elem.text:
-        info["latest"] = latest_elem.text
-
-    # 从版本列表中找兼容的
-    versions_elem = versioning.find("versions")
-    if versions_elem is not None:
-        all_versions = [v.text for v in versions_elem.findall("version") if v.text]
-        all_versions.reverse()
-
-        if version_prefix:
-            # 使用前缀过滤（如 NeoForge "21.1."），排除 alpha/snapshot
-            compatible = [
-                v
-                for v in all_versions
-                if v.startswith(version_prefix)
-                and "SNAPSHOT" not in v.upper()
-                and "alpha" not in v.lower()
-            ]
-        else:
-            # 过滤含 mc_version 的，排除 SNAPSHOT、FABRIC、FORGE（非 NEOFORGE）
-            # 使用边界匹配避免 1.21.1 匹配到 1.21.10/1.21.11
-            mc_boundary = re.compile(re.escape(mc_version) + r"(?![.\d])")
-            compatible = [
-                v
-                for v in all_versions
-                if mc_boundary.search(v)
-                and "SNAPSHOT" not in v.upper()
-                and "FABRIC" not in v.upper()
-                and not re.search(r"(?<!NEO)FORGE", v.upper())
-            ]
-        if compatible:
-            info["compatible_latest"] = compatible[0]
-
-    if info:
-        return info
-    return None
+    return info
 
 
 # ─── 版本比较 ───
@@ -407,23 +508,16 @@ def versions_match(current, latest_info, source):
         # 精确匹配版本号或版本 ID
         if current == version_number or current == version_id:
             return True
-        # 属性值可能含格式后缀（如 "3.1.3-neoforge,1.21.1"），
-        # 检查版本号是否为属性值的前缀部分
-        if current.startswith(version_number):
-            # 确保不是部分匹配（如 3.1 匹配 3.1.3）
-            rest = current[len(version_number) :]
-            if not rest or not rest[0].isdigit():
-                return True
-        return False
+        # Ignore only recognized loader decorations, not arbitrary version suffixes.
+        base, tail = split_decoration(current)
+        return bool(tail) and (base == version_number or base + tail.split(",", 1)[0] == version_number)
 
     if source == "curseforge":
         file_id = latest_info
         if current == file_id:
             return True
         # 复合版本格式: "7510722-sources-7510726" 包含主文件 ID
-        if file_id in current:
-            return True
-        return False
+        return bool(re.search(rf"(?<!\d){re.escape(file_id)}(?!\d)", current))
 
     return current == latest_info
 
@@ -451,65 +545,120 @@ def split_decoration(prop_value):
       "3.27"                   -> ("3.27", "")
     不做更激进的猜测：认不出来就原样返回，让人自己判断。
     """
-    for suffix in MODRINTH_LOADER_SUFFIXES:
-        idx = prop_value.find(suffix)
-        if idx != -1:
-            return prop_value[:idx], prop_value[idx:]
+    match = _LOADER_DECORATION_RE.search(prop_value)
+    if match:
+        return prop_value[:match.start()], match.group()
     return prop_value, ""
 
 
-def suggest_prop_value(entry, current_prop_value):
-    """给出该写进 gradle.properties 的新属性值，保留原有的格式装饰。
-
-    CurseForge 属性存的是 file id，直接换。其余情况把版本主体换成新版本，
-    装饰尾巴（如 "-neoforge,1.21.1"）原样保留 —— 这一步以前得靠人肉拼，
-    漏了尾巴就会解析到错的 loader。
-    """
+def suggest_prop_value(entry, current_prop_value, version_expr=""):
+    """给出该写进 gradle.properties 的新属性值，保留原有的格式装饰并避免重复前缀/loader 后缀。"""
     if entry["source"] == "curseforge":
         return entry["latest"]["file_id"]
+    new_ver = upstream_version(entry)
+    prop_key = entry.get("prop_key")
+    placeholder = "${" + prop_key + "}" if prop_key else ""
+    # Avoid duplicating MC prefix when coordinate is "${minecraft_version}-${forge_version}"
+    if version_expr.startswith("${minecraft_version}-"):
+        prefix = MC_VERSION + "-"
+        if not new_ver.startswith(prefix):
+            return None
+        new_ver = new_ver[len(prefix):]
+        version_expr = version_expr[len("${minecraft_version}-"):]
+    if placeholder and version_expr != placeholder:
+        # A template may already append a loader suffix. Only emit a value when
+        # substituting it back into the template yields the upstream version.
+        if version_expr.startswith(placeholder):
+            suffix = version_expr[len(placeholder):]
+            if suffix and new_ver.endswith(suffix):
+                return new_ver[:-len(suffix)]
+        return None
+    if entry["source"] != "modrinth":
+        return new_ver
     _, tail = split_decoration(current_prop_value)
-    return upstream_version(entry) + tail
+    if tail:
+        # Prevent duplicate loader markers (e.g. "11.13.4+forge" + "-forge")
+        loader_name = ""
+        for suffix in MODRINTH_LOADER_SUFFIXES:
+            if tail.startswith(suffix):
+                loader_name = suffix[1:]
+                break
+        if loader_name and re.search(
+            rf"(?:^|[+\-._]){re.escape(loader_name)}(?:$|[+\-._,])",
+            new_ver,
+            re.IGNORECASE,
+        ):
+            # Preserve any trailing ",<mc_version>" part if present in tail
+            comma_idx = tail.find(",")
+            return new_ver + (tail[comma_idx:] if comma_idx != -1 else "")
+    return new_ver + tail
 
 
 def display_name(dep):
     """获取依赖的显示名称。"""
-    if dep["source"] == "maven":
+    if dep["source"] in ("maven", "local"):
         return dep.get("artifact", "?")
-    return dep.get("slug", "?")
+    return dep.get("slug") or dep.get("artifact", "?")
 
 
 def main():
-    # check_modrinth / check_curseforge 直接读这两个全局量，下面按命令行参数回写
-    global MC_VERSION, LOADER
+    # check_modrinth / check_curseforge / check_maven 直接读这些全局量
+    global MC_VERSION, LOADER, INCLUDE_PRERELEASE
 
     parser = argparse.ArgumentParser(description="批量检查所有依赖的最新版本")
     parser.add_argument("--project-dir", default=".", help="项目根目录 (默认当前目录)")
     parser.add_argument(
-        "--mc", default=MC_VERSION, help=f"Minecraft 版本 (默认 {MC_VERSION})"
+        "--mc",
+        default=None,
+        help="Minecraft 版本（默认从 gradle.properties 自动推断）",
     )
     parser.add_argument(
         "--loader",
-        default=LOADER,
+        default=None,
         choices=sorted(LOADER_TYPES),
-        help=f"加载器 (默认 {LOADER})",
+        help="加载器（默认从 build.gradle 自动推断）",
+    )
+    parser.add_argument(
+        "--include-prerelease",
+        action="store_true",
+        help="Allow prereleases when no compatible release is available",
     )
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
     args = parser.parse_args()
 
-    mc_version = args.mc
-    MC_VERSION, LOADER = args.mc, args.loader
-
     props_path = os.path.join(args.project_dir, "gradle.properties")
     build_path = os.path.join(args.project_dir, "build.gradle")
+    if not os.path.exists(build_path):
+        kts_path = os.path.join(args.project_dir, "build.gradle.kts")
+        if os.path.exists(kts_path):
+            build_path = kts_path
 
     if not os.path.exists(props_path):
         print(f"错误: 未找到 {props_path}", file=sys.stderr)
         sys.exit(1)
     if not os.path.exists(build_path):
-        print(f"错误: 未找到 {build_path}", file=sys.stderr)
+        print(f"错误: 未找到 build.gradle / build.gradle.kts ({args.project_dir})", file=sys.stderr)
         sys.exit(1)
 
     props = parse_properties(props_path)
+    detected_mc, detected_loader = detect_project_target(props, build_path)
+    mc_version = args.mc or detected_mc
+    loader = args.loader or detected_loader
+    if not mc_version or not loader:
+        missing = []
+        if not mc_version:
+            missing.append("--mc")
+        if not loader:
+            missing.append("--loader")
+        print(
+            f"错误: 无法从项目文件唯一推断目标版本，请显式传入 {' '.join(missing)}",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+    MC_VERSION, LOADER = mc_version, loader
+    INCLUDE_PRERELEASE = bool(args.include_prerelease)
+
     deps = parse_dependencies(build_path, props)
 
     # 添加 NeoForge 自身的版本检查（不在 dependencies 块中，需特殊处理）
@@ -564,7 +713,10 @@ def main():
         }
         LAST_QUERY_REASON.clear()
 
-        if source == "modrinth":
+        if source in ("local", "unresolved"):
+            LAST_QUERY_REASON["_"] = ("skip", dep.get("_skip_reason", source))
+
+        elif source == "modrinth":
             entry["slug"] = dep["slug"]
             entry["loader_suffix"] = dep.get("loader_suffix", "")
             latest = check_modrinth(dep["slug"], mc_version)
@@ -599,17 +751,11 @@ def main():
                 dep["artifact"],
                 mc_version,
                 version_prefix=neo_prefix,
+                current_version=display_ver,
             )
             if latest:
                 entry["latest"] = latest
-                compat = latest.get("compatible_latest")
-                if compat:
-                    entry["update_available"] = compat != display_ver
-                else:
-                    # 没有带 MC 版本的兼容版本，用 release 比较
-                    rel = latest.get("release", "")
-                    if rel:
-                        entry["update_available"] = rel != compare_ver
+                entry["update_available"] = latest["compatible_latest"] != display_ver
 
         if entry["latest"] is None:
             status, reason = LAST_QUERY_REASON.get("_", ("fail", "未知错误"))
@@ -618,7 +764,7 @@ def main():
 
         # 算出该写回 gradle.properties 的那一行，省得人工拼格式
         if entry["update_available"] and prop_key:
-            entry["new_prop_value"] = suggest_prop_value(entry, compare_ver)
+            entry["new_prop_value"] = suggest_prop_value(entry, compare_ver, dep["version_expr"])
 
         if not args.json:
             if entry["update_available"]:
@@ -640,19 +786,22 @@ def main():
                 print(f"查询失败（{entry['reason']}）")
 
         results.append(entry)
-        time.sleep(REQUEST_DELAY)
+        if source not in ("local", "unresolved"):
+            time.sleep(REQUEST_DELAY)
 
     if args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     else:
         # 摘要
         updates = [r for r in results if r["update_available"]]
-        # skip（本地/私有仓库，查不了）不算失败，否则每次都挂着一个假告警
         failures = [r for r in results if r["latest"] is None and r["status"] != "skip"]
         skipped = [r for r in results if r["status"] == "skip"]
-        up_to_date = total - len(updates) - len(failures) - len(skipped)
-        print(f"\n--- 摘要 ---")
-        print(f"总计: {total} 个依赖")
+        queried = sum(1 for r in results if r["source"] not in ("local", "unresolved"))
+        up_to_date = queried - len(updates) - len(failures) - sum(
+            1 for r in skipped if r["source"] not in ("local", "unresolved")
+        )
+        print(f"\n--- 摘要 (MC {mc_version} / {loader}) ---")
+        print(f"检测到: {total} 个依赖 | 实际查询: {queried} 个")
         print(f"已最新: {up_to_date} 个")
         print(f"可更新: {len(updates)} 个")
         if updates:
@@ -685,4 +834,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

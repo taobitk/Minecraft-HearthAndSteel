@@ -5,11 +5,12 @@ description: Develop, debug, and verify Minecraft Forge 1.20.1 (47.4.x, Java 17)
 
 # Forge 1.20.1 Modding (`47.4.x` / Java 17)
 
-Use this skill when editing Java mod projects targeting **Minecraft 1.20.1 + Forge 47.4.x** (e.g., `D:\project\minecraftCustomMod\combat_ai_mod`, `hearth_tweaks_mod`, `shield_mod_project`). Do **not** mix NeoForge 1.21+ or MC 26.x APIs into these mods.
+Use this skill when editing Java mod projects targeting **Minecraft 1.20.1 + Forge 47.x** (e.g., `D:\project\minecraftCustomMod\combat_ai_mod`, `hearth_tweaks_mod`, `shield_mod_project`). Do **not** mix NeoForge 1.21+ or MC 26.x APIs into these mods.
 
 ## 1. Platform Signature & Build
 - **Toolchain**: Java 17 (`java.toolchain.languageVersion = JavaLanguageVersion.of(17)`).
-- **Plugin**: `net.minecraftforge.gradle` (`[6.0,6.2)`), ForgeGradle 6.
+- **Compile vs. runtime Forge version**: Hearth & Steel runs **Forge `47.4.10`** at runtime. Individual mods may compile against Forge `47.2.0` or `47.4.x` (`47.*` line) — keep compile and runtime checks separate and always verify runtime behavior on the `47.4.10` pack.
+- **Plugin**: `net.minecraftforge.gradle` (`[6.0,6.2)`), ForgeGradle 6 (`build.gradle` or `build.gradle.kts`).
 - **Metadata**: `src/main/resources/META-INF/mods.toml` (never `neoforge.mods.toml`).
 - **Build command (Windows PowerShell)**:
   ```powershell
@@ -37,7 +38,7 @@ Use this skill when editing Java mod projects targeting **Minecraft 1.20.1 + For
 ## 3. Event Buses
 - **Mod lifecycle bus** (`FMLJavaModLoadingContext.get().getModEventBus()`): `RegisterEvent`, `FMLCommonSetupEvent`, `FMLClientSetupEvent`, `EntityAttributeCreationEvent`, `BuildCreativeModeTabContentsEvent`.
 - **Gameplay bus** (`MinecraftForge.EVENT_BUS`): ticks, combat, spawns, entity death, commands, block interactions.
-- **Dedicated-server safety**: Never import `net.minecraft.client.*` inside common/server classes. Gate client hooks behind `@Mod.EventBusSubscriber(value = Dist.CLIENT, ...)` or `DistExecutor`.
+- **Dedicated-server safety**: Never import or call `net.minecraft.client.*` (including FQN calls) inside common/server classes. Gate client hooks behind `@Mod.EventBusSubscriber(value = Dist.CLIENT, ...)` or `DistExecutor`.
 
 ## 4. Mob AI (`Goal` / `GoalSelector`) Safety
 - Use 1.20.1 Mojang/SRG names (`Goal`, `GoalSelector`, `Mob.goalSelector`, `Mob.targetSelector`) — never 1.12.2 `EntityAIBase`.
@@ -51,14 +52,15 @@ When writing pure Java automated tests inside a Forge 1.20.1 mod:
 - Method signature: `public static void myTest(GameTestHelper helper)` annotated with `@GameTest(...)`.
 - Place `.nbt` structure templates under `src/main/resources/data/<modid>/structures/`.
 - Completion helpers: `succeed()`, `succeedIf(...)`, `succeedWhen(...)`, `succeedOnTickWhen(...)`.
-- Run with `.\gradlew.bat runGameTestServer --no-daemon`.
+- Run with `.\gradlew.bat runGameTestServer --no-daemon` **only if `build.gradle` defines a `minecraft.runs {}` block** (currently configured in `shield_mod_project`, NOT in `combat_ai_mod` or `hearth_tweaks_mod`).
 - For multi-scene modpack checks involving KubeJS or real client physics, prefer the isolated 3-layer E2E pattern in `.agents/rules/modpack-conventions.md`.
 
-## 6. Verification Script
-Run the bundled static checker against a Forge 1.20.1 mod directory before building or handing off:
-
-```powershell
-python ".agents/skills/forge-1201-modding/scripts/check_forge_mod.py" "D:\project\minecraftCustomMod\combat_ai_mod"
-```
-
-It checks Java 17 toolchain, `META-INF/mods.toml`, flags accidental NeoForge 1.21+ / 1.21 plural-vs-singular data path mistakes, checks `[[mixins]]` misuse in `mods.toml`, and scans common sources for unguarded `net.minecraft.client.*` imports.
+## 6. Three-Stage Verification
+Always report `source check`, `build`, and `runtime` results separately:
+1. **Source check**:
+   ```powershell
+   python ".agents/skills/forge-1201-modding/scripts/check_forge_mod.py" "D:\project\minecraftCustomMod\combat_ai_mod"
+   ```
+   Validates `gradle.properties` (`minecraft_version=1.20.1` strictly required, `forge_version` 47.x), Java 17 toolchain (`build.gradle` or `build.gradle.kts`), `META-INF/mods.toml`, plural 1.20.1 data paths, comment-stripped NeoForge/1.21+ markers, and unguarded `net.minecraft.client.*` references (including FQN calls).
+2. **Build**: `.\gradlew.bat build --no-daemon` (or `--offline`).
+3. **Runtime**: verify actual gameplay behavior on the Forge `47.4.10` pack (isolated E2E server or Prism copy).

@@ -61,14 +61,15 @@ def format_file(f):
 def main():
     parser = argparse.ArgumentParser(description="查询 CurseForge 最新兼容文件")
     parser.add_argument("mod_id", help="CurseForge mod ID")
-    parser.add_argument("--mc", default="1.21.1", help="Minecraft 版本 (默认 1.21.1)")
+    parser.add_argument("--mc", default="1.20.1", help="Minecraft 版本 (默认 1.20.1)")
     parser.add_argument(
         "--loader",
-        default="neoforge",
+        default="forge",
         choices=sorted(LOADER_TYPES),
-        help="加载器 (默认 neoforge)",
+        help="加载器 (默认 forge)",
     )
     parser.add_argument("--top", type=int, default=1, help="显示前 N 个文件 (默认 1)")
+    parser.add_argument("--type", default="release", choices=("release", "beta", "alpha", "any"))
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
     args = parser.parse_args()
 
@@ -79,8 +80,10 @@ def main():
         sys.exit(2)
 
     files = fetch_files(args.mod_id, args.mc, args.loader, key)
+    if args.type != "any":
+        files = [f for f in files if RELEASE_TYPES.get(f.get("releaseType")) == args.type]
     if not files:
-        print(f"未找到 mod {args.mod_id} 的兼容文件 (MC {args.mc}, {args.loader})")
+        print(f"未找到 mod {args.mod_id} 的兼容文件 (MC {args.mc}, {args.loader}, {args.type})")
         sys.exit(1)
 
     files.sort(key=lambda f: f.get("fileDate", ""), reverse=True)
@@ -95,4 +98,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

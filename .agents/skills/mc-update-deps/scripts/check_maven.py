@@ -21,6 +21,15 @@ import urllib.error
 import xml.etree.ElementTree as ET
 
 
+def is_prerelease(version):
+    return bool(re.search(
+        r"(?:^|[._+-])(?:snapshot|alpha|beta|rc|cr|milestone|m|preview|pre)"
+        r"(?:\d+)?(?=$|[._+-])",
+        version,
+        re.IGNORECASE,
+    ))
+
+
 def fetch_metadata(url):
     """获取并解析 maven-metadata.xml。"""
     req = urllib.request.Request(url, headers={"User-Agent": "winefoxs-spellbooks/1.0"})
@@ -84,6 +93,7 @@ def main():
     parser.add_argument("--top", type=int, default=1, help="显示前 N 个版本 (默认 1)")
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
     parser.add_argument("--no-snapshot", action="store_true", help="排除 SNAPSHOT 版本")
+    parser.add_argument("--include-prerelease", action="store_true", help="Include prerelease versions")
     args = parser.parse_args()
 
     root = fetch_metadata(args.url)
@@ -92,6 +102,9 @@ def main():
 
     meta = extract_latest(root)
     versions = extract_versions(root)
+
+    if not args.include_prerelease:
+        versions = [v for v in versions if not is_prerelease(v)]
 
     if args.no_snapshot:
         versions = [v for v in versions if "SNAPSHOT" not in v.upper()]
@@ -134,4 +147,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

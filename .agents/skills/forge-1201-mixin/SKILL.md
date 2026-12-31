@@ -5,7 +5,7 @@ description: Write, review, and validate Sponge Mixin injections and Access Tran
 
 # Forge 1.20.1 Mixin & Access Transformer
 
-Use this skill when adding or auditing `@Mixin` classes, `*.mixins.json`, or `META-INF/accesstransformer.cfg` in Forge `1.20.1` (`47.4.x`, Java 17) mods.
+Use this skill when adding or auditing `@Mixin` classes, `*.mixins.json`, or `META-INF/accesstransformer.cfg` in Forge `1.20.1` (`47.x`, Java 17) mods.
 
 ## 1. `*.mixins.json` Configuration
 Place at `src/main/resources/<modid>.mixins.json`:
@@ -54,9 +54,15 @@ Prefer `@Inject` / `@ModifyArg` / `@ModifyVariable` over `@Redirect` or `@Overwr
 When you only need visibility (`public`) without injecting behavior, prefer `src/main/resources/META-INF/accesstransformer.cfg` enabled via `minecraft { accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg') }`.
 - **Critical Forge 1.20.1 rule**: Class names are human-readable, but **Minecraft field and method names MUST use SRG names** (e.g., `m_21223_`, `f_20919_`). Readable member names silently fail to transform at runtime.
 
-## 5. Verification Script
-Validate every `*.mixins.json` entry against actual Java files and catch common side/refmap errors:
+## 5. Verification Script & Runtime Check
+Validate `*.mixins.json` entries against source files and Gradle references, and check for orphan `@Mixin` classes. The JAR check requires a source config and compares its contents with the packaged config:
 
 ```powershell
+# Source check (returns exit 2 for invalid root, [SKIP] exit 0 if valid mod has no mixins)
 python ".agents/skills/forge-1201-mixin/scripts/check_mixin_config.py" "D:\project\minecraftCustomMod\combat_ai_mod"
+
+# Strict check for mods expected to ship Mixins + verify packaged JAR manifest, refmap, and classes
+python ".agents/skills/forge-1201-mixin/scripts/check_mixin_config.py" "D:\project\minecraftCustomMod\combat_ai_mod" --require-config --jar "minecraft\mods\combat_ai_mod-1.0.0.jar"
 ```
+
+Static and JAR checks only prove packaging integrity. Always confirm the actual Mixin hook fires as expected with a real Forge runtime test.
