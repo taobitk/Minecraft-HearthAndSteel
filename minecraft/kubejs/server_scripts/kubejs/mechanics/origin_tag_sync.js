@@ -9,6 +9,8 @@
 
 (function () {
     const IOriginContainer = Java.loadClass('io.github.edwinmindcraft.origins.api.capabilities.IOriginContainer');
+    const EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
+    const FLAG_ORIGIN_IRON_ARMOR = 'origin_iron_armor_given';
 
     const ORIGIN_TO_TAG = {
         'hearth_steel:quan_doan': 'origin_s1',
@@ -67,6 +69,11 @@
             }
         }
 
+        // Upgrade default leather armor to Soulbound Iron Armor once for Hunter / Shield origins
+        if (tags.contains('origin_hunter') || tags.contains('origin_shield')) {
+            ensureOriginIronArmor(player);
+        }
+
         // Ensure Hunter starter Uchigatana and stat modifiers sync immediately when Origin is chosen/changed
         if (global.HunterOrigin) {
             if (tags.contains('origin_hunter')) {
@@ -78,6 +85,44 @@
         }
         return changed;
     }
+
+    function ensureOriginIronArmor(player) {
+        if (!player) return false;
+        let rawPd = player.getPersistentData ? player.getPersistentData() : null;
+        let kjsPd = player.persistentData || null;
+        let already = (rawPd && rawPd.getBoolean(FLAG_ORIGIN_IRON_ARMOR))
+            || (kjsPd && kjsPd.getBoolean(FLAG_ORIGIN_IRON_ARMOR))
+            || (player.tags && player.tags.contains(FLAG_ORIGIN_IRON_ARMOR));
+        if (already) return false;
+
+        let pieces = [
+            [EquipmentSlot.HEAD, 'minecraft:leather_helmet', 'minecraft:iron_helmet'],
+            [EquipmentSlot.CHEST, 'minecraft:leather_chestplate', 'minecraft:iron_chestplate'],
+            [EquipmentSlot.LEGS, 'minecraft:leather_leggings', 'minecraft:iron_leggings'],
+            [EquipmentSlot.FEET, 'minecraft:leather_boots', 'minecraft:iron_boots']
+        ];
+        for (let i = 0; i < pieces.length; i++) {
+            let slot = pieces[i][0];
+            let oldId = pieces[i][1];
+            let newId = pieces[i][2];
+            let ironPiece = Item.of(newId).enchant('soulbound:soulbound', 1);
+            let cur = player.getItemBySlot(slot);
+            if (cur == null || cur.isEmpty() || String(cur.getId()) === oldId) {
+                player.setItemSlot(slot, ironPiece);
+            } else if (player.give) {
+                player.give(ironPiece);
+            } else {
+                player.getInventory().add(ironPiece);
+            }
+        }
+        if (rawPd) rawPd.putBoolean(FLAG_ORIGIN_IRON_ARMOR, true);
+        if (kjsPd) kjsPd.putBoolean(FLAG_ORIGIN_IRON_ARMOR, true);
+        if (player.addTag) player.addTag(FLAG_ORIGIN_IRON_ARMOR);
+        console.info('[OriginTagSync] Upgraded starter armor to Soulbound Iron Armor for ' + player.name.string);
+        return true;
+    }
+
+    global.ensureOriginIronArmor = ensureOriginIronArmor;
 
     global.syncPlayerOriginTags = syncPlayerOriginTags;
 

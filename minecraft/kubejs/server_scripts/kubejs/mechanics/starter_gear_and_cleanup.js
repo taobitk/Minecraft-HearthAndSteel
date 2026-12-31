@@ -54,13 +54,18 @@
     PlayerEvents.loggedIn(event => {
         let player = event.player;
         if (!player) return;
-        let pd = player.persistentData || player.getPersistentData();
-        if (!pd) return;
+        let rawPd = player.getPersistentData ? player.getPersistentData() : null;
+        let kjsPd = player.persistentData || null;
+        if (!rawPd && !kjsPd) return;
 
         // Belt-and-suspenders flag so EFNBOSSES_WARNING never triggers
-        pd.putBoolean('tellyouparticles', true);
+        if (rawPd) rawPd.putBoolean('tellyouparticles', true);
+        if (kjsPd) kjsPd.putBoolean('tellyouparticles', true);
 
-        if (!pd.getBoolean(FLAG_LEATHER)) {
+        let leatherDone = (rawPd && rawPd.getBoolean(FLAG_LEATHER))
+            || (kjsPd && kjsPd.getBoolean(FLAG_LEATHER))
+            || (player.tags && player.tags.contains(FLAG_LEATHER));
+        if (!leatherDone) {
             let pieces = [
                 [EquipmentSlot.HEAD, 'minecraft:leather_helmet'],
                 [EquipmentSlot.CHEST, 'minecraft:leather_chestplate'],
@@ -77,16 +82,23 @@
                     equipped++;
                 }
             }
-            pd.putBoolean(FLAG_LEATHER, true);
+            if (rawPd) rawPd.putBoolean(FLAG_LEATHER, true);
+            if (kjsPd) kjsPd.putBoolean(FLAG_LEATHER, true);
+            if (player.addTag) player.addTag(FLAG_LEATHER);
             console.info('[StarterCleanup] Auto-equipped ' + equipped + ' leather armor pieces on ' + player.name.string);
         }
 
-        if (!pd.getBoolean(FLAG_TOOLS)) {
+        let toolsDone = (rawPd && rawPd.getBoolean(FLAG_TOOLS))
+            || (kjsPd && kjsPd.getBoolean(FLAG_TOOLS))
+            || (player.tags && player.tags.contains(FLAG_TOOLS));
+        if (!toolsDone) {
             let pick = Item.of('minecraft:iron_pickaxe').enchant('soulbound:soulbound', 1);
             let axe = Item.of('minecraft:iron_axe').enchant('soulbound:soulbound', 1);
             player.give(pick);
             player.give(axe);
-            pd.putBoolean(FLAG_TOOLS, true);
+            if (rawPd) rawPd.putBoolean(FLAG_TOOLS, true);
+            if (kjsPd) kjsPd.putBoolean(FLAG_TOOLS, true);
+            if (player.addTag) player.addTag(FLAG_TOOLS);
             console.info('[StarterCleanup] Granted Soulbound iron pickaxe + iron axe to ' + player.name.string);
         }
     });

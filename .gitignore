@@ -5,6 +5,7 @@
 !.gitignore
 !README.md
 !readme/
+!.agents/
 !/codex-antigravity/
 /codex-antigravity/*
 !/codex-antigravity/README.md

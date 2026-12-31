@@ -9,7 +9,13 @@
 
 ; (function () {
     const COMPOUND_KEYS = ['statEssence', 'hunter_origin_data', 'boss_first_kills'];
-    const BOOL_KEYS = ['received_recipe_codex'];
+    const BOOL_KEYS = [
+        'received_recipe_codex',
+        'starter_leather_equipped',
+        'starter_iron_tools_given',
+        'origin_iron_armor_given',
+        'starter_skills_granted_v2'
+    ];
 
     function copyKeys(src, dst) {
         if (!src || !dst) return;
