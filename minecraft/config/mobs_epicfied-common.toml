@@ -84,15 +84,15 @@ comboGraceSeconds = 0.0
 	#needed. Each weapon has an independent combo speed and skill speed.
 	[attackSpeed.fist]
 		#Range: 0.1 ~ 2.0
-		combo = 0.35
+		combo = 0.55
 		#Range: 0.1 ~ 2.0
-		skill = 0.4
+		skill = 0.65
 
 	[attackSpeed.greatsword]
 		#Range: 0.1 ~ 2.0
-		combo = 0.55
+		combo = 0.4
 		#Range: 0.1 ~ 2.0
-		skill = 0.55
+		skill = 0.45
 
 	[attackSpeed.tachi]
 		#Range: 0.1 ~ 2.0
@@ -102,9 +102,9 @@ comboGraceSeconds = 0.0
 
 	[attackSpeed.longsword]
 		#Range: 0.1 ~ 2.0
-		combo = 0.4
+		combo = 0.6
 		#Range: 0.1 ~ 2.0
-		skill = 0.4
+		skill = 0.65
 
 	[attackSpeed.dagger]
 		#Range: 0.1 ~ 2.0
@@ -120,18 +120,18 @@ comboGraceSeconds = 0.0
 
 	[attackSpeed.uchigatana]
 		#Range: 0.1 ~ 2.0
-		combo = 0.45
+		combo = 0.7
 		#Range: 0.1 ~ 2.0
-		skill = 0.45
+		skill = 0.7
 
 	[attackSpeed.sword]
 		#Range: 0.1 ~ 2.0
-		combo = 0.17
+		combo = 0.6
 		#Sword's skill speed isn't its own flat number -- it's always combo speed
 		#(above) plus this offset, so it stays a fixed amount faster/slower than combo
 		#even if combo speed itself gets retuned later.
 		#Range: -2.0 ~ 2.0
-		skillSpeedOffsetOverCombo = 1.46
+		skillSpeedOffsetOverCombo = 0.9
 
 	[attackSpeed.axe]
 		#Range: 0.1 ~ 2.0

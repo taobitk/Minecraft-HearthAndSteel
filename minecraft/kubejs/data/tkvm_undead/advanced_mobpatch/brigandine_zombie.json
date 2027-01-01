@@ -8,7 +8,7 @@
     "impact": 1.0,
     "armor_negation": 0.0,
     "max_strikes": 3,
-    "chasing_speed": 0.95,
+    "chasing_speed": 0.85,
     "scale": 1.1,
     "max_stamina": 15,
     "stamina_regan_multiply": 1.0,
@@ -84,7 +84,7 @@
       "style": "common",
       "behavior_series": [
         {
-          "weight": 125.0,
+          "weight": 25.0,
           "canBeInterrupted": false,
           "looping": false,
           "cooldown": 10,
@@ -97,52 +97,10 @@
                   "max": 10.0
                 }
               ],
-              "wander": 60,
+              "wander": 20,
               "inaction_time": 5,
               "x_axis": 0.0,
-              "z_axis": -0.1
-            }
-          ]
-        },
-        {
-          "weight": 125.0,
-          "canBeInterrupted": false,
-          "looping": false,
-          "cooldown": 10,
-          "behaviors": [
-            {
-              "conditions": [
-                {
-                  "predicate": "within_distance",
-                  "min": 0.0,
-                  "max": 10.0
-                }
-              ],
-              "wander": 60,
-              "inaction_time": 5,
-              "x_axis": 0.0,
-              "z_axis": -0.1
-            }
-          ]
-        },
-        {
-          "weight": 125.0,
-          "canBeInterrupted": false,
-          "looping": false,
-          "cooldown": 10,
-          "behaviors": [
-            {
-              "conditions": [
-                {
-                  "predicate": "within_distance",
-                  "min": 0.0,
-                  "max": 10.0
-                }
-              ],
-              "wander": 60,
-              "inaction_time": 5,
-              "x_axis": 0.0,
-              "z_axis": -0.1
+              "z_axis": 0.3
             }
           ]
         },
@@ -150,7 +108,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -173,7 +131,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.1
+              "play_speed": 0.7
             }
           ]
         },
@@ -181,7 +139,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -204,7 +162,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.1
+              "play_speed": 0.7
             }
           ]
         },
@@ -212,7 +170,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -235,7 +193,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.1
+              "play_speed": 0.7
             }
           ]
         },
@@ -243,7 +201,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -266,7 +224,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.1
+              "play_speed": 0.7
             }
           ]
         },
@@ -274,7 +232,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -297,7 +255,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.1
+              "play_speed": 0.7
             }
           ]
         },
@@ -305,7 +263,7 @@
           "weight": 50.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 12,
+          "cooldown": 20,
           "behaviors": [
             {
               "conditions": [
@@ -328,7 +286,7 @@
                 "armor_negation": 5
               },
               "command_list": [],
-              "play_speed": 1.15
+              "play_speed": 1.0
             }
           ]
         }

@@ -23,6 +23,7 @@ FATAL_LOG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("MixinApplyError", re.compile(r"\bMixinApplyError\b")),
     ("InvalidMixinException", re.compile(r"\bInvalidMixinException\b")),
     ("MixinTransformerError", re.compile(r"\bMixinTransformerError\b")),
+    ("InvalidDistClassLoad", re.compile(r"Attempted to load class .+ for invalid dist")),
     ("ServerTickCrash", re.compile(r"Exception in server tick loop")),
     ("ServerHangWatchdog", re.compile(r"\bServerHangWatchdog\b")),
     ("DatapackLoadFailure", re.compile(r"Failed to load datapacks")),
