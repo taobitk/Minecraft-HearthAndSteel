@@ -3,12 +3,12 @@
 [general]
 	#Chance that a zombie, skeleton, piglin or vindicator spawns holding an Epic Fight melee weapon (1.0 = always). One that misses keeps whatever vanilla gave it, such as a vindicator's iron axe.
 	#Range: 0.0 ~ 1.0
-	weaponChance = 0.5
+	weaponChance = 0.0
 	#Master switch for mob armor. Set to false to have mobs spawn without any armor (useful with a resource pack that would otherwise clash). Weapons are unaffected.
-	armorEnabled = true
+	armorEnabled = false
 	#Per-slot chance (helmet, chestplate, leggings, boots) that armor is equipped. Ignored when armorEnabled is false.
 	#Range: 0.0 ~ 1.0
-	armorChance = 0.5
+	armorChance = 0.0
 	#Chance that a mob spawns as a runner that chases at sprinting-player speed.
 	#Range: 0.0 ~ 1.0
 	runnerChance = 0.13
